@@ -134,7 +134,7 @@
  "p0": {
   "req": "",
   "all": 1,
-  "task": "A spiral of woven light hangs in the corner of the grove. This portal will unlock when you have collected all the runes.",
+  "task": "A spiral of woven light hangs in the corner of the grove. This portal will unlock when you have gathered all sixteen apples.",
   "to": [
    "s",
    0,

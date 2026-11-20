@@ -3,7 +3,7 @@ let i,M,root,aski,askb,askp,ask,msg,msgp
 let j,g,c,rMin,cMin,rMax,cMax,mr=0,mc=0,lv="",cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving
 const KEY="runemaster2"                            // saved-progress key (bumped: 4×4 reshape renamed/added rooms)
 const LV={"":{r:[-2,1],c:[-1,2],f:""},s:{r:[0,2],c:[0,3],f:"spellweaver/"}}   // levels: mini-map bounds + room-file folder
-const NR=37,ND=110                                 // all runes (skilltree.json) open the portal; all doors win Spellweaver
+const NA=16,ND=110                                 // all apples win RuneMaster + open the portal; all doors win Spellweaver
 const GL="←+-×÷*⍟⌹○!?|⌈⌊⊥⊤⊣⊢=≠≤<>≥≡≢∨∧⍲⍱↑↓⊂⊃⊆⌷⍋⍒⍳⍸∊⍷∪∩~/\\⌿⍀,⍪⍴⌽⊖⍉¨⍨⍣.∘⍤⍥@⌸⌺⍠⎕⍞⍬⋄⍝⍺⍵∇¯{}()[]'"   // free-answer glyph bar
 const BQ=Object.fromEntries("`⋄1¨2¯3<4≤5=6≥7>8≠9∨0∧-×=÷q?w⍵e∊r⍴t~y↑u↓i⍳o○p*[←]→a⍺s⌈d⌊f_g∇h∆j∘k'l⎕;⍎'⍕\\⊢z⊂x⊃c∩v∪b⊥n⊤m|,⍝.⍀/⌿~⌺!⌶@⍫#⍒$⍋%⌽^⍉&⊖*⍟(⍱)⍲_!+⌹E⍷T⍨I⍸O⍥P⍣{⍞}⍬J⍤K⌸L⌷:≡\"≢|⊣Z⊆<⍪>⍙?⍠".match(/../g).map(p=>[...p]))   // Dyalog `-prefix keymap: key,glyph pairs
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
@@ -65,9 +65,9 @@ const chk=()=>{
   let bi=$$`#belt b`.map(e=>e.id)
   $$`.l`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?(e.className="o",e.innerText="🚪"):0)
   $$`#M .a`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?e.innerHTML="🍎":0)   // met-prereq apples shed their lock (non-blocking, so class stays "a")
-  $$`#M .p`.forEach(e=>pok(e,bi)?e.innerHTML="🌀":0)                          // portal opens once every rune is gathered
+  $$`#M .p`.forEach(e=>pok(e,bi)?e.innerHTML="🌀":0)                          // portal opens once every apple is gathered
 }
-const pok=(e,bi)=>(!j[e.id].all||bi.length>=NR)&&reqs(e).every(r=>~bi.indexOf(r))   // portal open? (all: needs every rune)
+const pok=(e,bi)=>(!j[e.id].all||apples.length>=NA)&&reqs(e).every(r=>~bi.indexOf(r))   // portal open? (all: needs every apple)
 const solved=()=>Object.entries(doors).filter(([k])=>k[0]=="s").reduce((n,[,d])=>n+d.length,0)   // Spellweaver doors solved
 const count=()=>{let n=lv?$$`#M b.o`.filter(e=>e.style.visibility!="hidden").length:$$`#M b.m,#M b.d,#M b.M,#M b.D,#M b.j`.length   // uncollected stones (doors in Spellweaver) here, for the tab title
   $`#left`.textContent=j.name;$`#left`.title=j.name                 // room name (rune count now lives on the mini-map tile)
@@ -93,7 +93,7 @@ const mini=()=>{                                     // 4×4 discovered-rooms ta
     }
   }
 }
-const win=()=>{msgp.innerHTML="🍎 Sixteen apples gathered — you are the RuneMaster! 🍎";msg.showModal()}
+const win=()=>{msgp.innerHTML="🍎 Sixteen apples gathered — you are the RuneMaster! 🍎<br>The portal in The Grove begins to turn… 🌀";msg.showModal()}
 const win2=()=>{msgp.innerHTML="🌀 All "+ND+" doors unwoven — you are the Spellweaver! 🌀";msg.showModal()}
 const fit=()=>{                                      // fit board+margin+utilities to viewport (no scroll)
   root.style.setProperty("--cols",cMax+1)            // map width in tiles (portrait #util width)
@@ -268,8 +268,8 @@ const react=b=>{
     if(lv&&solved()>=ND)win2()
   }else if(ask.b.id[0]=="a"){            // 🍎 collected
     if(!apples.includes(ask.b.id))apples.push(ask.b.id)
-    ask.b.remove();mini();save()
-    if(apples.length>=16)win()
+    ask.b.remove();chk();mini();save()     // chk: the 16th apple may unseal a portal in this very room
+    if(apples.length>=NA)win()
   }else{
     $$`#belt td`[g].appendChild(c)    // gem into its belt slot, then fly it in from the dialog (FLIP)
     const f=c.getBoundingClientRect()

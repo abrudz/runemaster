@@ -3,7 +3,7 @@
 ## Context
 
 `plans/spellweaver.md` asks for a post-game for RuneMaster. Once a player has collected
-all 37 runes, a portal in the existing world opens onto a new level. The level has
+all 16 apples (i.e. won RuneMaster), a portal in the existing world opens onto a new level. The level has
 **11 rooms, one per APL Quest year (2013–2023)**, and **10 doors per room, one per problem**
 (110 in total).
 
@@ -15,6 +15,7 @@ Decisions from clarification:
 | What doors do | **Gate maze sections**, like RuneMaster's doors. Win = all 110 solved |
 | Answer input | **Free APL + glyph bar**: no allowed-runes restriction, a clickable APL bar, and `` ` `` prefix keys |
 | Portal room | **The Grove (`r0c0`)** |
+| Portal unlock | **All 16 apples** (winning RuneMaster), not merely all runes |
 
 Key finding: each apl.quest page (`Dyalog/apl.quest`, `docs/{year}/{n}.md`) embeds
 `testCases={"a":[…],"b":[…],"f":"…","p":"…"}`. That is the same schema the engine already
@@ -39,11 +40,11 @@ change to the checker. The content is **CC BY-NC-SA 4.0** (Dyalog), so attributi
 **1.2 Portal tile `p`.** It is a new 2-character token, free-standing and non-blocking like an
 apple.
 - In the `loadM` renderer, draw `🌀` with the `<b class="lk">🔒</b>` overlay.
-- In `chk()`, the portal sheds its lock when the belt holds all runes (`const NR=37`, the rune
-  count of `skilltree.json`). A `p` entry may also carry `req`, which is the same gate as the
+- In `chk()`, the portal sheds its lock once all 16 apples are gathered (`const NA=16`, also the
+  RuneMaster win threshold; `react()` calls `chk()` after each apple). A `p` entry may also carry `req`, which is the same gate as the
   other tiles.
 - In `step()`, `className=="p"` moves the player onto the tile. If the portal is locked, show
-  its `task` text: *"This portal will unlock when you have collected all the runes"*. If it is
+  its `task` text: *"This portal will unlock when you have gathered all sixteen apples"*. If it is
   unlocked, call `travel(q.to)`.
 - `travel([L,mr,mc,r,c])`: set `lv=L`, `await loadM(mr,mc)`, `jump(r,c)`, then `show()` and
   `save()`. The same mechanism powers the return portal in the Spellweaver hall.
@@ -86,7 +87,7 @@ rule), `#askp pre` (APL font, `white-space:pre`, `overflow-x:auto`), and a `.p` 
 
 **2.1 Portal in The Grove (`r0c0.json`).** Put token `p0` on an open floor cell that is not a
 chokepoint, such as the central chamber around `r5c8`, and confirm with the solver (4.2). Its
-entry is `{"req":"","task":"This portal will unlock when you have collected all the runes","to":["s",0,0,R,C]}`.
+entry is `{"req":"","task":"This portal will unlock when you have gathered all sixteen apples","to":["s",0,0,R,C]}`.
 Note the portal in `README.md` gameplay.
 
 **2.2 Spellweaver grid: `spellweaver/r{0..2}c{0..3}.json`**, a 4×3 grid in a snake layout so
@@ -183,8 +184,8 @@ when asked (`gh` is not authenticated here).
 
 1. `python3 -m http.server`, then open `/?reset`.
 2. In the Grove the portal shows 🌀🔒, and stepping on it shows the unlock message.
-3. Collect all runes: play through, or use `cheat()` and walk the stones. Alternatively, seed a
-   37-rune belt in `localStorage`. The lock falls, and stepping on the portal arrives in
+3. Gather all 16 apples: play through, or use `cheat()` and walk the apples. Alternatively, seed a
+   16-apple save in `localStorage`. The lock falls, and stepping on the portal arrives in
    Weavers' Hall. The mini-map switches to the 4×3 grid.
 4. Walk Hall → 2013 → … → 2023 through the antechambers without solving anything.
 5. Open a door: the statement renders with `<pre>` examples, the glyph bar is shown, `` `i ``

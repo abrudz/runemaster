@@ -19,7 +19,7 @@ Implementation: Adám Brudzewsky & Claude (Opus 4.8)
 - Closed passages (🔒 on a 🚪) open (🚪) once you have collected all the required rune gems.
 - Move across the edges of the map to switch to the neighbouring map.
 - Free-standing apples (🍎) are the capstone challenges: like doors, each wears a 🔒 and needs its required runes before it will pose its puzzle, but it never blocks your path. Every room holds one. **Gather all sixteen apples to win.**
-- A sealed portal (🌀) waits in The Grove. It opens once you have collected **all** the runes, leading to **Spellweaver**.
+- A sealed portal (🌀) waits in The Grove. It opens once you have gathered **all sixteen apples**, leading to **Spellweaver**.
 - Your progress is saved automatically; use _Restart Game_ to begin afresh.
 
 ## Spellweaver
