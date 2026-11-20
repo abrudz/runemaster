@@ -118,8 +118,8 @@ const restore=()=>{
 }
 window.reset=()=>{localStorage.removeItem(KEY);location.reload()}   // wipe saved progress
 window.cheat=(on=1)=>(cheating=on,`QA cheat ${on?"ON — walk into any met-prerequisite rune, unlocked door or apple to auto-take it (sealed ones still need their runes)":"off"}`)   // console QA aid
-const top=d=>{d.scrollTop=0;requestAnimationFrame(()=>d.scrollTop=0)}   // open long dialogs at their start (autofocus scrolls to the input/OK at the bottom)
-const openask=(el,k)=>{const q=j[el.id];askp.innerHTML=q.html??md(q.task);aski.inputMode=q.free?"text":"none";lb(k,q.expr??q.f,q.free);ask.b=el;aski.value="";$`#askr`.textContent="";$`#asks`.textContent="Submit";$$`#ask form button`.forEach(b=>b.disabled=0);ask.showModal();top(ask)}   // open a challenge dialog
+const atTop=d=>{d.scrollTop=0;requestAnimationFrame(()=>d.scrollTop=0)}   // open long dialogs at their start (autofocus scrolls to the input/OK at the bottom)
+const openask=(el,k)=>{const q=j[el.id];askp.innerHTML=q.html??md(q.task);aski.inputMode=q.free?"text":"none";lb(k,q.expr??q.f,q.free);ask.b=el;aski.value="";$`#askr`.textContent="";$`#asks`.textContent="Submit";$$`#ask form button`.forEach(b=>b.disabled=0);ask.showModal();atTop(ask)}   // open a challenge dialog
 async function step(newR,newC){                      // move to / interact with cell; keyboard + tap
   if(moving)return                                   // a level crossing is still loading — drop this press (else fast keys race the await and shove r/c out of bounds)
   if($$`dialog`.some(e=>e.hasAttribute`open`))return
@@ -152,7 +152,7 @@ async function step(newR,newC){                      // move to / interact with 
 }
 async function travel({to:[L,r,c,y,x],intro}){       // portal hop: other level's room r,c, land at y,x; then its intro, if any
   const o=lv;lv=L
-  if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show();intro?(msgp.innerHTML=md(intro),msg.showModal(),top(msg)):0}else lv=o
+  if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show();intro?(msgp.innerHTML=md(intro),msg.showModal(),atTop(msg)):0}else lv=o
 }
 addEventListener('keydown',e=>{
   const up   =()=>newR=i.r-1
