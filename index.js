@@ -1,7 +1,11 @@
 'use strict'
 let i,M,root,aski,askb,askp,ask,msg,msgp
-let j,g,c,rMin,cMin,rMax,cMax,mr=0,mc=0,cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving
+let j,g,c,rMin,cMin,rMax,cMax,mr=0,mc=0,lv="",cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving
 const KEY="runemaster2"                            // saved-progress key (bumped: 4×4 reshape renamed/added rooms)
+const LV={"":{r:[-2,1],c:[-1,2],f:""},s:{r:[0,2],c:[0,3],f:"spellweaver/"}}   // levels: mini-map bounds + room-file folder
+const NR=37,ND=110                                 // all runes (skilltree.json) open the portal; all doors win Spellweaver
+const GL="←+-×÷*⍟⌹○!?|⌈⌊⊥⊤⊣⊢=≠≤<>≥≡≢∨∧⍲⍱↑↓⊂⊃⊆⌷⍋⍒⍳⍸∊⍷∪∩~/\\⌿⍀,⍪⍴⌽⊖⍉¨⍨⍣.∘⍤⍥@⌸⌺⍠⎕⍞⍬⋄⍝⍺⍵∇¯{}()[]'"   // free-answer glyph bar
+const BQ=Object.fromEntries("`⋄1¨2¯3<4≤5=6≥7>8≠9∨0∧-×=÷q?w⍵e∊r⍴t~y↑u↓i⍳o○p*[←]→a⍺s⌈d⌊f_g∇h∆j∘k'l⎕;⍎'⍕\\⊢z⊂x⊃c∩v∪b⊥n⊤m|,⍝.⍀/⌿~⌺!⌶@⍫#⍒$⍋%⌽^⍉&⊖*⍟(⍱)⍲_!+⌹E⍷T⍨I⍸O⍥P⍣{⍞}⍬J⍤K⌸L⌷:≡\"≢|⊣Z⊆<⍪>⍙?⍠".match(/../g).map(p=>[...p]))   // Dyalog `-prefix keymap: key,glyph pairs
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const td=(r,c)=>$("#r"+r+"c"+c)
 const ins={"(":"()","[":"[]","{":"{}","∘":"∘."}    // glyph -> typed form
@@ -10,7 +14,7 @@ const b=r=>`<b tabindex=0 class='${r[0]}'>${ins[r[1]]??r[1]}</b>`
 const mkb=id=>{const e=document.createElement`b`;e.tabIndex=0;e.id=id;e.className=id[0];e.innerHTML=ins[id[1]]??id[1];return e}  // rebuild collected rune (keep id for chk)
 const reqs=t=>(j[t.id].req??"").match(/../g)??[]
 const dfnkeys=q=>q.f?(Array.isArray(q.a[0])?"⍺ ⍵ ":"⍵ "):""   // dfn arg keys ({} from diamond)
-const keys=q=>q.req+q.add+dfnkeys(q)+[...q.task.matchAll(/`\w`/g)].join``.replace(/`(\w)`/g,"$1 ")   // a challenge's allowed runes
+const keys=q=>q.free?"":q.req+q.add+dfnkeys(q)+[...q.task.matchAll(/`\w`/g)].join``.replace(/`(\w)`/g,"$1 ")   // a challenge's allowed runes
 const md=s=>s.replace(/\{(\w\W)\}/g,(_,m)=>b(m)).replace(/(?<!\\)`(.*?[^\\])`/g,"<code>$1</code>").replace(/(?<!\\)_(.*?[^\\])_/g,"<em>$1</em>").replace(/\\([`_])/g,"$1").replace(/\d+(?![^<]*>)/g,"<span class=num>$&</span>")   // digits (outside tags) in the APL font — never enter allowed-runes (keys())
 const exec=s=>{
   busy=1;$`#askr`.textContent="";$`#asks`.textContent="Checking…";$$`#ask form button`.forEach(b=>b.disabled=1)   // hold the challenge open + inert until the check resolves
@@ -28,7 +32,17 @@ const getR=e=>parseInt(e.id.replace(/r|c\d+/g,""))
 const getC=e=>parseInt(e.id.replace(/r\d+c/,""))
 const place=(e,y,x)=>{const t=td(y,x);e.style.top=getTop(t);e.style.left=getLeft(t)}
 const jump=(r,c)=>{i.style.transition="none";i.r=r;i.c=c;void i.offsetWidth;i.style.transition=""}
-const lb=(ch,sol)=>{
+const ins1=e=>e.onclick=()=>{                         // rune/glyph button inserts at the cursor
+  const txt=e.innerText,off=mid[txt]??txt.length    // pairs: cursor between; else after
+  const at=aski.selectionStart
+  aski.value=aski.value.slice(0,at)+txt+aski.value.slice(aski.selectionEnd)
+  aski.selectionStart=aski.selectionEnd=at+off
+  aski.focus()
+}
+const lb=(ch,sol,free)=>{
+  $`#ask legend`.textContent=free?" APL glyphs — click to insert ":" Allowed runes — click to insert "
+  askb.classList.toggle("free",!!free)
+  if(free){aski.pattern="";askb.innerHTML=[...GL].map(x=>`<button>${{"<":"&lt;",">":"&gt;"}[x]??x}</button>`).join``;return $$`#askb>*`.forEach(ins1)}   // free answer: whole APL bar, no restriction
   const a=[...new Set(ch.match(/../g)??[])]          // allowed runes, deduped
   const gl=t=>t[1]==" "?t[0]:(ins[t[1]]??t[1])       // token -> shown glyph
   aski.pattern="["+a.map(gl).join``.replace(/[-^$\\.*+?()[\]{}|\/&!#%,:;<=>@~`]/g,"\\$&")+" ]*"
@@ -36,13 +50,7 @@ const lb=(ch,sol)=>{
   let sh=[...a]
   do sh.sort(_=>Math.random()-0.5);while(a.length>1&&sh.map(gl).join``==ans)   // never hand over the answer
   askb.innerHTML=sh.map(s=>s[1]==" "?`<button>${s[0]}</button>`:b(s)).join``
-  $$`#askb>*`.forEach(e=>e.onclick=()=>{
-    const txt=e.innerText,off=mid[txt]??txt.length    // pairs: cursor between; else after
-    const at=aski.selectionStart
-    aski.value=aski.value.slice(0,at)+txt+aski.value.slice(aski.selectionEnd)
-    aski.selectionStart=aski.selectionEnd=at+off
-    aski.focus()
-  })
+  $$`#askb>*`.forEach(ins1)
 }
 window.addEventListener('resize',()=>{fit();jump(i.r,i.c)})
 const show=()=>{                                     // reveal 3×3 round player, remember it
@@ -57,8 +65,11 @@ const chk=()=>{
   let bi=$$`#belt b`.map(e=>e.id)
   $$`.l`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?(e.className="o",e.innerText="🚪"):0)
   $$`#M .a`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?e.innerHTML="🍎":0)   // met-prereq apples shed their lock (non-blocking, so class stays "a")
+  $$`#M .p`.forEach(e=>pok(e,bi)?e.innerHTML="🌀":0)                          // portal opens once every rune is gathered
 }
-const count=()=>{let n=$$`#M b.m,#M b.d,#M b.M,#M b.D,#M b.j`.length   // uncollected stones here (for the tab title)
+const pok=(e,bi)=>(!j[e.id].all||bi.length>=NR)&&reqs(e).every(r=>~bi.indexOf(r))   // portal open? (all: needs every rune)
+const solved=()=>Object.entries(doors).filter(([k])=>k[0]=="s").reduce((n,[,d])=>n+d.length,0)   // Spellweaver doors solved
+const count=()=>{let n=lv?$$`#M b.o`.filter(e=>e.style.visibility!="hidden").length:$$`#M b.m,#M b.d,#M b.M,#M b.D,#M b.j`.length   // uncollected stones (doors in Spellweaver) here, for the tab title
   $`#left`.textContent=j.name;$`#left`.title=j.name                 // room name (rune count now lives on the mini-map tile)
   document.title=`${j.name} (${n}) - RuneMaster`}
 const favico=w=>{                                    // dynamic svg favicon of the wall emoji
@@ -68,19 +79,22 @@ const mini=()=>{                                     // 4×4 discovered-rooms ta
   let m=$`#mini`;m.innerHTML=""
   let belt=$$`#belt b`.map(e=>e.id)                 // collected rune ids (globally unique)
   const mk=(d,cls,txt)=>{let s=document.createElement`span`;s.className=cls;s.textContent=txt;d.appendChild(s)}
-  for(let r=-2;r<=1;r++){let tr=m.insertRow()
-    for(let cc=-1;cc<=2;cc++){let k=r+" "+cc,d=tr.insertCell()
+  const{r:[r0,r1],c:[c0,c1]}=LV[lv]
+  for(let r=r0;r<=r1;r++){let tr=m.insertRow()
+    for(let cc=c0;cc<=c1;cc++){let k=lv+r+" "+cc,d=tr.insertCell()
       if(k==cur)d.className="now"                     // current room: bg cleared → reads as a highlight
       let a=atlas[k];if(a==null)continue
       if(typeof a=="string")a={w:a,stones:[],apple:0} // migrate legacy save entries (bare wall emoji)
       mk(d,"wm",a.w)                                  // wall emoji, revealed on first entry
       if(a.apple&&!apples.includes(a.apple))mk(d,"ap","🍎")   // uncollected apple → lower-left badge
       let n=a.stones.filter(s=>!belt.includes(s)).length     // runes left in this room
+      if(lv&&a.doors?.length)n=a.doors.filter(x=>!doors[k]?.includes(x)).length,n||mk(d,"ap","✨")   // Spellweaver: unsolved doors; ✨ once cleared
       if(n)mk(d,"rc",n)                               // remaining-rune count → bottom-right badge
     }
   }
 }
 const win=()=>{msgp.innerHTML="🍎 Sixteen apples gathered — you are the RuneMaster! 🍎";msg.showModal()}
+const win2=()=>{msgp.innerHTML="🌀 All "+ND+" doors unwoven — you are the Spellweaver! 🌀";msg.showModal()}
 const fit=()=>{                                      // fit board+margin+utilities to viewport (no scroll)
   root.style.setProperty("--cols",cMax+1)            // map width in tiles (portrait #util width)
   const land=matchMedia`(orientation: landscape)`.matches, util=$`#util`
@@ -94,7 +108,7 @@ const fit=()=>{                                      // fit board+margin+utiliti
   }
   root.style.setProperty("--size",Math.max(14,s)+"px")
 }
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({mr,mc,r:i.r,c:i.c,belt:$$`#belt b`.map(e=>e.id),doors,seen,apples,atlas}))}catch(_){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lv,mr,mc,r:i.r,c:i.c,belt:$$`#belt b`.map(e=>e.id),doors,seen,apples,atlas}))}catch(_){}}
 const restore=()=>{
   let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(_){s=null}
   if(!s)return null
@@ -104,7 +118,7 @@ const restore=()=>{
 }
 window.reset=()=>{localStorage.removeItem(KEY);location.reload()}   // wipe saved progress
 window.cheat=(on=1)=>(cheating=on,`QA cheat ${on?"ON — walk into any met-prerequisite rune, unlocked door or apple to auto-take it (sealed ones still need their runes)":"off"}`)   // console QA aid
-const openask=(el,k)=>{askp.innerHTML=md(j[el.id].task);lb(k,j[el.id].expr??j[el.id].f);ask.b=el;aski.value="";$`#askr`.textContent="";$`#asks`.textContent="Submit";$$`#ask form button`.forEach(b=>b.disabled=0);ask.showModal()}   // open a challenge dialog
+const openask=(el,k)=>{const q=j[el.id];askp.innerHTML=q.html??md(q.task);aski.inputMode=q.free?"text":"none";lb(k,q.expr??q.f,q.free);ask.b=el;aski.value="";$`#askr`.textContent="";$`#asks`.textContent="Submit";$$`#ask form button`.forEach(b=>b.disabled=0);ask.showModal()}   // open a challenge dialog
 async function step(newR,newC){                      // move to / interact with cell; keyboard + tap
   if(moving)return                                   // a level crossing is still loading — drop this press (else fast keys race the await and shove r/c out of bounds)
   if($$`dialog`.some(e=>e.hasAttribute`open`))return
@@ -125,6 +139,8 @@ async function step(newR,newC){                      // move to / interact with 
       else if(~(g="mdMDj".indexOf(t.className))){show(i.r=newR,i.c=newC)   // rune stone: req-gated (prerequisite runes)
         let bi=$$`#belt b`.map(e=>e.id)
         reqs(t).every(r=>~bi.indexOf(r))?(c=t,cheating?(ask.b=t,react(1)):openask(c,c.id+keys(j[c.id]))):(msgp.innerHTML="This rune stays sealed; you still need:<br>"+reqs(t).filter(r=>!~bi.indexOf(r)).map(b).join` `,msg.showModal())}   // cheat: auto-collect an available rune
+      else if(t.className=="p"){show(i.r=newR,i.c=newC)   // 🌀 portal: non-blocking; opens onto its target level
+        pok(t,$$`#belt b`.map(e=>e.id))?await travel(j[t.id].to):(msgp.innerHTML=md(j[t.id].task),msg.showModal())}
       else if(t.className=="a"){show(i.r=newR,i.c=newC)   // free-standing 🍎: req-gated but non-blocking
         let bi=$$`#belt b`.map(e=>e.id)
         reqs(t).every(r=>~bi.indexOf(r))?(cheating?(ask.b=t,react(1)):openask(t,keys(j[t.id]))):(msgp.innerHTML="This apple is still guarded; you still need:<br>"+reqs(t).filter(r=>!~bi.indexOf(r)).map(b).join` `,msg.showModal())}   // cheat: auto-take an available apple
@@ -132,6 +148,10 @@ async function step(newR,newC){                      // move to / interact with 
   }
   save()
   }finally{moving=0}
+}
+async function travel([L,r,c,y,x]){                 // portal hop: other level's room r,c, land at y,x
+  const o=lv;lv=L
+  if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show()}else lv=o
 }
 addEventListener('keydown',e=>{
   const up   =()=>newR=i.r-1
@@ -151,10 +171,10 @@ addEventListener('keydown',e=>{
   if(moved&&!$$`dialog`.some(x=>x.hasAttribute`open`)){e.preventDefault();step(newR,newC)}
 })
 async function loadM(mr,mc){
-  let key=mr+" "+mc
+  let key=lv+mr+" "+mc
   if(!mem[key]){
     let jj
-    try{jj=await fetch("r"+mr+"c"+mc+".json").then(d=>{if(!d.ok)throw 0;return d.json()})}
+    try{jj=await fetch(LV[lv].f+"r"+mr+"c"+mc+".json").then(d=>{if(!d.ok)throw 0;return d.json()})}
     catch(_){return}                                   // no such level (or unreachable) — abort; caller keeps the player put
     mem[key]={j:jj,html:"<tbody>\n"+jj.M.map(
       (t,r)=>
@@ -163,7 +183,7 @@ async function loadM(mr,mc){
             (t[0]!="w"?' id="'+t+'"':"")+   // double-quoted: a token may contain ' (the quote rune j')
             " class='"+t[0]+"'"+
             ">"+
-            (t[0]=="w"?jj.theme.w:t[0]=="l"?'🚪<b class="lk">🔒</b>':t[0]=="o"?"🚪":t[0]=="a"?'🍎<b class="lk">🔒</b>':ins[t[1]]??t[1])+   // apples wear the lock too, until their runes are gathered
+            (t[0]=="w"?jj.theme.w:t[0]=="p"?'🌀<b class="lk">🔒</b>':t[0]=="l"?'🚪<b class="lk">🔒</b>':t[0]=="o"?"🚪":t[0]=="a"?'🍎<b class="lk">🔒</b>':ins[t[1]]??t[1])+   // apples wear the lock too, until their runes are gathered
             "</b>":"")+"</td>"
         ).join`\n`+"\n</tr>"
     ).join`\n`+"</tbody>"}
@@ -171,10 +191,11 @@ async function loadM(mr,mc){
   if(cur!=null)mem[cur].html=M.innerHTML               // save the room we're leaving — only now the new one is secured
   cur=key
   j=mem[key].j
-  atlas[key]={w:j.theme.w,stones:[],apple:0}           // remember this room's wall + inventory (idempotent; migrates legacy entries)
+  atlas[key]={w:j.theme.w,stones:[],apple:0,doors:[]}  // remember this room's wall + inventory (idempotent; migrates legacy entries)
   j.M.forEach(row=>(row.match(/.{1,2}/g)||[]).forEach(t=>{
     if("mdMDj".includes(t[0]))atlas[key].stones.push(t)   // rune stones (ids globally unique)
     else if(t[0]=="a")atlas[key].apple=t                  // the room's apple, if any
+    else if(t[0]=="l")atlas[key].doors.push(t)             // doors (Spellweaver progress badge)
   }))
   M.innerHTML=mem[key].html
   let got=new Set($$`#belt b`.map(e=>e.id))          // already collected
@@ -193,9 +214,14 @@ document.addEventListener('DOMContentLoaded',async function main(){
   i=$`#i`;M=$`#M`;root=$`#root`
   aski=$`#aski`;askb=$`#askb`;askp=$`#askp`
   ask=$`#ask`;msg=$`#msg`;msgp=$`#msgp`
+  aski.addEventListener('keydown',e=>{               // free answers: `-prefix types APL glyphs (Dyalog layout)
+    if(!j[ask.b?.id]?.free||e.ctrlKey||e.metaKey||e.altKey)return
+    if(aski.bq&&BQ[e.key]){e.preventDefault();aski.bq=0;aski.setRangeText(BQ[e.key],aski.selectionStart,aski.selectionEnd,"end")}
+    else if(e.key=="`"){e.preventDefault();aski.bq=1}else if(e.key.length==1)aski.bq=0
+  })
   if(/[?&]reset\b/.test(location.search))localStorage.removeItem(KEY)
   const s=restore()
-  if(s){mr=s.mr;mc=s.mc}
+  if(s){lv=s.lv??"";mr=s.mr;mc=s.mc}
   await loadM(mr,mc)
   i.rVal=s?s.r:Math.floor(rMax/2);i.cVal=s?s.c:Math.floor(cMax/2)
   Object.defineProperty(i,"r",{get:()=>i.rVal,set:v=>place(i,i.rVal=v,i.cVal)})
@@ -238,7 +264,8 @@ const react=b=>{
     show(i.r=ask.r,i.c=ask.c)
     ask.b.style.visibility="hidden"
     ;(doors[cur]??=[]).push(ask.b.id)   // remember door passed
-    save()
+    count();mini();save()
+    if(lv&&solved()>=ND)win2()
   }else if(ask.b.id[0]=="a"){            // 🍎 collected
     if(!apples.includes(ask.b.id))apples.push(ask.b.id)
     ask.b.remove();mini();save()
