@@ -140,7 +140,7 @@ async function step(newR,newC){                      // move to / interact with 
         let bi=$$`#belt b`.map(e=>e.id)
         reqs(t).every(r=>~bi.indexOf(r))?(c=t,cheating?(ask.b=t,react(1)):openask(c,c.id+keys(j[c.id]))):(msgp.innerHTML="This rune stays sealed; you still need:<br>"+reqs(t).filter(r=>!~bi.indexOf(r)).map(b).join` `,msg.showModal())}   // cheat: auto-collect an available rune
       else if(t.className=="p"){show(i.r=newR,i.c=newC)   // 🌀 portal: non-blocking; opens onto its target level
-        pok(t,$$`#belt b`.map(e=>e.id))?await travel(j[t.id].to):(msgp.innerHTML=md(j[t.id].task),msg.showModal())}
+        pok(t,$$`#belt b`.map(e=>e.id))?await travel(j[t.id]):(msgp.innerHTML=md(j[t.id].task),msg.showModal())}
       else if(t.className=="a"){show(i.r=newR,i.c=newC)   // free-standing 🍎: req-gated but non-blocking
         let bi=$$`#belt b`.map(e=>e.id)
         reqs(t).every(r=>~bi.indexOf(r))?(cheating?(ask.b=t,react(1)):openask(t,keys(j[t.id]))):(msgp.innerHTML="This apple is still guarded; you still need:<br>"+reqs(t).filter(r=>!~bi.indexOf(r)).map(b).join` `,msg.showModal())}   // cheat: auto-take an available apple
@@ -149,9 +149,9 @@ async function step(newR,newC){                      // move to / interact with 
   save()
   }finally{moving=0}
 }
-async function travel([L,r,c,y,x]){                 // portal hop: other level's room r,c, land at y,x
+async function travel({to:[L,r,c,y,x],intro}){       // portal hop: other level's room r,c, land at y,x; then its intro, if any
   const o=lv;lv=L
-  if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show()}else lv=o
+  if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show();intro?(msgp.innerHTML=md(intro),msg.showModal()):0}else lv=o
 }
 addEventListener('keydown',e=>{
   const up   =()=>newR=i.r-1

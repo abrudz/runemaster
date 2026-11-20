@@ -48,6 +48,8 @@ apple.
   unlocked, call `travel(q.to)`.
 - `travel([L,mr,mc,r,c])`: set `lv=L`, `await loadM(mr,mc)`, `jump(r,c)`, then `show()` and
   `save()`. The same mechanism powers the return portal in the Spellweaver hall.
+- A portal entry may carry `intro` (md text). `travel()` shows it on arrival. The Grove portal's
+  intro explains Spellweaver and urges players to research runes they haven't met yet.
 
 **1.3 Free-answer challenges (`"free":1` on a door entry).**
 - `keys()` returns `""` for free challenges, which never get rune lists.
