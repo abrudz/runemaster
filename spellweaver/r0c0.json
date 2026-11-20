@@ -1,0 +1,33 @@
+{
+ "name": "Weavers' Hall",
+ "theme": {
+  "w": "🧶",
+  "wall": "rgba(170,120,200,0.42)",
+  "back": "#140f1a",
+  "spot": "#efe6f7"
+ },
+ "M": [
+  "w w w w w w w w w w w ",
+  "w                     ",
+  "w   w   w   w   w   w ",
+  "w                   w ",
+  "w   w   w   w   w   w ",
+  "w         p0        w ",
+  "w   w   w   w   w   w ",
+  "w                   w ",
+  "w   w   w   w   w   w ",
+  "w                   w ",
+  "w   w w w w w w w w w "
+ ],
+ "p0": {
+  "req": "",
+  "task": "The portal shimmers with the light of _The Grove_. Step through to return.",
+  "to": [
+   "",
+   0,
+   0,
+   2,
+   8
+  ]
+ }
+}

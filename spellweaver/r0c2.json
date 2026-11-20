@@ -1,0 +1,337 @@
+{
+ "name": "2014 · The Ballistic Gallery",
+ "theme": {
+  "w": "🎯",
+  "wall": "rgba(200,80,80,0.40)",
+  "back": "#1a0d0d",
+  "spot": "#f8e4e4"
+ },
+ "year": 2014,
+ "M": [
+  "w w w w w w w w w w w ",
+  "                      ",
+  "w   w w w w w w w w w ",
+  "w   l1    l4    l7  w ",
+  "w   w w w w w w w w w ",
+  "w   w   w   l8  w   w ",
+  "w   l2  l5  w   l9  w ",
+  "w   w w w w w w w w w ",
+  "w   w     l3  w     w ",
+  "w   l0    w   l6    w ",
+  "w   w w w w w w w w w "
+ ],
+ "l0": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-1",
+  "title": "It Is All Right",
+  "html": "<p>Write a function that takes the length of the legs of a triangle as its left argument, and the length of the\nhypotenuse as its right argument and returns 1 if the triangle is a right triangle, 0 otherwise.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 4 {answer} 5\n1\n      2 3 {answer} 4\n0\n</code></pre>\n<p class=\"src\">APL Quest 2014-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/1/\">It Is All Right</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{((⍺[1]*2)+(⍺[2]*2))=(⍵*2)}",
+  "a": [
+   [
+    "3 4",
+    "5"
+   ],
+   [
+    "2 3",
+    "4"
+   ],
+   [
+    "6 8",
+    "10"
+   ],
+   [
+    "0 0",
+    "0"
+   ],
+   [
+    "?10 10",
+    "?10"
+   ]
+  ]
+ },
+ "l1": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-2",
+  "title": "How Tweet It Is",
+  "html": "<p>Twitter messages have a 140 character limit; what if the limit was even shorter? One way to shorten the\nmessage yet retain most readability is to remove interior vowels from its words. Write a function which takes a\ncharacter vector and removes the interior vowels from each word.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;if you can read this, it worked!&#39;\nif yu cn rd ths, it wrkd!\n      {answer} &#39;APL is REALLY cool&#39;\nAPL is RLLY cl\n      {answer} &#39;&#39; ⍝ an empty vector arg should return an empty vector\n \n      {answer} &#39;a&#39; ⍝ should work with a single character message\na\n</code></pre>\n<p class=\"src\">APL Quest 2014-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/2/\">How Tweet It Is</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⌽1↓⌽(⍵,' ')[⍸0=+/(⍳≢⍵,' ')∘.={((⍸⍵∊'AEIOU'){⍺[⍸(≢⍵)=+/2≤|⍺∘.-⍵]}⍸26=+/⍵∘.≠⎕A)[⍸2=+⌿1 (≢⍵)∘.≠{(⍸⍵∊'AEIOU'){⍺[⍸(≢⍵)=+/2≤|⍺∘.-⍵]}⍸26=+/⍵∘.≠⎕A}⍵]}(1⎕C⍵,' ')]}",
+  "a": [
+   "'APL is REALLY cool'",
+   "'if you can read this, it worked!'",
+   "'Hello World'",
+   "'Dyalog APL'",
+   "'The quick brown fox jumps over the lazy dog,'",
+   "''",
+   "' '",
+   "'a'",
+   "'aaaaaaaaaaaaaaa'",
+   "'AEIOU'",
+   "'aeiou'",
+   "⎕A",
+   "(⎕A)[?20⍴26]",
+   "(⎕A,'    ')[?(30+?20)⍴30]"
+  ]
+ },
+ "l2": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-3",
+  "title": "Tell a Fib",
+  "html": "<p>Write a function that takes an integer right argument and returns that number of terms in the Fibonacci\nsequence.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 10\n1 1 2 3 5 8 13 21 34 55\n      {answer} 1\n1\n      {answer} 0 ⍝ should return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2014-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/3/\">Tell a Fib</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{{⍵[1]≤2:⍵[3] ⋄ (∇ (⍵[1]-1),⍵[3],⍵[2]+⍵[3])}⍵,1 1}¨⍳⍵}",
+  "a": [
+   "10",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "?10",
+   "20",
+   "35",
+   "0",
+   "?25",
+   "10+?10",
+   "2×?10",
+   "2×?10+1"
+  ]
+ },
+ "l3": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-4",
+  "title": "Space The Final Frontier",
+  "html": "<p>Write a function that removes extraneous (leading, trailing, and multiple) spaces from a character vector.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;  this  is a   test  &#39;\nthis is a test\n       {answer} &#39;&#39; ⍝ should return an empty vector\n \n       {answer} &#39;hello world!&#39;\nhello world!\n       {answer} &#39;  &#39; ⍝ vector of only spaces should return empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2014-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/4/\">Space The Final Frontier</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "' '∘(1↓,(/⍨)1(⊢∨⌽)0,≠)",
+  "a": [
+   "'  this  is a   test  '",
+   "'hello world!'",
+   "'     '",
+   "' ',⎕A[?20⍴26],' '",
+   "(⎕A,'          ')[?40⍴36]",
+   "''",
+   ",' '",
+   "⎕A[?26]",
+   "(⎕A,'          ')[?(20+?40)⍴36]"
+  ]
+ },
+ "l4": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-5",
+  "title": "Mirror Mirror",
+  "html": "<p>A palindrome is a word or phrase whose letters read the same forwards and backwards. Write a function which\nreturns a 1 if its character vector argument is a palindrome, 0 otherwise. For simplicity&#39;s sake, you may\nassume that the vector is all one case.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;a man, a plan, a canal, panama!&#39;\n1\n      {answer} &#39;&#39; ⍝ a phrase of 0 length is a palindrome\n1\n      {answer} &#39;a&#39; ⍝ as is a single letter phrase\n1\n      {answer} &#39;APL&#39; ⍝ APL may be cool, but it&#39;s not a palindrome\n0\n</code></pre>\n<p class=\"src\">APL Quest 2014-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/5/\">Mirror Mirror</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{{⍵≡⌽⍵}⍵[⍸⍵∊⎕A]}(1⎕C⍵)}",
+  "a": [
+   "'mirror rorrim'",
+   "'a man, a plan, a canal, panama!'",
+   "'DYALOG APL'",
+   "'racecar'",
+   "'a'",
+   "⎕A,⌽⎕A",
+   "''",
+   "' '",
+   "⎕A[?26]",
+   "('abc')[?3⍴3]"
+  ]
+ },
+ "l5": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-6",
+  "title": "Roll The Dice",
+  "html": "<p>Write a function that takes an integer vector representing the sides of a number of dice and returns a 2 column\nmatrix of the number of ways each possible total of the dice can be rolled.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 6 6 ⍝ 2 six-sided dice\n2 1\n3 2\n4 3\n5 4\n6 5\n7 6\n8 5\n9 4\n10 3\n11 2\n12 1\n      {answer} 6 4 ⍝ a six-sided and a four-sided die\n2 1\n3 2\n4 3\n5 4\n6 4\n7 4\n8 3\n9 2\n10 1\n      {answer} 3 ⍝ a single 3-sided die\n1 1\n2 1\n3 1\n      {answer} ⍬ ⍝ no dice\n0 1\n</code></pre>\n<p class=\"src\">APL Quest 2014-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/6/\">Roll The Dice</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{,∘≢⌸+⌿1+(,⍵)⊤¯1+⍳×/⍵}",
+  "a": [
+   "5 5",
+   "6 6",
+   "5 1 1",
+   "2 2 2",
+   "3 3 3 3",
+   "1 1 1",
+   "?6 6 6 6",
+   "5 5 5 5 5",
+   "(?5)⍴3",
+   "(?5)⍴?5",
+   "?5⍴5",
+   "?(2+?4)⍴5",
+   "1",
+   "10⍴1",
+   "3+?3",
+   "⍬",
+   "16⍴2"
+  ]
+ },
+ "l6": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-7",
+  "title": "Revolutionary Thinking",
+  "html": "<p>Imagine there are two circles that are tangent to one another. One circle is stationary, the other can &quot;roll&quot;\naround the stationary circle.</p>\n<div align=\"center\">\n<img src=\"../../img/2014 circles image.PNG\" style=\"width:30vw\" class=\"fi\">\n</div>\n\n\n<p>Write a function which takes the diameters of the stationary and mobile circles and returns the number of\nrevolutions the mobile must traverse until the tangent points meet again.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      10 {answer} 10 ⍝ identically sized circles\n1\n      10 {answer} 5 ⍝ a mobile circle that&#39;s half the size needs to make 2 revolutions\n2\n      5 {answer} 7 ⍝ a mobile circle of diameter 7 needs to make 5 revolutions around a stationary circle of diameter 5\n5\n</code></pre>\n<p class=\"src\">APL Quest 2014-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/7/\">Revolutionary Thinking</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(⍺∧⍵)÷⍵}",
+  "a": [
+   [
+    "10",
+    "10"
+   ],
+   [
+    "10",
+    "5"
+   ],
+   [
+    "5",
+    "10"
+   ],
+   [
+    "5",
+    "7"
+   ],
+   [
+    "0",
+    "1"
+   ],
+   [
+    "?10",
+    "?10"
+   ],
+   [
+    "15",
+    "18"
+   ],
+   [
+    "10+?10",
+    "10+?10"
+   ]
+  ]
+ },
+ "l7": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-8",
+  "title": "Go The Distance",
+  "html": "<p>Write a function that returns the distance between two points in a space of any number of dimensions.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2 {answer} 5 ⍝ one-dimensional space\n3\n      2 2 {answer} 5 6 ⍝ two-dimensional space\n5\n      ⍬ {answer} ⍬ ⍝ zero dimension space\n0\n      2 2 3 4 {answer} 3 7 10 9 ⍝ four-dimensions\n10\n</code></pre>\n<p class=\"src\">APL Quest 2014-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/8/\">Go The Distance</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(+/(⍺-⍵)*2)*0.5}",
+  "a": [
+   [
+    "2",
+    "5"
+   ],
+   [
+    "2 2",
+    "5 6"
+   ],
+   [
+    "2 2 3 4",
+    "3 7 10 9"
+   ],
+   [
+    "0 0",
+    "6 8"
+   ],
+   [
+    "0",
+    "0"
+   ],
+   [
+    "⍬",
+    "⍬"
+   ],
+   [
+    "?4⍴10",
+    "?4⍴10"
+   ],
+   [
+    "-?5⍴10",
+    "?5⍴10"
+   ],
+   [
+    "-?3⍴10",
+    "-?3⍴10"
+   ],
+   [
+    "(-10)+?5⍴20",
+    "(-10)+?5⍴20"
+   ]
+  ]
+ },
+ "l8": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-9",
+  "title": "Going Ballistic",
+  "html": "<p>The following formula gives the horizontal distance a projectile travels:</p>\n<div align=\"center\">\n<img src=\"../../img/2014.9 formula.svg\" style=\"width:10vw\" class=\"fi\">\n</div>\n\n\n<p>Where: v is the initial velocity, θ is the trajectory in degrees, d is the horizontal distance and G is the gravitational constant.</p>\n<p>Write a function which calculates the distance (in meters) a projectile travels given an initial velocity in meters\nper second and a trajectory in degrees. Use 9.8 meters per second squared as the gravitational constant.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      100 {answer} 45 ⍝ 100 meters per second and 45 degree trajectory\n1020.408163\n      0 {answer} 45 ⍝ no velocity = no distance\n0\n      100 {answer} 90 ⍝ shooting straight up = no distance\n1.249639591E¯13\n</code></pre>\n<p class=\"src\">APL Quest 2014-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/9/\">Going Ballistic</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{((⍺*2)×1○2×(⍵÷180)×○1)÷9.8}",
+  "a": [
+   [
+    "100",
+    "45"
+   ],
+   [
+    "0",
+    "40"
+   ],
+   [
+    "100",
+    "90"
+   ],
+   [
+    "60",
+    "60"
+   ],
+   [
+    "30",
+    "30"
+   ],
+   [
+    "0",
+    "0"
+   ],
+   [
+    "100",
+    "100"
+   ],
+   [
+    "100",
+    "180"
+   ],
+   [
+    "?100",
+    "?90"
+   ],
+   [
+    "?100",
+    "90+?90"
+   ]
+  ]
+ },
+ "l9": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2014-10",
+  "title": "Sales Are Up",
+  "html": "<p>Given a vector representing monthly sales figures, write a function that returns the greatest percent month to\nmonth increase.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 80 100 120 140\n25\n      {answer} 123 123 123\n0\n      {answer} 101 102 114 117 101 110 102 111 118 115 124 122\n11.76470588\n      {answer} 200 180 160 140 120\n¯10\n</code></pre>\n<p class=\"src\">APL Quest 2014-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/10/\">Sales Are Up</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{100×(⍵[⊃⍒⍵])-1}÷1↓⌽1↓(1,⍵)÷(⍵,1)}",
+  "a": [
+   "80 100 120 140",
+   "101 102 114 117 101 110 102 111 118 115 124 122",
+   "1 2 3 4 5 6 7 8 9 10",
+   "?(10+?15)⍴100",
+   "123 123 123",
+   "400 200 100 50 25",
+   "10⍴?100",
+   "2⍴?100"
+  ]
+ }
+}

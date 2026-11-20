@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tools for RuneMaster (the game itself has no dependencies)",
+  "devDependencies": {
+    "marked": "15.0.12"
+  }
+}

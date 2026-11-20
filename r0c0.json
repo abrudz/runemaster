@@ -8,7 +8,7 @@
  },
  "M": [
   "w w w w l4w w w w w w ",
-  "w   m⍳    d×        w ",
+  "w   m⍳    d×      p0w ",
   "w   w w     w       w ",
   "w   d+    d,w   M/  w ",
   "w   w   D∘  w w w   w ",
@@ -129,6 +129,18 @@
    "5 9",
    "3 1 4 1 5",
    "2 7 1 8"
+  ]
+ },
+ "p0": {
+  "req": "",
+  "all": 1,
+  "task": "A spiral of woven light hangs in the corner of the grove. This portal will unlock when you have collected all the runes.",
+  "to": [
+   "s",
+   0,
+   0,
+   5,
+   4
   ]
  },
  "aA": {

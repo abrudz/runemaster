@@ -1,0 +1,596 @@
+{
+ "name": "2021 · The Petri Workshop",
+ "theme": {
+  "w": "🦠",
+  "wall": "rgba(120,190,80,0.42)",
+  "back": "#0f170a",
+  "spot": "#e9f6df"
+ },
+ "year": 2021,
+ "M": [
+  "w   w w w w w w w w w ",
+  "                      ",
+  "w   w w w w w w w w w ",
+  "w   w   w       l7  w ",
+  "w   l1  l4      w   w ",
+  "w   w w w w w w w w w ",
+  "w   l2  l5  l8  l9  w ",
+  "w   w w w w w w w w w ",
+  "w   w     w     l6  w ",
+  "w   l0    l3    w   w ",
+  "w w w w w w w w w w w "
+ ],
+ "l0": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-1",
+  "title": "Are You a Bacteria?",
+  "html": "<!--  write a function that has a right argument that is a non-empty character vector representing a DNA string and returns the percentage of GC-content in the string. -->\n<p>A DNA string is composed of the letters &#39;A&#39;,&#39;C&#39;,&#39;G&#39; and &#39;T&#39;. The GC-content of a DNA string is given by the percentage of the symbols in the string that are either &#39;C&#39; or &#39;G&#39;. Very small discrepancies in GC-content can be used to distinguish species; for instance, most bacteria have a GC-content significantly higher than 50%.</p>\n<p>Write a function that:</p>\n<ul>\n<li>has a right argument that is a non-empty character vector representing a DNA string.</li>\n<li>returns the percentage of GC-content in the string.</li>\n</ul>\n<p>💡 Hint: The <em>membership</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Membership.htm\" class=\"language-APL\" target=\"_blank\">X∊Y</a> could be helpful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;GCGCGCGCCCGGGGCCG&#39;\n100\n\n      {answer} &#39;ACGTACGTACGTACGT&#39;\n50\n\n      {answer} 10 12 16 10/&#39;ACGT&#39;\n58.33333333\n</code></pre>\n<p class=\"src\">APL Quest 2021-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/1/\">Are You a Bacteria?</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "100×≢÷⍨1⊥∊∘'CG'",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   "'GCGCGCGCCCGGGGCCG'",
+   "'ACGTACGTACGTACGT'",
+   "'AGCT'[?4⍴⍨10+?10]",
+   "'CTCTCTTTCTTCT'",
+   "'AAAAA'",
+   "'CCCCCC'"
+  ]
+ },
+ "l1": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-2",
+  "title": "Index-Of Modified",
+  "html": "<!-- Write a function that behaves like the APL <em>index-of</em> function `R←X⍳Y` except that it returns `0` instead of `1+≢X` for elements of `Y` not found in `X`.\n -->\n<p>Write a function that behaves like the APL <em>index-of</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Index%20Of.htm\" class=\"language-APL\" target=\"_blank\">R←X⍳Y</a> except that it returns <code class=\"language-APL\">0</code> instead of <code class=\"language-APL\">1+≢X</code> for elements of <code class=\"language-APL\">Y</code> not found in <code class=\"language-APL\">X</code>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;DYALOG&#39; {answer} &#39;APL&#39;\n3 0 4\n      \n      (5 5⍴⎕A) {answer} ↑&#39;UVWXY&#39; &#39;FGHIJ&#39; &#39;XYZZY&#39;\n5 2 0\n</code></pre>\n<p class=\"src\">APL Quest 2021-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/2/\">Index-Of Modified</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "⍳|⍨1+(≢⊣)",
+  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "a": [
+   [
+    "'DYALOG'",
+    "'APL'"
+   ],
+   [
+    "5 5⍴⎕A",
+    "↑'UVWXY' 'FGHIJ' 'XYZZY'"
+   ],
+   [
+    "⎕D[?5⍴9]",
+    "('9',⎕D)[?5⍴10]"
+   ],
+   [
+    "4 3⍴⎕A",
+    "'GHI'"
+   ],
+   [
+    "4 3⍴⎕A",
+    "1 3⍴'GHI'"
+   ],
+   [
+    "4 3⍴⎕A",
+    "2 2 3⍴'GHI'"
+   ],
+   [
+    "4 3⍴⎕A",
+    "'GHX'"
+   ],
+   [
+    "4 3⍴⎕A",
+    "1 3⍴'GHX'"
+   ],
+   [
+    "4 3⍴⎕A",
+    "2 2 3⍴'GHX'"
+   ],
+   [
+    "⍬",
+    "?42"
+   ],
+   [
+    "⍬",
+    "⍪3 1 4"
+   ],
+   [
+    "2 7 1 8",
+    "⍬"
+   ],
+   [
+    "⍬",
+    "⍬"
+   ]
+  ]
+ },
+ "l2": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-3",
+  "title": "Multiplicity",
+  "html": "<!-- Write a function that finds which elements of <code class=\"language-APL\">Y</code> are multiples of each element of <code class=\"language-APL\">X</code> and returns them as a vector (in the order of <code class=\"language-APL\">X</code>) of vectors (in the order of <code class=\"language-APL\">Y</code>). -->\n<p>Write a function that:</p>\n<ul>\n<li>has a right argument <code class=\"language-APL\">Y</code> which is an integer vector or scalar</li>\n<li>has a left argument <code class=\"language-APL\">X</code> which is also an integer vector or scalar</li>\n<li>finds which elements of <code class=\"language-APL\">Y</code> are multiples of each element of <code class=\"language-APL\">X</code> and returns them as a vector (in the order of <code class=\"language-APL\">X</code>) of vectors (in the order of <code class=\"language-APL\">Y</code>).</li>\n</ul>\n<p>💡 Hint: The <em>residue</em> function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Functions/Residue.htm\" class=\"language-APL\" target=\"_blank\">X|Y</a> and <em>outer product</em> operator <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Operators/Outer%20Product.htm\" class=\"language-APL\" target=\"_blank\">X∘.fY</a> might be useful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      ⎕←Y←20?20 ⍝ your example may be different\n5 7 8 1 12 10 20 16 11 4 2 15 3 18 14 19 13 9 17 6\n      \n      2 4 7 3 9 {answer} Y ⍝ using ]Box on\n┌─────────────────────────┬────────────┬────┬──────────────┬────┐\n│8 12 10 20 16 4 2 18 14 6│8 12 20 16 4│7 14│12 15 3 18 9 6│18 9│\n└─────────────────────────┴────────────┴────┴──────────────┴────┘\n      \n      3 {answer} ⍳10\n┌─────┐\n│3 6 9│\n└─────┘\n      \n      6 7 {answer} 42\n┌──┬──┐\n│42│42│\n└──┴──┘\n      \n      2 3 5 {answer} ⍬ ⍝ returns a vector of 3 empty vectors\n┌┬┬┐\n││││\n└┴┴┘\n\n      ⍬ {answer} ⍳10 ⍝ returns an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2021-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/3/\">Multiplicity</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "⊢{⊂⍺/⍵}⍤1⍨0=(,⊣)∘.|(,⊢)",
+  "p": "{0::⍵ ⋄ (⍬,⊢) ⍵}",
+  "a": [
+   [
+    "2 4 7 3 9",
+    "5 7 8 1 12 10 20 16 11 4 2 15 3 18 14 19 13 9 17 6"
+   ],
+   [
+    "3",
+    "⍳10"
+   ],
+   [
+    "6 7",
+    "42"
+   ],
+   [
+    "2 3 5",
+    "⍬"
+   ],
+   [
+    "⍬",
+    "⍳10"
+   ],
+   [
+    "20?100",
+    "20?100"
+   ],
+   [
+    "⍬",
+    "⍬"
+   ],
+   [
+    "6",
+    "42"
+   ],
+   [
+    "6",
+    "7"
+   ],
+   [
+    "2 3 4",
+    "11"
+   ],
+   [
+    "2 3 4",
+    "12"
+   ],
+   [
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "10"
+   ],
+   [
+    "10",
+    "0"
+   ],
+   [
+    "4 0",
+    "0 5"
+   ],
+   [
+    "4 0",
+    "10 5"
+   ],
+   [
+    "4 10",
+    "5 0"
+   ],
+   [
+    "1-20?100",
+    "1-20?100"
+   ]
+  ]
+ },
+ "l3": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-4",
+  "title": "Square Peg, Round Hole",
+  "html": "<!-- Write a function which returns a numeric array of the same shape as the right argument representing the difference between the areas of the circles and the areas of the largest squares that can be inscribed within each circle. -->\n<p>Write a function that:</p>\n<ul>\n<li>takes a right argument which is an array of positive numbers representing circle diameters</li>\n<li>returns a numeric array of the same shape as the right argument representing the difference between the areas of the circles and the areas of the largest squares that can be inscribed within each circle</li>\n</ul>\n<p>💡 Hint: The <em>pi times</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Pi%20Times.htm\" class=\"language-APL\" target=\"_blank\">○Y</a> could be helpful.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 2×⍳5\n1.141592654 4.566370614 10.27433388 18.26548246 28.53981634\n\n      {answer} (2*.5)×3 3 ⍴⍳9\n 0.5707963268  2.283185307  5.137166941\n 9.132741229  14.26990817  20.54866776 \n27.96902001   36.53096491  46.23450247 \n</code></pre>\n<p class=\"src\">APL Quest 2021-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/4/\">Square Peg, Round Hole</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": " {(2*⍨⍵÷2)×¯2+○1}",
+  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "a": [
+   "1.141592654 4.566370614 10.27433388 18.26548246 28.53981634",
+   "(2*.5)×3 3⍴⍳9",
+   "?((1+?2)⍴1+?2)⍴10",
+   "10×?3⍴0",
+   "4",
+   "0",
+   "⍬",
+   "0 0⍴0",
+   "0 3⍴0",
+   "3 0⍴0",
+   "5 0 1⍴0"
+  ]
+ },
+ "l4": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-5",
+  "title": "Rect-ify",
+  "html": "<!-- Write a function that has a right argument which is a positive integer less than or equal to 1,000,000 and returns a 2-element integer vector representing the rows and columns of the most square rectangle such that the number product of the number of rows and columns equals the argument. -->\n<p>Suppose you have a number of trees that you want to plant in a rectangular pattern with complete rows and columns, meaning all rows have the same number of trees. You also want that rectangular pattern to be as &quot;square&quot; as possible, meaning there is a minimal difference between the number of rows and columns in the pattern.</p>\n<p>Write a function that:</p>\n<ul>\n<li>has a right argument <span class=\"language-APL\"><b>N</b></span> which is a positive integer less than or equal to 1,000,000.</li>\n<li>returns a 2-element integer vector <code class=\"language-APL\">R</code> representing the rows and columns of the rectangle such that:<ul>\n<li><code class=\"language-APL\">N=×/R</code> meaning <code class=\"language-APL\">N</code> equals the number of rows × the number of columns (you planted all the trees!)</li>\n<li><code class=\"language-APL\">≤/R</code> meaning the number of rows is less than or equal to the number of columns</li>\n<li><code class=\"language-APL\">|-/R</code> is minimal, meaning the difference between the elements of <code class=\"language-APL\">R</code> is as small as possible</li>\n</ul>\n</li>\n</ul>\n<h3>Examples using ]Box on</h3>\n<pre><code class=\"language-APL\">      {answer} 12\n3 4\n\n      {answer} 16\n4 4\n\n      {answer} ¨⍳19\n┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬────┬───┬────┬───┬───┬───┬────┬───┬────┐\n│1 1│1 2│1 3│2 2│1 5│2 3│1 7│2 4│3 3│2 5│1 11│3 4│1 13│2 7│3 5│4 4│1 17│3 6│1 19│\n└───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴────┴───┴────┴───┴───┴───┴────┴───┴────┘\n\n      {answer} ¨999999 1000000\n┌────────┬─────────┐\n│999 1001│1000 1000│\n└────────┴─────────┘\n</code></pre>\n<p class=\"src\">APL Quest 2021-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/5/\">Rect-ify</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{0=⍵: 0 0 ⋄ ⍵{0=⍵|⍺:(⍺÷⍵)⍵ ⋄ ⍺∇⍵+1}⌈⍵*÷2}",
+  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "a": [
+   "12",
+   "16",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "13",
+   "14",
+   "15",
+   "17",
+   "18",
+   "19",
+   "999999",
+   "1e6",
+   "20+?80",
+   "1e2+?1e3-1e2",
+   "1e3+?1e4-1e3",
+   "1e4+?1e5-1e4",
+   "1e5+?1e6-1e5",
+   "999983",
+   "0"
+  ]
+ },
+ "l5": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-6",
+  "title": "Fischer Random Chess",
+  "html": "<div>\n<img src=\"/img/board.png\" style=\"width:250px;float:right;margin-left:20px;filter: invert(.75)hue-rotate(180deg);\"/> \n</div>\n<div><p>According to <a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Fischer_random_chess\">Wikipedia</a>, Fischer random chess is a\n      variation of the game of chess invented by former world chess champion Bobby Fischer. Fischer random chess employs\n      the same board and pieces as standard chess, but the starting position of the non-pawn pieces on the players' home ranks is\n      randomized, following certain rules. White's non-pawn pieces are placed on the first rank according to the\n      following rules:</p>\n<ul>\n      <li>The Bishops must be placed on opposite-color squares.</li>\n      <li>The King must be placed on a square between the rooks.</li>\n</ul>\n</div>\n\n<!-- Write a function that as a character vector right argument that is a permutation of 'KQRRBBNN' and returns 1 if the K is between the two Rs and the Bs occupy one odd and one even position; and otherwise returns a 0.-->\n\n<p>The good news is that you don't actually need to know anything about chess to solve this problem! We'll use strings\n      whose elements are <code class=\"language-APL\">'KQRRBBNN'</code> for the King (♔), Queen (♕), 2 Rooks (♖), 2 Bishops (♗), and 2\n      kNights (♘) respectively.</p>\n<p>Write a function that:</p>\n<ul>\n      <li>has a character vector right argument that is a permutation of <code class=\"language-APL\">'KQRRBBNN'</code></li>\n      <li>returns 1 if the following are true:<ul>\n                  <li>the K is between the two Rs</li>\n                  <li>the Bs occupy one odd and one even position</li>\n            </ul>otherwise a 0 is returned.</li>\n</ul>\n\n<p>💡 Hint: The <em>where</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Where.htm\" class=\"language-APL\" target=\"_blank\">⍸Y</a> and the <em>residue</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Residue.htm\" class=\"language-APL\" target=\"_blank\">X|Y</a> could help with solving this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      \n      {answer} &#39;RNBQKBNR&#39; ⍝ standard chess layout\n1\n\n      {answer} &#39;BBNRKNRQ&#39; ⍝ layout in diagram above\n1\n\n      {answer} &#39;RBBNQNRK&#39; ⍝ K not between Rs\n0\n\n      {answer} &#39;BRBKRNQN&#39; ⍝ Bs both in odd positions \n0\n</code></pre>\n<p class=\"src\">APL Quest 2021-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/6/\">Fischer Random Chess</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(≠/(⍸'R'=⍵)<⍵⍳'K')∧(≠/2|⍸'B'=⍵)}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   "'RNBQKBNR'",
+   "'BBNRKNRQ'",
+   "'RBBNQNRK'",
+   "'BRBKRNQN'",
+   "'BRBKRNQN'[?⍨8]",
+   "''"
+  ]
+ },
+ "l6": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-7",
+  "title": "Can You Feel the Magic?",
+  "html": "<div>\n      <img src=\"/img/magic-square.png\" style=\"float:right;width:250px;margin-left:20px;\" />\n</div>\n<p><a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Magic_square\">Wikipedia</a> states that, in recreational mathematics, a square array of numbers, usually positive integers, is called a magic square if the sums of the numbers in each row, each column, and both main diagonals are the same.</p>\n<p>Write a function to test whether an array is a magic square. The function must:</p>\n<ul>\n      <li>have a right argument that is a square matrix of integers (not necessarily all positive integers)</li>\n      <li>return 1 if the array represents a magic square, otherwise return 0</li>\n</ul>\n\n<p>💡 Hint: The <em>dyadic transpose</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://aplcart.info/?q=%E2%8D%89#\" class=\"language-APL\" target=\"_blank\">X⍉Y</a> function could be helpful for solving this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 1 1⍴42\n1\n\n      {answer} 3 3⍴4 9 2 3 5 7 8 1 6\n1\n\n      {answer} 2 2⍴1 2 3 4\n0\n</code></pre>\n<p class=\"src\">APL Quest 2021-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/7/\">Can You Feel the Magic?</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "1=∘≢∘∪(+/1 1∘⍉)⍪+/,+⌿,1⊥1 1⍉⌽",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   "1 1⍴42",
+   "3 3⍴4 9 2 3 5 7 8 1 6",
+   "2 2⍴2",
+   "2 2⍴2 2 2 4",
+   "2 2⍴1 2 3 4",
+   "3 3⍴10 3 8 5 7 9 6 11 4",
+   "(0(=+⊢)¯3+?5)×3 3⍴4 9 2 3 5 7 8 1 6",
+   "(0(=+⊢)¯3+?5)+3 3⍴4 9 2 3 5 7 8 1 5",
+   "3 3⍴3 2 4 4 3 2 2 4 3",
+   "3 3⍴2 4 ¯1 ¯1 1 5 6 2 3",
+   "3 3⍴27 15 ¯15 ¯26 13 58 32 5 ¯10",
+   "3 3⍴18 42 ¯47 ¯51 3 79 68 ¯10 3",
+   "3 3⍴12 30 ¯31 ¯41 1 45 36 ¯24 ¯7",
+   "3 3⍴30 18 7 ¯19 ¯7 27 12 12 ¯11",
+   "3 3⍴36 24 ¯21 ¯31 17 83 40 4 ¯17",
+   "3 3⍴9 15 ¯2 ¯4 ¯1 18 18 9 7",
+   "3 3⍴6 3 ¯6 ¯7 5 5 4 ¯5 4",
+   "3 3⍴9 18 ¯22 ¯20 7 18 24 ¯12 17",
+   "3 3⍴30 24 ¯28 ¯38 19 51 36 ¯15 5",
+   "3 3⍴21 6 ¯26 ¯33 6 58 29 5 ¯15",
+   "3 3⍴24 30 ¯5 ¯15 9 25 20 ¯10 9",
+   "3 3⍴12 12 9 13 7 ¯5 8 14 29",
+   "3 3⍴21 15 ¯13 ¯26 4 33 18 ¯6 ¯7",
+   "3 3⍴18 12 47 61 7 ¯15 ¯12 48 35",
+   "3 3⍴10 10 ¯5 ¯29 7 37 28 ¯8 ¯5",
+   "3 3⍴6 9 ¯12 ¯20 1 22 17 ¯7 ¯4",
+   "3 3⍴15 12 ¯13 ¯37 14 67 38 ¯10 ¯14",
+   "3 3⍴12 27 ¯17 ¯23 13 59 43 ¯8 2",
+   "3 3⍴3 30 13 ¯13 8 27 30 ¯18 10",
+   "3 3⍴21 24 ¯12 ¯41 7 61 53 2 2",
+   "3 3⍴48 6 35 ¯31 17 79 32 26 ¯23",
+   "3 3⍴12 24 41 13 7 15 18 12 17",
+   "3 3⍴18 18 ¯17 ¯21 21 19 20 ¯22 21",
+   "3 3⍴9 27 ¯11 ¯36 18 43 44 ¯28 15",
+   "3 3⍴9 21 ¯11 ¯18 18 28 26 ¯22 15",
+   "3 3⍴24 30 ¯28 ¯59 19 78 63 ¯21 5",
+   "3 3⍴27 3 29 ¯11 10 30 15 18 ¯4",
+   "3 3⍴9 30 ¯13 ¯16 11 22 26 ¯22 16",
+   "3 3⍴3 30 17 9 18 26 22 ¯14 18",
+   "3 3⍴27 27 ¯14 ¯48 18 76 47 ¯19 ¯6",
+   "3 3⍴10 9 ¯8 ¯11 3 19 14 1 ¯4",
+   "3 3⍴15 3 ¯7 ¯13 2 22 14 11 ¯8",
+   "3 3⍴15 27 ¯32 ¯22 8 54 33 ¯9 ¯14",
+   "3 3⍴6 6 47 89 11 ¯35 ¯4 74 37",
+   "3 3⍴36 18 37 53 17 3 6 60 7",
+   "3 3⍴48 6 ¯9 ¯29 ¯5 49 26 44 ¯31",
+   "3 3⍴24 6 33 37 19 13 2 38 11",
+   "3 3⍴12 30 6 13 7 19 14 2 8",
+   "3 3⍴15 21 ¯17 ¯11 13 17 19 ¯11 11",
+   "3 3⍴42 24 ¯7 ¯23 19 63 48 24 5",
+   "3 3⍴18 42 ¯31 ¯25 17 55 44 ¯22 7",
+   "3 3⍴30 24 ¯41 ¯41 4 56 46 7 ¯10",
+   "3 3⍴3 27 15 35 8 ¯16 1 4 22",
+   "3 3⍴36 54 ¯23 ¯27 15 31 32 ¯28 21",
+   "3 3⍴3 15 11 34 4 ¯9 ¯9 9 5",
+   "3 3⍴15 15 13 26 11 3 ¯3 12 13",
+   "3 3⍴12 14 ¯3 ¯5 7 21 18 4 1",
+   "3 3⍴21 6 ¯14 ¯41 4 50 34 4 ¯13",
+   "3 3⍴27 12 ¯10 ¯9 12 47 25 19 ¯15",
+   "3 3⍴27 30 ¯35 ¯56 7 83 64 ¯2 ¯16",
+   "3 3⍴24 36 33 17 5 17 22 22 ¯5",
+   "3 3⍴12 12 65 49 1 ¯21 ¯6 42 23",
+   "3 3⍴6 21 15 4 10 19 23 2 5",
+   "3 3⍴18 24 39 31 7 25 38 56 11",
+   "3 3⍴24 54 ¯19 17 35 7 32 ¯16 43",
+   "3 3⍴12 36 ¯29 ¯41 19 41 52 ¯32 23",
+   "3 3⍴3 30 ¯8 12 15 28 23 ¯7 9",
+   "3 3⍴42 18 ¯19 ¯61 41 97 68 ¯10 13",
+   "3 3⍴15 9 16 3 15 7 11 5 9",
+   "3 3⍴15 24 ¯18 ¯28 ¯1 29 28 ¯8 1",
+   "3 3⍴36 54 23 27 27 23 28 10 21",
+   "3 3⍴18 6 13 11 9 7 4 18 7",
+   "0 0⍴0",
+   "⍪¯1",
+   "-4 4⍴16 3 2 13 5 10 11 8 9 6 7 12 4 15 14 1",
+   "-4 4⍴16 3 2 13 5 10 11 8 9 6 7 12 4 15 14 2",
+   "5 5⍴0",
+   "¯50+?3 3⍴100",
+   "↑(1 0 0 1)(0 1 1 0)(0 1 1 0)(1 0 0 1)",
+   "↑(0 1 0 1 0)(0 1 0 1 0)(1 0 0 0 1)(0 1 0 1 0)(0 1 0 1 0)",
+   "⍉↑(0 1 0 1 0)(0 1 0 1 0)(1 0 0 0 1)(0 1 0 1 0)(0 1 0 1 0)"
+  ]
+ },
+ "l7": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-8",
+  "title": "Time to Make a Difference",
+  "html": "<!-- Write a function that returns the number of minutes between two timestamps. -->\n\n<p>Write a function that:</p>\n<ul>\n<li>has a right argument that is a numeric scalar or vector of length up to 3, representing a number of [[[days] hours] minutes] – a single number represents minutes, a 2-element vector represents hours and minutes, and a 3-element vector represents days, hours, and minutes.</li>\n<li>has a similar left argument, although not necessarily the same length as the right argument.</li>\n<li>returns a single number representing the magnitude of the difference in minutes between the arguments.</li>\n</ul>\n<p>💡 Hint: The functions <em>decode</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Decode.htm\" class=\"language-APL\" target=\"_blank\">X⊥Y</a> and <em>take</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Take.htm\" class=\"language-APL\" target=\"_blank\">↑</a>  could be useful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2 30 {answer} 5 15\n165\n      5 15 {answer} 2 30\n165\n      1 0 0 {answer} 0 ⍝ number of minutes in a day\n1440\n      1 0 0 {answer} ⍬ ⍝ don&#39;t forget to handle empty arguments!\n1440\n      1 0 {answer} ¯1 0\n120\n      1.5 0 {answer} 90\n0\n</code></pre>\n<p class=\"src\">APL Quest 2021-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/8/\">Time to Make a Difference</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{|-/(0 24 60⊥¯3∘↑)¨⍺⍵}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   [
+    "2 30",
+    "5 15"
+   ],
+   [
+    "5 15",
+    "2 30"
+   ],
+   [
+    "1 0 0",
+    "0"
+   ],
+   [
+    "1 0",
+    "¯1 0"
+   ],
+   [
+    "1.5 0",
+    "90"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?1⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?2⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?3⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "⍬"
+   ],
+   [
+    "¯100+?2⍴200",
+    "⍬"
+   ],
+   [
+    "¯100+?3⍴200",
+    "⍬"
+   ],
+   [
+    "¯100+?3⍴200",
+    "⍬"
+   ],
+   [
+    "⍬",
+    "⍬"
+   ]
+  ]
+ },
+ "l8": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-9",
+  "title": "In the Long Run",
+  "html": "<!-- Write a function that returns an integer singleton that represents the highest number of consecutive days where the price increased, decreased, or remained the same, relative to the previous day. -->\n<p>Write a function that:</p>\n<ul>\n      <li>has a right argument that is a numeric vector of 2 or more elements representing daily prices of a stock.</li>\n      <li>returns an integer singleton that represents the highest number of consecutive days where the price increased, decreased, or remained the same, relative to the previous day.</li>\n</ul>\n\n<p>💡 Hint: The <em>N-wise reduction</em> operator <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Operators/Reduce%20N%20Wise.htm\" class=\"language-APL\" target=\"_blank\">X f/ Y</a> function could be useful when solving this problem.</p>\n<h3>Examples (the longest runs are highlighted)</h3>\n<pre class=\"language-APL\">\n      {answer} 1 <span style=\"background-color: #5e81ac\">2 3 5</span> 5 5 6 4 3\n3\n      {answer} 1 2 3 4 <span style=\"background-color: #5e81ac\">4 4 4 4</span> 5 4 3\n4\n      {answer} 1 <span style=\"background-color: #5e81ac\">2</span>\n1\n</pre><p class=\"src\">APL Quest 2021-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/9/\">In the Long Run</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⌈/¯2-/⍸1,1,⍨2≠/×2-/⍵}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   "1 2 3 5 5 5 6 4 3",
+   "1 2 3 4 4 4 4 4 5 4 3",
+   "1 2",
+   "?100⍴⍨10+?10",
+   "1 0",
+   "10+0.1×⍳20",
+   "¯0.1+0.1×⍳20",
+   "¯0.1+0.1×⍳10",
+   "10⍴1"
+  ]
+ },
+ "l9": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2021-10",
+  "title": "On the Right Side",
+  "html": "<!-- Write a function that returns a right-aligned character array with restricted width. -->\n<p>Write a function that:</p>\n- has a right argument <code class=\"language-APL\">T</code> that is a character scalar, vector or a vector of character vectors/scalars.\n- has a left argument <code class=\"language-APL\">W</code> that is a positive integer specifying the width of the result.\n- returns a right-aligned character array <code class=\"language-APL\">R</code> of shape <code class=\"language-APL\">((2=|≡T)/≢T),W</code> meaning <code class=\"language-APL\">R</code> is one of the following:\n    - a <code class=\"language-APL\">W</code>-wide vector if <code class=\"language-APL\">T</code> is a simple vector or scalar.\n    - a <code class=\"language-APL\">W</code>-wide matrix with the same number rows as elements of <code class=\"language-APL\">T</code> if <code class=\"language-APL\">T</code> is a vector of vectors/scalars.\n- if an element of <code class=\"language-APL\">T</code> has length greater than <code class=\"language-APL\">W</code>, truncate it after <code class=\"language-APL\">W</code> characters.\n\n<p>💡 Hint: Your solution might make use of <em>take</em>\n      <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Take.htm\" class=\"language-APL\" target=\"_blank\">X ↑ Y</a>.</p>\n<h3>Examples:</h3>\n<p>In these examples, <code class=\"language-APL\">⍴⎕←</code> is inserted to display first the result and then its shape.</p>\n\n<pre><code class=\"language-APL\">\n      ⍴⎕←6 {answer} &#39;⍒&#39;\n     ⍒\n6\n\n      ⍴⎕←8 {answer} &#39;K&#39; &#39;E&#39; &#39;Iverson&#39;\n       K\n       E\n Iverson\n3 8\n\n      ⍴⎕←10 {answer} &#39;Parade&#39; \n    Parade\n10\n\n      ⍴⎕←8 {answer} &#39;Longer Phrase&#39; &#39;APL&#39; &#39;Parade&#39; \nr Phrase\n     APL\n  Parade\n3 8\n\n      starsForSpaces←&#39;*&#39;@(=∘&#39; &#39;)\n      starsForSpaces 6 {answer} &#39;⍒&#39;\n*****⍒\n  \n</code></pre>\n<p class=\"src\">APL Quest 2021-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/10/\">On the Right Side</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⌽⍺↑⍤1↑⌽¨⊆⍵}",
+  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "a": [
+   [
+    "6",
+    "'⍒'"
+   ],
+   [
+    "8",
+    "'K' 'E' 'Iverson'"
+   ],
+   [
+    "10",
+    "'Parade'"
+   ],
+   [
+    "8",
+    "'Longer Phrase' 'APL' 'Parade'"
+   ],
+   [
+    "2+?5",
+    "⎕A[10?26]"
+   ],
+   [
+    "1",
+    "'a'"
+   ],
+   [
+    "0",
+    "'abc'"
+   ],
+   [
+    "0",
+    "'abc' 'd'"
+   ],
+   [
+    "1",
+    "' '"
+   ],
+   [
+    "0",
+    "'ab '"
+   ],
+   [
+    "0",
+    "'a  ' 'd'"
+   ],
+   [
+    "0",
+    "0⍴⊂''"
+   ],
+   [
+    "0",
+    "' '"
+   ],
+   [
+    "5",
+    "''"
+   ],
+   [
+    "5",
+    "'' '' ''"
+   ],
+   [
+    "5",
+    "0⍴⊂''"
+   ],
+   [
+    "5",
+    "' '"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "name": "2017 · The Helix Garden",
+ "theme": {
+  "w": "🧬",
+  "wall": "rgba(90,180,140,0.42)",
+  "back": "#0b1612",
+  "spot": "#e0f5ec"
+ },
+ "year": 2017,
+ "M": [
+  "w   w w w w w w w w w ",
+  "                      ",
+  "w   w w w w w w w w w ",
+  "w   l0    l3    l6  w ",
+  "w   w w w w w w w w w ",
+  "w   w   w       l7  w ",
+  "w   w   w       w   w ",
+  "w   l1  l4      w   w ",
+  "w   w w w w w w w w w ",
+  "w   l2  l5  l8  l9  w ",
+  "w   w w w w w w w w w "
+ ],
+ "l0": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-1",
+  "title": "What an Odd Bunch",
+  "html": "<p>Write a function that will return the first n odd natural numbers.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 5\n1 3 5 7 9\n     {answer} 1\n1     \n     {answer} 0 ⍝ should return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2017-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/1/\">What an Odd Bunch</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{¯1+2×⍳⍵}",
+  "a": [
+   "5",
+   "8",
+   "10",
+   "20",
+   "?20",
+   "0",
+   "1"
+  ]
+ },
+ "l1": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-2",
+  "title": "Good Evening",
+  "html": "<p>Write a function that takes an integer array and replaces all the odd numbers with the next greater even number.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5\n2 2 4 4 6       \n     {answer} ⍬ ⍝ should return an empty vector      \n\n     {answer} 4 4⍴⍳16 ⍝ should work with arrays of any rank  \n 2  2  4  4\n 6  6  8  8\n10 10 12 12\n14 14 16 16\n</code></pre>\n<p class=\"src\">APL Quest 2017-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/2/\">Good Evening</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⍵+2|⍵}",
+  "a": [
+   "1 2 3 4 5",
+   "4 4⍴⍳16",
+   "2 3⍴⍳6",
+   "⍳20",
+   "⍳?20",
+   "4 4⍴⍳?10",
+   "0",
+   "(?4 4 4)⍴⍳?10",
+   "((?4)⍴?5)⍴⍳?25",
+   "¯3 ¯1 ¯4 1 5 9 2",
+   "127 32767+?100 100"
+  ]
+ },
+ "l2": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-3",
+  "title": "Miss Quoted",
+  "html": "<!-- write a function that will remove text found between pairs of double quotes. -->\n<p>Write a function that will remove text found between pairs of double quotes (<code>&quot;</code>).</p>\n<p>💡 Hint: One technique is to use <code>≠\\</code>, but there are many ways to solve this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;this &quot;is&quot; a test&#39;\nthis &quot;&quot; a test\n     {answer} &#39;this is a test&#39;\nthis is a test\n     {answer} &#39;this &quot;is&quot; a &quot;test&quot;&#39;\nthis &quot;&quot; a &quot;&quot;\n     {answer} &#39;&#39;  ⍝ should return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2017-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/3/\">Miss Quoted</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⍵{⍺[⍸0=⍵-⌽1↓⌽(⍵,0)>(0,⍵)]}≠\\'\"'=⍵}",
+  "a": [
+   "'this \"is\" a test'",
+   "'this is a test'",
+   "'this \"is\" a \"test\"'",
+   "''",
+   "'\"this is a test\"'",
+   "'\"',⎕A[?10⍴26],'\"'",
+   "{⍵,'\"'⍴⍨2|'\"'+.=⍵}(⎕A,'\"')[?50⍴27]",
+   "'\"\"'",
+   "'\"\"\"\"'"
+  ]
+ },
+ "l3": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-4",
+  "title": "Slice(s) of Pie(s)",
+  "html": "<p>Write a function that calculates and returns the areas of 0 or more pie slices. The left argument is 0 or more angles (in degrees). The right argument is 0 or more pie diameters. If the number of angles and diameters are not equal to each other (and neither is a single number), a <code>LENGTH ERROR</code> should be generated. </p>\n<div align=\"center\">\n<img src=\"../../img/pie.png\" style=\"width:60vw\" class=\"fi\">\n</div>\n\n<p>💡 Hint: If you use APL properly, you should not have to check for the length of either argument – it will just work.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      60 {answer} 12 \n18.84955592 \n      0 {answer} 12  ⍝ 0 degree slice\n0\n      60 {answer} 0  ⍝ 0 diameter pie\n0\n      60 {answer} 9 12 15  ⍝ 60 degree slices of 3 different pies\n10.60287521 18.84955592 29.45243113 \n      60 90 120 {answer} 12 ⍝ 3 different size slices of the same pie \n18.84955592 28.27433388 37.69911184\n      60 90 120 {answer} 9 12 15 ⍝ different sizes of different pies\n10.60287521 28.27433388 58.90486225 \n      60 90 120 {answer} 9 12 ⍝ 3 slices, 2 pies? \nLENGTH ERROR\n</code></pre>\n<p class=\"src\">APL Quest 2017-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/4/\">Slice(s) of Pie(s)</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{○((⍵*2)÷4)×⍺÷360}",
+  "a": [
+   [
+    "60",
+    "12"
+   ],
+   [
+    "0",
+    "12"
+   ],
+   [
+    "60",
+    "9 12 15"
+   ],
+   [
+    "60",
+    "0"
+   ],
+   [
+    "60 90 120",
+    "12"
+   ],
+   [
+    "60 90 120",
+    "9 12 15"
+   ],
+   [
+    "60 90 120",
+    "9 12 15"
+   ],
+   [
+    "?90 90 90 90",
+    "?20 20 20 20"
+   ]
+  ]
+ },
+ "l4": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-5",
+  "title": "DNA?",
+  "html": "<p>Write a function that takes a string representing a nucleotide and returns a <code>1</code> if it is a valid DNA string, <code>0</code> otherwise. In other words, are all the characters in the string in the set <code>&#39;ACGT&#39;</code>?</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;ATGCTTCAGAAAGGTCTTACG&#39;\n1\n     {answer} &#39;Dyalog&#39;\n0\n     {answer} &#39;&#39;       ⍝ an empty string is valid\n1\n     {answer} &#39;T&#39;      \n1  \n</code></pre>\n<p class=\"src\">APL Quest 2017-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/5/\">DNA?</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(≢⍵)=+/+⌿'ACGT'∘.=⍵}",
+  "a": [
+   "'Dyalog'",
+   "'ATGCTTCAGAAAGGTCTTACG'",
+   "'T'",
+   "'ACGT'",
+   "''",
+   "(?50)⍴'ACGT'"
+  ]
+ },
+ "l5": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-6",
+  "title": "k-mers",
+  "html": "<p>The term k-mer typically refers to all the possible substrings of length k that are contained in a string. In computational genomics, k-mers refer to all the possible subsequences (of length k) from a read obtained through DNA Sequencing. Write a function that takes a character vector as its right argument and k (the substring length) as its left argument and returns a vector of the k-mers of the original string.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      4 {answer} &#39;ATCGAAGGTCGT&#39;\n┌────┬────┬────┬────┬────┬────┬────┬────┬────┐\n│ATCG│TCGA│CGAA│GAAG│AAGG│AGGT│GGTC│GTCG│TCGT│\n└────┴────┴────┴────┴────┴────┴────┴────┴────┘\n      4 {answer} &#39;AC&#39;    ⍝  k&gt;string length? Return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2017-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/6/\">k-mers</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "(-⊣)↓⊣,/⊢,⍴",
+  "p": "{0::⍵ ⋄ (0,,¨) ⍵}",
+  "a": [
+   [
+    "4",
+    "'ATCGAAGGTCGT'"
+   ],
+   [
+    "5",
+    "⎕A[?20⍴26]"
+   ],
+   [
+    "?10",
+    "⎕A[?20⍴26]"
+   ],
+   [
+    "4",
+    "'AC'"
+   ],
+   [
+    "1",
+    "'ATCGAAGGTCGT'"
+   ],
+   [
+    "4",
+    "''"
+   ],
+   [
+    "?5",
+    "⎕A[?(?26)⍴26]"
+   ],
+   [
+    "20",
+    "⎕A[?20⍴26]"
+   ],
+   [
+    "?5",
+    "'ACGT'[?(?26)⍴4]"
+   ]
+  ]
+ },
+ "l6": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-7",
+  "title": "Counting DNA Nucleotides",
+  "html": "<p>Write a function that takes a character vector representing a DNA string and returns 4 integers of the number of occurrences for each of the symbols &#39;A&#39;, &#39;C&#39;, &#39;G&#39;, and &#39;T&#39; respectively.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;AGCTTTTCATTCTGACTGCTGTCTTTAAAAAAAGAGTGTCTGATAGCAG&#39; \n14 8 10 17\n     {answer} &#39;CCAAATGGGG&#39;\n3 2 4 1\n     {answer} &#39;&#39;\n0 0 0 0\n     {answer} ,&#39;G&#39;\n0 0 1 0\n</code></pre>\n<p class=\"src\">APL Quest 2017-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/7/\">Counting DNA Nucleotides</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{+/'ACGT'∘.=⍵}",
+  "a": [
+   "'CCAAATGGGG'",
+   "'AGCTTTTCATTCTGACTGCTGTCTTTAAAAAAAGAGTGTCTGATAGCAG'",
+   ",'T'",
+   "'GACT'",
+   "''",
+   "'CCCCCCCCCCCCCCCC'"
+  ]
+ },
+ "l7": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-8",
+  "title": "Be the First 1",
+  "html": "<p>Write a function that takes a Boolean vector or scalar and “turns off” all the 1s after the first 1.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 0 1 0 1 0 0 1\n0 1 0 0 0 0 0\n     {answer} ⍬ ⍝ should return an empty vector      \n\n     {answer} 0 0 0 0 ⍝ no 1&#39;s?  no problem!\n0 0 0 0\n</code></pre>\n<p class=\"src\">APL Quest 2017-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/8/\">Be the First 1</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "<\\",
+  "a": [
+   "0 1 0 1 0 0 1",
+   "0 0 0 0",
+   "1 1 1 1",
+   "(?2 2 2 2 2 2 2 2)-1",
+   "⍬",
+   "0",
+   "1",
+   ",0",
+   ",1",
+   "(?(?10)⍴2)-1"
+  ]
+ },
+ "l8": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-9",
+  "title": "Double Trouble",
+  "html": "<p>Write a function that takes a character vector or scalar and returns a Boolean vector indicating anywhere an element is followed by an element of the same value.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;bookkeeper&#39;\n0 1 0 1 0 1 0 0 0 0  \n     {answer} &#39;&#39;  ⍝ should return an empty vector      \n\n     {answer} &#39;aaaaaa&#39;\n1 1 1 1 1 0\n     {answer} &#39;d&#39;\n0 \n</code></pre>\n<p class=\"src\">APL Quest 2017-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/9/\">Double Trouble</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{((1↓⍵),' ')=⍵}",
+  "a": [
+   "'bookkeeper'",
+   "'aaaaaaaaaaaaaa'",
+   "''",
+   "'d'",
+   "⎕A[?26⍴26]",
+   "⎕A[(20+?30)⍴? (?10)⍴26]"
+  ]
+ },
+ "l9": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2017-10",
+  "title": "Squaring Off",
+  "html": "<p>Write a function that will reshape a given array into the smallest square matrix that will contain all the elements of the argument, padding with additional elements if necessary. The pad element should be <code>0</code> if the array is numeric and space <code>&#39; &#39;</code> if the array is character.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4\n1 2 \n3 4\n     {answer} 1 2 3 4 5\n1 2 3 \n4 5 0 \n0 0 0\n     {answer} &#39;Dyalog APL&#39;       ⍝ should work with any data\nDyal  \nog A  \nPL     \n      &#39; &#39;={answer} &#39;Dyalog APL&#39;   ⍝ show where the spaces are\n0 0 0 0\n0 0 1 0\n0 0 1 1 \n1 1 1 1  \n     {answer} 100  ⍝ should return a 1×1 matrix \n100\n     {answer} ⍬    ⍝ should return a 0×0 matrix\n\n      ⍴{answer} ⍬   ⍝ should return a 0×0 matrix\n0 0\n</code></pre>\n<p class=\"src\">APL Quest 2017-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/10/\">Squaring Off</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(⌈(≢⍵)*0.5){↑⍺↑⍵⊂⍨(≢⍵)⍴⍺↑1}⍵}",
+  "a": [
+   "1 2 3 4",
+   "1 2 3 4 5",
+   "'Dyalog APL'",
+   "100",
+   "⍬",
+   "⍳?20",
+   "⎕A[⍳?26]",
+   "?(?20)⍴20",
+   "⎕A[?(?26)⍴26]"
+  ]
+ }
+}
