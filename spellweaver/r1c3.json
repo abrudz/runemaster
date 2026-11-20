@@ -26,7 +26,7 @@
   "free": 1,
   "src": "2016-1",
   "title": "Statistics - Mean",
-  "html": "<p>Write a function that takes a numeric array as its right argument and returns the mean (average) of the array.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6\n3.5\n     {answer} ⍬           ⍝ the average of an empty vector is 0 \n0\n     {answer} 17          ⍝ your solution should work with a scalar argument\n17 \n     {answer} 5 3⍴⍳15     ⍝ and average the columns of a matrix\n7 8 9\n     {answer} 3 3 3⍴⍳15   ⍝ or the matrices of a 3D array etc.\n5 6  7\n8 9 10\n6 7  8\n</code></pre>\n<p class=\"src\">APL Quest 2016-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/1/\">Statistics - Mean</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a numeric array as its right argument and returns the mean (average) of the array.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6\n3.5\n     {answer} ⍬           ⍝ the average of an empty vector is 0 \n0\n     {answer} 17          ⍝ your solution should work with a scalar argument\n17 \n     {answer} 5 3⍴⍳15     ⍝ and average the columns of a matrix\n7 8 9\n     {answer} 3 3 3⍴⍳15   ⍝ or the matrices of a 3D array etc.\n5 6  7\n8 9 10\n6 7  8\n</code></pre>\n<p class=\"src\">APL Quest 2016-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/1/\">Statistics - Mean</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{(0<≢⍵)×(+⌿⍵)÷≢⍵}",
   "p": "{0::⍵ ⋄ (,) ⍵}",
   "a": [
@@ -47,7 +47,7 @@
   "free": 1,
   "src": "2016-2",
   "title": "Statistics - Median",
-  "html": "<p>Write a function that takes a numeric vector as its right argument and returns the median of the array. The median is the number separating the higher half of the vector from the lower half. The median can be found by arranging all the observations from lowest value to highest value and picking the middle one. If there is an even number of observations, then there is no single middle value; the median is then defined to be the mean of the two middle values.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6 7 8 9 \n5\n     {answer} 1 8 2 7 3 6 4 5\n4.5\n     {answer} ⍬\n0\n     {answer} ,7 \n7\n</code></pre>\n<p class=\"src\">APL Quest 2016-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/2/\">Statistics - Median</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a numeric vector as its right argument and returns the median of the array. The median is the number separating the higher half of the vector from the lower half. The median can be found by arranging all the observations from lowest value to highest value and picking the middle one. If there is an even number of observations, then there is no single middle value; the median is then defined to be the mean of the two middle values.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6 7 8 9 \n5\n     {answer} 1 8 2 7 3 6 4 5\n4.5\n     {answer} ⍬\n0\n     {answer} ,7 \n7\n</code></pre>\n<p class=\"src\">APL Quest 2016-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/2/\">Statistics - Median</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{(0,(,⍵)[⍋,⍵],0){0.5×⍺[⌈⍵]+⍺[⌊⍵]}0.5×1+≢⍵,0 0}",
   "a": [
    "1 2 3 4 5 6 7 8 9",
@@ -68,7 +68,7 @@
   "free": 1,
   "src": "2016-3",
   "title": "Statistics - Mode",
-  "html": "<p>Write a function that takes a numeric vector or scalar as its right argument and returns the mode (that is, the most common value) of the array. If more than one number occurs the greatest number of times, return all such numbers.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 2 1 4 3 2 5 1 2\n2\n     {answer} ⍬   ⍝ should return an empty vector       \n\n     {answer} 1 2 3 4 1 2\n1 2 \n</code></pre>\n<p class=\"src\">APL Quest 2016-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/3/\">Statistics - Mode</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a numeric vector or scalar as its right argument and returns the mode (that is, the most common value) of the array. If more than one number occurs the greatest number of times, return all such numbers.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 2 1 4 3 2 5 1 2\n2\n     {answer} ⍬   ⍝ should return an empty vector       \n\n     {answer} 1 2 3 4 1 2\n1 2 \n</code></pre>\n<p class=\"src\">APL Quest 2016-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/3/\">Statistics - Mode</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{(∪⍵){↑⍺[⍸⍵=(,⍵)[(⍒,⍵)[(0<(≢⍺))⍴1]]]}+/(∪⍵)∘.=⍵}",
   "a": [
    "1 2 3 4 1 2",
@@ -90,7 +90,7 @@
   "free": 1,
   "src": "2016-4",
   "title": "Just Meshing Around",
-  "html": "<p>Write a function that takes vectors as its left and right arguments and returns them “meshed” into a single vector formed by alternately taking successive elements from each argument. The arguments do not have to be the same length. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;MENS&#39; {answer} &#39;EKES&#39; \nMEEKNESS\n      &#39;Dyalog&#39; {answer} &#39;APL&#39;   \nDAyPaLlog\n      &#39;APL&#39; {answer} &#39;Dyalog&#39; \nADPyLalog\n       1 3 5 7 {answer} 2 4 6 8   ⍝ should work with numeric vectors \n1 2 3 4 5 6 7 8\n       &#39;&#39; {answer} &#39;Hello&#39;  ⍝ either or both arguments could be empty\nHello\n</code></pre>\n<p class=\"src\">APL Quest 2016-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/4/\">Just Meshing Around</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes vectors as its left and right arguments and returns them “meshed” into a single vector formed by alternately taking successive elements from each argument. The arguments do not have to be the same length. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;MENS&#39; {answer} &#39;EKES&#39; \nMEEKNESS\n      &#39;Dyalog&#39; {answer} &#39;APL&#39;   \nDAyPaLlog\n      &#39;APL&#39; {answer} &#39;Dyalog&#39; \nADPyLalog\n       1 3 5 7 {answer} 2 4 6 8   ⍝ should work with numeric vectors \n1 2 3 4 5 6 7 8\n       &#39;&#39; {answer} &#39;Hello&#39;  ⍝ either or both arguments could be empty\nHello\n</code></pre>\n<p class=\"src\">APL Quest 2016-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/4/\">Just Meshing Around</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{((↓⍺),(↓⍵))[⍒(≢⍺),(≢⍵)]{(,↑⍵[⍳≢↑⍺[2]]),(↑⍺[1])[(≢↑⍺[2])+⍳(≢↑⍺[1])-(≢↑⍺[2])]}(⍵,⍺),¨⍨(⍺,⍵)}",
   "a": [
    [
@@ -145,7 +145,7 @@
   "free": 1,
   "src": "2016-5",
   "title": "You're Unique, Just Like Everyone Else",
-  "html": "<p>Write a function that takes a vector as its right argument and returns elements that occur only once in the vector.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5\n1 2 3 4 5\n     {answer} 1 2 3 4 5 4 3 2 1 \n5\n     {answer} &#39;hello world&#39; \nhe wrd\n</code></pre>\n<p class=\"src\">APL Quest 2016-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/5/\">You're Unique, Just Like Everyone Else</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a vector as its right argument and returns elements that occur only once in the vector.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5\n1 2 3 4 5\n     {answer} 1 2 3 4 5 4 3 2 1 \n5\n     {answer} &#39;hello world&#39; \nhe wrd\n</code></pre>\n<p class=\"src\">APL Quest 2016-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/5/\">You're Unique, Just Like Everyone Else</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{⍵[⍸1=+/⍵∘.=⍵]}",
   "a": [
    "1 2 3 4 5",
@@ -168,7 +168,7 @@
   "free": 1,
   "src": "2016-6",
   "title": "Shorter Ones to the Front",
-  "html": "<p>Write a function that takes a vector of vectors as its right argument and returns it sorted by the length of each element. An element of the vector can be scalar or an empty vector. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;one&#39; &#39;two&#39; &#39;three&#39; &#39;four&#39; &#39;five&#39; &#39;six&#39;\n┌───┬───┬───┬────┬────┬─────┐\n│one│two│six│four│five│three│\n└───┴───┴───┴────┴────┴─────┘\n     {answer} (2 4 3) (4 5) 1 (7 3)\n┌─┬───┬───┬─────┐\n│1│4 5│7 3│2 4 3│\n└─┴───┴───┴─────┘\n     {answer} ⍬   ⍝ should return an empty vector      \n\n     {answer} &#39;one&#39; 2 &#39;three&#39; &#39;&#39; &#39;four&#39; (5 6 7 8)\n┌┬─┬───┬────┬───────┬─────┐\n││2│one│four│5 6 7 8│three│\n└┴─┴───┴────┴───────┴─────┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/6/\">Shorter Ones to the Front</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a vector of vectors as its right argument and returns it sorted by the length of each element. An element of the vector can be scalar or an empty vector. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;one&#39; &#39;two&#39; &#39;three&#39; &#39;four&#39; &#39;five&#39; &#39;six&#39;\n┌───┬───┬───┬────┬────┬─────┐\n│one│two│six│four│five│three│\n└───┴───┴───┴────┴────┴─────┘\n     {answer} (2 4 3) (4 5) 1 (7 3)\n┌─┬───┬───┬─────┐\n│1│4 5│7 3│2 4 3│\n└─┴───┴───┴─────┘\n     {answer} ⍬   ⍝ should return an empty vector      \n\n     {answer} &#39;one&#39; 2 &#39;three&#39; &#39;&#39; &#39;four&#39; (5 6 7 8)\n┌┬─┬───┬────┬───────┬─────┐\n││2│one│four│5 6 7 8│three│\n└┴─┴───┴────┴───────┴─────┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/6/\">Shorter Ones to the Front</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{⍵[⍋≢¨⍵]}",
   "a": [
    "(2 4 3) (4 5) 1 (7 3)",
@@ -187,7 +187,7 @@
   "free": 1,
   "src": "2016-7",
   "title": "3s and 5s",
-  "html": "<p>Write a function that takes a numeric vector and returns all elements that are divisible by 3 or 5.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6 7 8 9 10\n3 5 6 9 10\n     {answer} ⍬   ⍝ should return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2016-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/7/\">3s and 5s</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a numeric vector and returns all elements that are divisible by 3 or 5.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6 7 8 9 10\n3 5 6 9 10\n     {answer} ⍬   ⍝ should return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2016-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/7/\">3s and 5s</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{⍵[⍸(0=3|⍵)∨(0=5|⍵)]}",
   "a": [
    "4 5 7 7 9 9 11",
@@ -211,7 +211,7 @@
   "free": 1,
   "src": "2016-8",
   "title": "Separating Out the Negative",
-  "html": "<p>Write a function that takes a numeric vector and returns a two element vector whose first element contains the values less than 0 (zero) in the vector and the second element contains all values greater than or equal to 0. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 0 1 ¯2 3 ¯4 ¯5 6 7 8 ¯9 10 \n┌───────────┬──────────────┐\n│¯2 ¯4 ¯5 ¯9│0 1 3 6 7 8 10│\n└───────────┴──────────────┘\n     {answer} 1 2 3 4 5\n┌┬─────────┐\n││1 2 3 4 5│\n└┴─────────┘\n     {answer} ⍬   ⍝ should return a vector of two empty vectors \n┌┬┐\n│││\n└┴┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/8/\">Separating Out the Negative</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Weave a spell that takes a numeric vector and returns a two element vector whose first element contains the values less than 0 (zero) in the vector and the second element contains all values greater than or equal to 0. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 0 1 ¯2 3 ¯4 ¯5 6 7 8 ¯9 10 \n┌───────────┬──────────────┐\n│¯2 ¯4 ¯5 ¯9│0 1 3 6 7 8 10│\n└───────────┴──────────────┘\n     {answer} 1 2 3 4 5\n┌┬─────────┐\n││1 2 3 4 5│\n└┴─────────┘\n     {answer} ⍬   ⍝ should return a vector of two empty vectors \n┌┬┐\n│││\n└┴┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/8/\">Separating Out the Negative</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{(⍵/⍨0>⍵)(⍵/⍨0≤⍵)}",
   "p": "{0::⍵ ⋄ ({⍵[⍋⍵]}¨) ⍵}",
   "a": [
@@ -231,7 +231,7 @@
   "free": 1,
   "src": "2016-9",
   "title": "Delimited Text",
-  "html": "<p>It&#39;s common to encounter delimited text – for example, comma- separated values in a file.</p>\n<p>Write a function that takes a character vector as its right argument and one or more characters as its left argument, where those characters are delimiters in the right argument. The function should return the delimited text as a vector of vectors.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;,&#39; {answer} &#39;comma,delimited,values&#39; \n┌─────┬─────────┬──────┐\n│comma│delimited│values│\n└─────┴─────────┴──────┘\n      &#39; &#39; {answer} &#39;break up words&#39;\n┌─────┬──┬─────┐\n│break│up│words│\n└─────┴──┴─────┘\n      &#39;,&#39; {answer} &#39;,&#39; \n┌┬┐\n│││\n└┴┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/9/\">Delimited Text</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>It&#39;s common to encounter delimited text – for example, comma- separated values in a file.</p>\n<p>Weave a spell that takes a character vector as its right argument and one or more characters as its left argument, where those characters are delimiters in the right argument. The spell should return the delimited text as a vector of vectors.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;,&#39; {answer} &#39;comma,delimited,values&#39; \n┌─────┬─────────┬──────┐\n│comma│delimited│values│\n└─────┴─────────┴──────┘\n      &#39; &#39; {answer} &#39;break up words&#39;\n┌─────┬──┬─────┐\n│break│up│words│\n└─────┴──┴─────┘\n      &#39;,&#39; {answer} &#39;,&#39; \n┌┬┐\n│││\n└┴┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/9/\">Delimited Text</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "1↓¨,⍨∘⊃⍨(∊⊂⊣)⊣",
   "a": [
    [
@@ -270,7 +270,7 @@
   "free": 1,
   "src": "2016-10",
   "title": "Order Total ",
-  "html": "<p>Suppose you have a numeric vector that is the list of prices for a set of retail products. You also have a numeric vector that is the number ordered of each product. Write a function that takes as its right argument a vector of prices and as its left argument a numeric vector that indicates the number ordered and returns the total cost for the order. In case you hadn&#39;t realized it, this is an application the dot product. The dot product of two vectors <span class=\"math\"><i>A</i> = [<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>, …,<i>A</i><sub>n</sub>]</span> and <span class=\"math\"><i>B</i> = [<i>B</i><sub>1</sub>, <i>B</i><sub>2</sub>, …,<i>B</i><sub>n</sub>]</span> is defined as</p>\n<p style=\"overflow-x: auto;\">\n  <img src=\"../../img/innerprod.svg\" style=\"width: 30em\" class=\"fi\">\n</p>\n\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      5 0 2 {answer} 2.99 4.99 1.99\n18.93\n      0 0 0 {answer} 2.99 4.99 1.99\n0 \n</code></pre>\n<p class=\"src\">APL Quest 2016-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/10/\">Order Total </a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "html": "<p>Suppose you have a numeric vector that is the list of prices for a set of retail products. You also have a numeric vector that is the number ordered of each product. Weave a spell that takes as its right argument a vector of prices and as its left argument a numeric vector that indicates the number ordered and returns the total cost for the order. In case you hadn&#39;t realized it, this is an application the dot product. The dot product of two vectors <span class=\"math\"><i>A</i> = [<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>, …,<i>A</i><sub>n</sub>]</span> and <span class=\"math\"><i>B</i> = [<i>B</i><sub>1</sub>, <i>B</i><sub>2</sub>, …,<i>B</i><sub>n</sub>]</span> is defined as</p>\n<p style=\"overflow-x: auto;\">\n  <img src=\"../../img/innerprod.svg\" style=\"width: 30em\" class=\"fi\">\n</p>\n\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      5 0 2 {answer} 2.99 4.99 1.99\n18.93\n      0 0 0 {answer} 2.99 4.99 1.99\n0 \n</code></pre>\n<p class=\"src\">APL Quest 2016-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/10/\">Order Total </a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
   "f": "{+/⍺×⍵}",
   "a": [
    [

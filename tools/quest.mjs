@@ -14,6 +14,13 @@ const src=async(y,n)=>{                               // raw page markdown (cach
 const FIX={"2019-7":{p:"⎕FMT↑⍣≡"}}                     // TryAPL rejects ⎕R with ⍠ options (Invalid input source)
 const pre=p=>p&&`{0::⍵ ⋄ (${p.replaceAll("819⌶","(¯1⎕C)")}) ⍵}`   // as apl.quest's dyalog-run.js: error → identity; TryAPL bans 819⌶
 const one=a=>a.every(x=>Array.isArray(x)&&x.length==1)?a.map(([x])=>x):a   // [["⍳9"],…] is monadic, not dyadic
+const SPELL=[                                          // Spellweaver voice: the player weaves spells, not writes functions
+  [/\b([Ww])rite a (monadic |dyadic )?function\b/g,(_,w,k="")=>`${w=="W"?"W":"w"}eave a ${k}spell`],
+  [/\bimplement a function\b/g,"weave a spell"],
+  [/\byour function\b/g,"your spell"],
+  [/\bThe function (should|must)\b/g,"The spell $1"],
+  [/\bapplying the function\b/g,"applying the spell"]]    // built-in hints ("the rotate function ⌽") stay: those are runes
+const voice=h=>h.split(/(<pre>[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>|<[^>]*>)/).map((t,k)=>k%2?t:SPELL.reduce((t,[a,b])=>t.replace(a,b),t)).join``   // prose only, never code/tags
 const quest=async(y,n)=>{
   const t=await src(y,n)
   const title=t.match(/^title: "APL Quest \d+-\d+: (.*)"$/m)[1].replace(/\\"/g,'"')
@@ -21,7 +28,7 @@ const quest=async(y,n)=>{
     .replaceAll("(your_function)","{answer}").replaceAll("your_function","{answer}")
   const tc=JSON.parse(t.match(/testCases=(\{.*\})\s*$/m)[1])
   Object.assign(tc,FIX[`${y}-${n}`])
-  const html=marked.parse(body.trim()).replace(/<a href=/g,'<a target="_blank" rel="noopener" href=')
+  const html=voice(marked.parse(body.trim())).replace(/<a href=/g,'<a target="_blank" rel="noopener" href=')
     +`<p class="src">APL Quest ${y}-${n}: <a target="_blank" rel="noopener" href="https://apl.quest/${y}/${n}/">${title}</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>`
   return{req:"",add:"",free:1,src:`${y}-${n}`,title,html,f:tc.f,...tc.p&&{p:pre(tc.p)},a:one([...tc.a,...tc.b??[]])}   // a+b: engine checks one case list
 }
