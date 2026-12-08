@@ -67,7 +67,7 @@ const chk=()=>{
   $$`#M .a`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?e.innerHTML="🍎":0)   // met-prereq apples shed their lock (non-blocking, so class stays "a")
   $$`#M .p`.forEach(e=>pok(e,bi)?e.innerHTML="🌀":0)                          // portal opens once every apple is gathered
 }
-const pok=(e,bi)=>(!j[e.id].all||apples.length>=NA)&&reqs(e).every(r=>~bi.indexOf(r))   // portal open? (all: needs every apple)
+const pok=(e,bi)=>(!j[e.id].all||cheating||apples.length>=NA)&&reqs(e).every(r=>~bi.indexOf(r))   // portal open? (all: needs every apple)
 const solved=()=>Object.entries(doors).filter(([k])=>k[0]=="s").reduce((n,[,d])=>n+d.length,0)   // Spellweaver doors solved
 const count=()=>{let n=lv?$$`#M b.o`.filter(e=>e.style.visibility!="hidden").length:$$`#M b.m,#M b.d,#M b.M,#M b.D,#M b.j`.length   // uncollected stones (doors in Spellweaver) here, for the tab title
   $`#left`.textContent=j.name;$`#left`.title=j.name                 // room name (rune count now lives on the mini-map tile)
@@ -117,7 +117,7 @@ const restore=()=>{
   return s
 }
 window.reset=()=>{localStorage.removeItem(KEY);location.reload()}   // wipe saved progress
-window.cheat=(on=1)=>(cheating=on,`QA cheat ${on?"ON — walk into any met-prerequisite rune, unlocked door or apple to auto-take it (sealed ones still need their runes)":"off"}`)   // console QA aid
+window.cheat=(on=1)=>(cheating=on,chk(),`QA cheat ${on?"ON — walk into any met-prerequisite rune, unlocked door or apple to auto-take it (sealed ones still need their runes)":"off"}`)   // console QA aid
 const atTop=d=>{d.scrollTop=0;requestAnimationFrame(()=>d.scrollTop=0)}   // open long dialogs at their start (autofocus scrolls to the input/OK at the bottom)
 const openask=(el,k)=>{const q=j[el.id];askp.innerHTML=q.html??md(q.task);aski.inputMode=q.free?"text":"none";lb(k,q.expr??q.f,q.free);ask.b=el;aski.value="";$`#askr`.textContent="";$`#asks`.textContent="Submit";$$`#ask form button`.forEach(b=>b.disabled=0);ask.showModal();atTop(ask)}   // open a challenge dialog
 async function step(newR,newC){                      // move to / interact with cell; keyboard + tap

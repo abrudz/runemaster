@@ -4,3 +4,5 @@ challenge-site/
 
 # dev-only tool deps
 tools/node_modules/
+
+.devcontainer/
