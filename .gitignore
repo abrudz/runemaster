@@ -1,3 +1,8 @@
 # APL Challenge content is not open source — keep it out of this repo
 APL Challenge content xref.xlsx
 challenge-site/
+
+# dev-only tool deps
+tools/node_modules/
+
+.devcontainer/

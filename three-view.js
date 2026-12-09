@@ -144,7 +144,7 @@ function build(){
   }
   sync(true)
 }
-const kindOf=b=>!b?'':b.style.visibility=='hidden'?'passed':b.className=='a'?(b.querySelector('.lk')?'al':'a'):b.className
+const kindOf=b=>!b?'':b.style.visibility=='hidden'?'passed':b.className=='a'||b.className=='p'?b.className+(b.querySelector('.lk')?'l':''):b.className   // a/al apple, p/pl portal (l = still locked)
 const isWall=(r,c)=>r<0||c<0||r>rm||c>cm||td(r,c)?.children[0]?.className=='w'
 
 function sync(snap){
@@ -162,7 +162,7 @@ function change(e,kind,b,r,c,snap){
   const old=e.kind;e.kind=kind
   const door=old=='l'||old=='o'
   if(!snap&&old!==null){
-    if((old=='l'&&kind=='o')||(old=='al'&&kind=='a')){                 // runes gathered: lock falls away
+    if((old=='l'&&kind=='o')||(old=='al'&&kind=='a')||(old=='pl'&&kind=='p')){                 // runes gathered: lock falls away
       dropLock(e.obj);if(kind=='o')e.obj.userData.slab.material=shared.doorOpen;return}
     if(door&&kind=='passed'){                                         // challenge solved: door sinks into the floor
       dropLock(e.obj);const s=e.obj.userData.slab,g=e.obj
@@ -193,6 +193,10 @@ function make(kind,b,r,c){
   else if(kind=='a'||kind=='al'){
     g.add(g.userData.bob=sprite(emojiTex('🍎'),.72,.45))
     if(kind=='al')g.add(g.userData.lock=sprite(emojiTex('🔒'),.36,1.05))
+  }
+  else if(kind=='p'||kind=='pl'){                                     // 🌀 portal between levels
+    g.add(g.userData.bob=sprite(emojiTex('🌀'),.8,.5))
+    if(kind=='pl')g.add(g.userData.lock=sprite(emojiTex('🔒'),.36,1.05))
   }
   else if(STONE[kind])g.userData.stone=mesh(stone(kind),stoneMats(kind,b.textContent),.45)
   else return null

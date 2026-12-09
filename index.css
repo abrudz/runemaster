@@ -337,6 +337,26 @@ i,
 .a {
   font-size: calc(var(--size) * 0.72);   /* free-standing apple (P10) */
 }
+.p {
+  font-size: calc(var(--size) * 0.8);    /* free-standing portal (🌀) between levels */
+}
+#askp pre {                  /* imported apl.quest examples */
+  font-family: APL;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.25;
+  margin: 0.4em 0;
+  padding: 0.3em 0.5em;
+  background: color-mix(in srgb, var(--back) 10%, transparent);
+  border-radius: 0.3em;
+}
+#askp ul, #askp ol { margin: 0.3em 0; font-family: Text; }
+#askp .src { font-size: 0.75em; opacity: 0.75; }
+#askb.free > button {        /* glyph bar: many small keys */
+  min-width: 1.6em;
+  margin: 0.05em;
+  padding: 0 0.15em;
+}
 #M .lk {                     /* padlock overlaid on a locked door (🚪) */
   position: absolute;
   left: 50%;

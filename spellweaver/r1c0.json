@@ -1,0 +1,254 @@
+{
+ "name": "2019 · The Knight's Field",
+ "theme": {
+  "w": "🏰",
+  "wall": "rgba(140,140,150,0.42)",
+  "back": "#111114",
+  "spot": "#ececf1"
+ },
+ "year": 2019,
+ "M": [
+  "w   w w w w w w w w w ",
+  "w                     ",
+  "w   w w w w w w w w w ",
+  "w   l0  w     l6    w ",
+  "w   w   l3    w     w ",
+  "w   w w w w w w w w w ",
+  "w   w   l5  w   l9  w ",
+  "w   l2  w   l8  w   w ",
+  "w   w w w w w w w w w ",
+  "w   l1  l4      l7  w ",
+  "w   w w w w w w w w w "
+ ],
+ "l0": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-1",
+  "title": "Chunky Monkey",
+  "html": "<p>Weave a spell that, given a scalar or vector as the right argument and a positive (&gt;0) integer chunk size <code>n</code> as the left argument, breaks the array&#39;s items up into chunks of size <code>n</code>. If the number of elements in the array is not evenly divisible by <code>n</code>, then the last chunk will have fewer than <code>n</code> elements.</p>\n<p>💡 Hint: The partitioned enclose function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Partitioned%20Enclose.htm\"><code>X⊂Y</code></a> could be helpful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 {answer} ⍳9   ⍝ ]Box on is used to display the result\n┌─────┬─────┬─────┐\n│1 2 3│4 5 6│7 8 9│\n└─────┴─────┴─────┘\n      3 {answer} ⍳11\n┌─────┬─────┬─────┬─────┐\n│1 2 3│4 5 6│7 8 9│10 11│\n└─────┴─────┴─────┴─────┘\n      10 {answer} &#39;Dyalog&#39;\n┌──────┐\n│Dyalog│\n└──────┘\n      2 {answer} &#39;The&#39; &#39;cat&#39; &#39;in&#39; &#39;the&#39; &#39;hat&#39; &#39;sat&#39; &#39;pat&#39;\n┌─────────┬────────┬─────────┬─────┐\n│┌───┬───┐│┌──┬───┐│┌───┬───┐│┌───┐│\n││The│cat│││in│the│││hat│sat│││pat││\n│└───┴───┘│└──┴───┘│└───┴───┘│└───┘│\n└─────────┴────────┴─────────┴─────┘\n      5 {answer} &#39;&#39;   ⍝ result is 0-element vector of text vectors\n      4 {answer} 5\n┌─┐\n│5│\n└─┘\n</code></pre>\n<p class=\"src\">APL Quest 2019-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/1/\">Chunky Monkey</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⍵⊂⍨(≢⍵)⍴⍺↑1}",
+  "p": "{0::⍵ ⋄ (⍬,,) ⍵}",
+  "a": [
+   [
+    "3",
+    "⍳9"
+   ],
+   [
+    "3",
+    "⍳11"
+   ],
+   [
+    "2",
+    "'The' 'cat' 'in' 'the' 'hat' 'sat' 'pat'"
+   ],
+   [
+    "1+?2",
+    "?2⍴¨⍨1+?2⍴¨⍨?2⍴⍨1+?2"
+   ],
+   [
+    "10",
+    "'Dyalog'"
+   ],
+   [
+    "5",
+    "''"
+   ],
+   [
+    "4",
+    "5"
+   ],
+   [
+    "1",
+    "⎕A"
+   ],
+   [
+    "5+?5",
+    "2+⍳?3"
+   ]
+  ]
+ },
+ "l1": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-2",
+  "title": "Making the Grade",
+  "html": "<div class=\"mr left\">\n<table>\n  <tr>\n    <td>Score Range</td><td>Letter Grade</td>\n  </tr><tr>\n    <td>0–64</td><td>F</td>\n  </tr><tr>\n    <td>65–69</td><td>D</td>\n  </tr><tr>\n    <td>70–79</td><td>C</td>\n  </tr><tr>\n    <td>80–89</td><td>B</td>\n  </tr><tr>\n    <td>90–100</td><td>A</td>    \n  </tr>\n</table>\n</div>\n<!-- Write a function that, given an array of integer test scores in the inclusive range 0–100, returns an identically-shaped array of the corresponding letter grades. -->\nWeave a spell that, given an array of integer test scores in the inclusive range 0–100, returns an identically-shaped array of the corresponding letter grades according to the table to the left.\n\n<p>💡 Hint: You may want to investigate the <em>interval index</em> function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Interval%20Index.htm\"><code>X⍸Y</code></a>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 0 64 65 69 70 79 80 89 90 100\nFFDDCCBBAA\n\n      {answer} ⍬  ⍝ returns an empty vector\n\n\n      {answer} 2 3⍴71 82 81 82 84 59\nCBB\nBBF\n</code></pre>\n<p class=\"src\">APL Quest 2019-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/2/\">Making the Grade</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{'FDCBA'[0 65 70 80 90⍸⍵]}",
+  "p": "{0::⍵ ⋄ ((¯1⎕C)) ⍵}",
+  "a": [
+   "14 15 92 65 35 89 79",
+   "0,⍳100",
+   "¯1+?101⍴⍨?2⍴⍨1+?2",
+   "2 2⍴61 80 33 100",
+   "¯1+?101"
+  ]
+ },
+ "l2": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-3",
+  "title": "Grade Distribution",
+  "html": "<!-- Write a function that produces a 3-column, 5-row, alphabetically-sorted matrix of each grade, the number of occurrences of that grade, and the percentage (rounded to 1 decimal position) of the total number of occurrences of that grade. -->\n<p>The school&#39;s administrative department wants to publish some simple statistics. Given a non-empty character vector of single-letter grades, produce a 3-column, 5-row, alphabetically-sorted matrix of each grade, the number of occurrences of that grade, and the percentage (rounded to 1 decimal position) of the total number of occurrences of that grade. The table should have a row for each grade even if there are no occurrences of a grade. </p>\n<p>Note: due to rounding the last column might not total 100%.</p>\n<p>💡 Hint: The key operator <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Operators/Key.htm\"><code>⌸</code></a> could be useful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 9 3 8 4 7/&#39;DABFC&#39;\nA 3  9.7\nB 8 25.8\nC 7 22.6\nD 9 29  \nF 4 12.9\n\n      {answer} 20⍴&#39;ABC&#39;\nA 7 35\nB 7 35\nC 6 30\nD 0  0\nF 0  0\n\n      {answer} ,&#39;B&#39;\nA 0   0\nB 1 100\nC 0   0\nD 0   0\nF 0   0\n</code></pre>\n<p class=\"src\">APL Quest 2019-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/3/\">Grade Distribution</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{⍵,0.1×⌊0.5+1000×⍵[;2]÷+/⍵[;2]}{⍺(¯1+≢⍵)}⌸'ABCDF',⍵}",
+  "p": "{0::⍵ ⋄ ((¯1⎕C)@1⍤1) ⍵}",
+  "a": [
+   "9 5 7 5 4/'DABFC'",
+   "20⍴'ABC'",
+   "'ABCDF'[?5⍴⍨9+?10]",
+   "'ABCDF'[,?5]"
+  ]
+ },
+ "l3": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-4",
+  "title": "Knight Moves",
+  "html": "<style>\n.chess {width: 20em;}\n.chess td {\n    text-align: center;\n    height: 2.5em;\n    width: 2.5em;\n    border: 1px solid var(--md-primary-fg-color);\n    line-height: 2.5em;\n}\n\n.chess .knight {\n    background: #4c566a;\n    color: #eceff4;\n}\n\n.chess .pos {\n    background: #5e81ac;\n    color: #eceff4;\n}\n</style>\n<div class=\"mr left\">\n  <table class=\"chess\">\n    <tbody><tr>\n        <td>1 1</td>\n        <td>1 2</td>\n        <td>1 3</td>\n        <td>1 4</td>\n        <td>1 5</td>\n        <td>1 6</td>\n        <td>1 7</td>\n        <td>1 8</td>\n    </tr>\n    <tr>\n        <td>2 1</td>\n        <td>2 2</td>\n        <td>2 3</td>\n        <td>2 4</td>\n        <td>2 5</td>\n        <td>2 6</td>\n        <td>2 7</td>\n        <td>2 8</td>\n    </tr>\n    <tr>\n        <td>3 1</td>\n        <td>3 2</td>\n        <td class=\"pos\">3 3</td>\n        <td>3 4</td>\n        <td class=\"pos\">3 5</td>\n        <td>3 6</td>\n        <td>3 7</td>\n        <td>3 8</td>\n    </tr>\n    <tr>\n        <td>4 1</td>\n        <td class=\"pos\">4 2</td>\n        <td>4 3</td>\n        <td>4 4</td>\n        <td>4 5</td>\n        <td class=\"pos\">4 6</td>\n        <td>4 7</td>\n        <td>4 8</td>\n    </tr>\n    <tr>\n        <td>5 1</td>\n        <td>5 2</td>\n        <td>5 3</td>\n        <td class=\"knight\">5 4</td>\n        <td>5 5</td>\n        <td>5 6</td>\n        <td>5 7</td>\n        <td>5 8</td>\n    </tr>\n    <tr>\n        <td>6 1</td>\n        <td class=\"pos\">6 2</td>\n        <td>6 3</td>\n        <td>6 4</td>\n        <td>6 5</td>\n        <td class=\"pos\">6 6</td>\n        <td>6 7</td>\n        <td>6 8</td>\n    </tr>\n    <tr>\n        <td>7 1</td>\n        <td>7 2</td>\n        <td class=\"pos\">7 3</td>\n        <td>7 4</td>\n        <td class=\"pos\">7 5</td>\n        <td>7 6</td>\n        <td>7 7</td>\n        <td>7 8</td>\n    </tr>\n    <tr>\n        <td>8 1</td>\n        <td>8 2</td>\n        <td>8 3</td>\n        <td>8 4</td>\n        <td>8 5</td>\n        <td>8 6</td>\n        <td>8 7</td>\n        <td>8 8</td>\n    </tr>\n</tbody></table>\n</div>\n<!-- Write a function that, given a 2-element vector representing the current square for a knight, returns a vector of 2-element vectors representing (in any order) all the squares that the knight can move to. -->\nConsider a chess board as an 8×8 matrix with square <code class=\"language-APL\">(1 1)</code> in the upper left corner and square <code class=\"language-APL\">(8 8)</code> in the lower right corner. For those not familiar with the game of chess, the knight, generally depicted as a horse (♞), can move 2 spaces right or left and then 1 space up or down, or 2 spaces up or down and then 1 space right or left. This means that a knight on square <code class=\"language-APL\">(5 4)</code> can move to any of the indicated squares. Given a 2-element vector representing the current square for a knight, return a vector of 2-element vectors representing (in any order) all the squares that the knight can move to.\n\n<p>💡 Hint: The outer product operator <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Operators/Outer%20Product.htm\"><code>∘.</code></a> could be useful for generating the coordinates.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 5 4   ⍝ ]Box on is used to display the result\n┌───┬───┬───┬───┬───┬───┬───┬───┐\n│3 3│3 5│4 2│4 6│6 2│6 6│7 3│7 5│\n└───┴───┴───┴───┴───┴───┴───┴───┘\n      {answer} 1 1\n┌───┬───┐\n│2 3│3 2│\n└───┴───┘\n</code></pre>\n<p class=\"src\">APL Quest 2019-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/4/\">Knight Moves</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(,⍳8 8)∩⍵∘+¨,{⍵⍪⌽¨⍵}⊃∘.,/↓2 1∘.×1 ¯1}",
+  "p": "{0::⍵ ⋄ (⊂∘⍋⌷↑⍣≡) ⍵}",
+  "a": [
+   "5 4",
+   "6 2",
+   "2 7",
+   "2 1",
+   "1 1",
+   "1 8",
+   "8 1",
+   "8 8",
+   "?8 8",
+   "?8 8",
+   "?8 8",
+   "?8 8"
+  ]
+ },
+ "l4": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-5",
+  "title": "Doubling Up",
+  "html": "<!-- Write a function that, given a word or a list of words, returns a Boolean vector where `1` indicates a word with one or more consecutive duplicated, case-sensitive, letters. -->\n<p>Given a word or a list of words, return a Boolean vector where <code>1</code> indicates a word with one or more consecutive duplicated, case-sensitive, letters. Each word will have at least one letter and will consist entirely of either uppercase (A–Z) or lowercase (a–z) letters. Words consisting of a single letter can be scalars.</p>\n<p>💡 Hint: The nest function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Nest.htm\"><code>⊆Y</code></a> could be useful.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;I&#39; &#39;feed&#39; &#39;the&#39; &#39;bookkeeper&#39;\n0 1 0 1\n      {answer} &#39;I&#39;\n0\n      {answer} &#39;feed&#39;\n1\n      {answer} &#39;MY&#39; &#39;LLAMAS&#39; &#39;HAVE&#39; &#39;BEEN&#39; &#39;GOOD&#39;\n0 1 0 1 1 \n</code></pre>\n<p class=\"src\">APL Quest 2019-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/5/\">Doubling Up</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{∨/2=/,⍵}¨,⊆,⍵}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   ",¨'I' 'feed' 'the' 'bookkeeper'",
+   "⎕A",
+   "2/⎕A",
+   "'blabla' 'blibli'",
+   "'oo' 'zzz' 'baaah'",
+   "{'abc'[?15⍴3]}¨⍳2+?2",
+   "'I' 'feed' 'the' 'bookkeeper'",
+   "'I'",
+   ",'I'",
+   "'feed'",
+   ",⊂'feed'"
+  ]
+ },
+ "l5": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-6",
+  "title": "Telephone Names",
+  "html": "<style>\n.telephone td {\n    text-align: center;\n    height: 2.25em;\n    width: 2.25em;\n}\n\n.telephone {\n    font-size: x-large;\n}\n\n.telephone rt {\n    font-weight: bold;\n}\n</style>\n\n<table class=\"telephone mr left\">\n    <tr>\n        <td><ruby>1<rt></rt></ruby></td>\n        <td><ruby>2<rt>ABC</rt></ruby></td>\n        <td><ruby>3<rt>DEF</rt></ruby></td>\n    </tr>\n    <tr>\n        <td><ruby>4<rt>GHI</rt></ruby></td>\n        <td><ruby>5<rt>JKL</rt></ruby></td>\n        <td><ruby>6<rt>MNO</rt></ruby></td>\n    </tr>\n    <tr>\n        <td><ruby>7<rt>PQRS</rt></ruby></td>\n        <td><ruby>8<rt>TUV</rt></ruby></td>\n        <td><ruby>9<rt>WXYZ</rt></ruby></td>\n    </tr>\n    <tr>\n        <td><ruby>*<rt></rt></ruby></td>\n        <td><ruby>0<rt></rt></ruby></td>\n        <td><ruby>#<rt></rt></ruby></td>\n    </tr>\n</table> \n\n<p>Some telephone keypads have letters of the alphabet embossed on their keytops. Some people like to remember phone numbers by converting them to an alphanumeric form using one of the letters on the corresponding key. For example, in the keypad shown, <code>'ALSMITH'</code> would correspond to the number 257-6484 and <code>'1DYALOGBEST'</code> would correspond to 1-392-564-2378.</p>\n<p>Weave a spell that takes a character vector right argument that consists of digits and uppercase letters and returns an integer vector of the corresponding digits on the keypad.</p>\n<p>💡 Hint: Your solution might make use of the membership function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Membership.htm\"><code>X∊Y</code></a>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;IAMYY4U&#39;\n4 2 6 9 9 4 8\n      {answer} &#39;&#39;   ⍝ should return an empty vector\n\n      {answer} &#39;UR2CUTE&#39;\n8 7 2 2 8 8 3\n</code></pre>\n<p class=\"src\">APL Quest 2019-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/6/\">Telephone Names</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{∊10|⍸¨↓⍵∘.∊'1' '2ABC' '3DEF' '4GHI' '5JKL' '6MNO' '7PQRS' '8TUV' '9WXYZ' '0'}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "a": [
+   "'IAMYY4U'",
+   "'UR2CUTE'",
+   "(⎕D,⎕A)[?26⍴⍨4+?15]",
+   "⎕D,⎕A",
+   "''"
+  ]
+ },
+ "l6": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-7",
+  "title": "In the Center of It All",
+  "html": "<!-- Write a function that, given a right argument of a list of words (or possibly a single word) and a left argument of a width, returns a character matrix that has width columns and one row per word, where each word is centered within the row. -->\n<p>Given a right argument of a list of words (or possibly a single word) and a left argument of a width, return a character matrix that has width columns and one row per word, where each word is centered within the row. If width is smaller than the length of a word, truncate the word from the right. If there are an odd number of spaces to center within, leave the extra space on the right.</p>\n<p>💡 Hint: The mix <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Mix.htm\"><code>↑Y</code></a> and rotate <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Rotate.htm\"><code>X⌽Y</code></a> functions will probably be useful here.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      10 {answer} &#39;APL&#39; &#39;Problem&#39; &#39;Solving&#39; &#39;Competition&#39;\n   APL   \n Problem   \n Solving  \nCompetitio\n      3 {answer} 0⍴⊂&#39;&#39;   ⍝ result should be 0-row, 3-column matrix      \n</code></pre>\n<p class=\"src\">APL Quest 2019-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/7/\">In the Center of It All</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{⍵⌽⍨⌈¯0.5×⍵+.=' '}↑⍺↑¨,⊆,⍵}",
+  "p": "{0::⍵ ⋄ (⎕FMT↑⍣≡) ⍵}",
+  "a": [
+   [
+    "10",
+    "'APL' 'Problem' 'Solving' 'Competition'"
+   ],
+   [
+    "?15",
+    "{(⎕A,¯1⎕C⎕A)[?⍴⍨⍵]⊂⍨(⍳⍵)∊⍵?⍨3+?7}52"
+   ],
+   [
+    "3+?10",
+    "'APL'"
+   ],
+   [
+    "?10",
+    ",⊂'Competition'"
+   ],
+   [
+    "?15",
+    "0⍴⊂''"
+   ]
+  ]
+ },
+ "l7": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-8",
+  "title": "Going the Distance",
+  "html": "<svg class=\"left\" style=\"max-width:300px\" version=\"1.1\" baseProfile=\"full\" width=\"auto\" height=\"auto\" viewBox=\"0 0 3000 3950\"  xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ev=\"http://www.w3.org/2001/xml-events\" >\n<desc>Created by Causeway SVG engine - SharpPlot v3.61.0</desc>\n<g stroke-miterlimit=\"100\">\n<desc>Border =====</desc>\n<desc>Region =====</desc>\n<desc>X-Axis Ticks =====</desc>\n<desc>X-Axis Grid</desc>\n <path fill=\"none\" stroke-width=\"1.8\" stroke=\"Silver\" d=\"M400 3430L400 460M995 3430L995 460M2185 3430L2185 460M2780 3430L2780 460\"/>\n<desc>X-Axis tickmarks</desc>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M400 2242L400 2286M995 2242L995 2286M2185 2242L2185 2286M2780 2242L2780 2286\"/>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M400 2242L400 2198M995 2242L995 2198M1590 2242L1590 2198M2185 2242L2185 2198M2780 2242L2780 2198\"/>\n<desc>Y-Axis Ticks =====</desc>\n<desc>Y grid</desc>\n <path fill=\"none\" stroke-width=\"1.8\" stroke=\"Silver\" d=\"M400 3430L2780 3430M400 2836L2780 2836M400 2242L2780 2242M400 1648L2780 1648M400 1054L2780 1054M400 460L2780 460\"/>\n<desc>Y-Axis tickmarks</desc>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M1590 3430L1557 3430M1590 2836L1557 2836M1590 2242L1557 2242M1590 1648L1557 1648M1590 1054L1557 1054M1590 460L1557 460\"/>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M1623 3430L1590 3430M1623 2836L1590 2836M1623 2242L1590 2242M1623 1648L1590 1648M1623 1054L1590 1054M1623 460L1590 460\"/>\n<desc>Axes =====</desc>\n <path fill=\"none\" stroke-width=\"12\" stroke=\"Black\" d=\"M1590 3474L1590 372M356 2242L2868 2242\"/>\n<desc>Arrowhead(s) for the axes</desc>\n <g stroke-width=\"12\" stroke=\"Black\" fill=\"Black\" >\n  <path d=\"M1590 345.9L1611.9 393 1590 377.3 1568.1 393z\"/>\n  <path d=\"M2894.1 2242L2847 2263.9 2862.7 2242 2847 2220.1z\"/>\n </g>\n<desc>Y-axis labels</desc>\n <g font-family=\"APL385\" font-size=\"100\" text-anchor=\"end\" >\n  <text x=\"1545\" y=\"3460\" >¯2</text>\n  <text x=\"1545\" y=\"2866\" >¯1</text>\n  <text x=\"1545\" y=\"1678\" >1</text>\n  <text x=\"1545\" y=\"1084\" >2</text>\n  <text x=\"1545\" y=\"490\" >3</text>\n </g>\n<desc>for X-axis labels</desc>\n <g font-family=\"APL385\" font-size=\"100\" text-anchor=\"middle\" >\n  <text x=\"400\" y=\"2366\" >¯2</text>\n  <text x=\"995\" y=\"2366\" >¯1</text>\n  <text x=\"2185\" y=\"2366\" >1</text>\n  <text x=\"2780\" y=\"2366\" >2</text>\n </g>\n<desc>Heading, subheading and footnotes =====</desc>\n<desc>Start of Line Chart ===========</desc>\n<desc>Points follow ...</desc>\n<desc>Line</desc>\n <g stroke-width=\"20\" stroke=\"#928ABD\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" >\n  <path d=\"M698 3133L2483 3133 2483 757 698 3133\" />\n </g>\n<desc>Data value labels ... </desc>\n <g fill=\"#000000\" font-family=\"APL385\" font-size=\"100\" text-anchor=\"middle\" >\n  <text x=\"800\" y=\"3240\" >A←(¯1.5 ¯1.5)</text>\n  <text x=\"2455\" y=\"730\" >B←(1.5 2.5)</text>\n  <text x=\"2425\" y=\"3240\" >C←(1.5 ¯1.5)</text>\n </g>\n<desc>Reset to original origin</desc>\n</g>\n</svg>\n<!-- Write a function that, given a right argument of a list of words (or possibly a single word) and a left argument of a width, returns a character matrix that has width columns and one row per word, where each word is centered within the row. -->\nGiven a vector of `(X Y)` points, or a single `X Y` point, determine the total distance covered when travelling in a straight line from the first point to the next one, and so on until the last point, then returning directly back to the start. For example, given the points `(A B C) ← (¯1.5 ¯1.5)(1.5 2.5)(1.5 ¯1.5)`, the distance `A` to `B` is `5`, `B` to `C` is `4` and `C` back to `A` is `3`, for a total of `12`.\n\n<p>💡 Hint: The rotate <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Rotate.htm\"><code>X⌽Y</code></a> and power <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Power.htm\"><code>X*Y</code></a> functions might be useful.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} (1 ¯1)(1 3)   ⍝ from A to B and back to A\n8\n      {answer} (1 1)(1 2)(2 2)(2 1)   ⍝ from A to B to C to D to A\n4\n      {answer} 5 5   ⍝ staying where we are\n0\n      {answer} (1 1)(3 3)   ⍝ there and back again\n5.656854249\n</code></pre>\n<p class=\"src\">APL Quest 2019-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/8/\">Going the Distance</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{+/2{.5*⍨2+.*⍨⍺-⍵}/⍵⍴⍨1+≢⍵}∘⊆",
+  "p": "{0::⍵ ⋄ ({⊃⍣(1=≢,⍵)⊢⍵}) ⍵}",
+  "a": [
+   "(¯1.5 ¯1.5)(1.5 2.5)(1.5 ¯1.5)",
+   "(1 ¯1)(1 3)",
+   "(1 1)(1 2)(2 2)(2 1)",
+   "(¯5+?(2+?4)⍴⊂,⍨11)÷2*?2",
+   "5 5",
+   ",⊂¯2 ¯4"
+  ]
+ },
+ "l8": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-9",
+  "title": "Area Code à la Gauss",
+  "html": "<style>\n#shoelace pre {\n  font: 13px SAX2, monospace !important;\n  -webkit-text-stroke: .05ex;\n  border: none;  \n  margin-bottom: 0;\n}\n#shoelace .nwse, swne {\n  width: 0;\n  padding: 0;\n}\n#shoelace .nwse {\n  transform: rotate(-55deg) translate(-1.2ex, 0.5ex);\n  color: #b48ead;\n}\n#shoelace .swne {\n  transform: rotate(55deg) translate(1.4ex,1.3ex);\n  color: #d08770;\n}\n#shoelace .nwse:nth-child(3) {\n  left: -0.7ex;\n}\n#shoelace .swne.last {\n  left: 0.6ex;\n}\n\n#shoelace > tbody > tr > td > table > tbody > tr > td {\n  padding: 0.2ex 0.3ex 0.5ex 0ex;\n  position: relative;  \n  font-family: SAX2;\n  -webkit-text-stroke: .05ex;\n  text-align: left;\n  line-height: 1em;\n  border: none;\n}\n</style>\n<!-- Write a function that, given a vector of (X Y) points, or a single X Y point, returns a number indicating the area circumscribed by the points. -->\n<p>Gauss&#39;s area formula, also known as <a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Shoelace_formula\">the shoelace formula</a>, is an algorithm to calculate the area of a simple polygon (a polygon that does not intersect itself). It&#39;s called the shoelace formula because of a common method using matrices to evaluate it. For example, the area of the triangle described by the vertices <code>(2 4)(3 ¯8)(1 2)</code> can be calculated by “walking around” the perimeter back to the first vertex, then drawing diagonals between the columns as shown below. The pattern created by the intersecting diagonals resembles shoelaces, hence the name “shoelace formula”</p>\n<p>💡 Hint: You may want to investigate the rotate first <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Rotate%20First.htm\"><code>X⊖Y</code></a> function.</p>\n<table id=\"shoelace\">\n<tbody><tr>\n<td>First place the vertices in order above each other:</td>\n<td>\n<table class=\"apl\">\n<tbody><tr>\n<td>2</td>\n<td></td>\n<td>4</td>\n</tr>\n<tr>\n<td>3</td>\n<td></td>\n<td>¯8</td>\n</tr>\n<tr>\n<td>1</td>\n<td></td>\n<td>2</td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td>4</td>\n</tr>\n</tbody></table>\n</td>\n</tr>\n<tr>\n<td>\n      Sum the products of the numbers connected by the diagonal lines going down and to the right:<p></p>\n<pre>      (2×¯8)+(3×2)+(1×4)\n¯6\n      </pre>\n</td>\n<td>\n<table class=\"apl\">\n<tbody><tr>\n<td>2</td>\n<td class=\"nwse\">│</td>\n<td>4</td>\n</tr>\n<tr>\n<td>3</td>\n<td class=\"nwse\">│</td>\n<td>¯8</td>\n</tr>\n<tr>\n<td>1</td>\n<td class=\"nwse\">│</td>\n<td>2</td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td>4</td>\n</tr>\n</tbody></table>\n</td>\n</tr>\n<tr>\n<td>\n      Next sum the products of the numbers connected by the diagonal lines going down and to the left: <p></p>\n<pre>      (4×3)+(¯8×1)+(2×2)\n8\n      </pre>\n</td>\n<td>\n<table class=\"apl\">\n<tbody><tr>\n<td>2</td>\n<td class=\"swne\">│</td>\n<td>4</td>\n</tr>\n<tr>\n<td>3</td>\n<td class=\"swne\">│</td>\n<td>¯8</td>\n</tr>\n<tr>\n<td>1</td>\n<td class=\"swne\">│</td>\n<td>2</td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td>4</td>\n</tr>\n</tbody></table>\n</td>\n</tr>\n<tr>\n<td> <!------------------------------------------>\n      Finally, halve the absolute value of the difference between the two sums:  <p></p>\n<pre>      0.5 × | ¯6 - 8\n7\n      </pre>\n</td>\n<td>\n<table class=\"apl\">\n<tbody><tr>\n<td>2</td>\n<td class=\"swne last\">│</td>\n<td class=\"nwse\">│</td>\n<td>4</td>\n</tr>\n<tr>\n<td>3</td>\n<td class=\"swne last\">│</td>\n<td class=\"nwse\">│</td>\n<td>¯8</td>\n</tr>\n<tr>\n<td>1</td>\n<td class=\"swne last\">│</td>\n<td class=\"nwse\">│</td>\n<td>2</td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td></td>\n<td>4</td>\n</tr>\n</tbody></table>\n</td>\n</tr>\n</tbody></table>\n\n<p>Given a vector of <code>(X Y)</code> points, or a single <code>X Y</code> point, return a number indicating the area circumscribed by the points.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} (2 4)(3 ¯8)(1 2)\n7\n      {answer} (1 1)   ⍝ a point has no area\n0\n      {answer} (1 1)(2 2)   ⍝ neither does a line\n0\n</code></pre>\n<p class=\"src\">APL Quest 2019-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/9/\">Area Code à la Gauss</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{.5×|-/+⌿⍵×1⊖⌽⍵}↑,⊆⍵}",
+  "p": "{0::⍵ ⋄ ({⊃⍣(1=≢,⍵)⊢⍵}) ⍵}",
+  "a": [
+   "(2 4)(3 ¯8)(1 2)",
+   "↓¯10+?3 2⍴21",
+   ",⌿9 11∘.○{⌽⍣(?2)⊢(?≢⍵)⌽⍵[⍋12○⍵]}⌊0.5+(⊢×∘?15⍴⍨≢)¯12○○10÷⍨(3+?6)?10",
+   "(1 1)",
+   "(1 1)(2 2)"
+  ]
+ },
+ "l9": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2019-10",
+  "title": "Odds & Evens",
+  "html": "<!-- Write a function that, given a vector of words, separates the words into two vectors – one containing all the words that have an odd number of letters and the other containing all the words that have an even number of letters. -->\n<p>Given a vector of words, separate the words into two vectors – one containing all the words that have an odd number of letters and the other containing all the words that have an even number of letters.</p>\n<p>💡 Hint: You may want to look into the dyadic form of the key operator <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Operators/Key.htm\"><code>X f⌸ Y</code></a>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;the&#39; &#39;plan&#39; &#39;is&#39; &#39;great&#39;   ⍝ ]box on is used to display theresult\n┌───────────┬─────────┐\n│┌───┬─────┐│┌────┬──┐│\n││the│great│││plan│is││\n│└───┴─────┘│└────┴──┘│\n└───────────┴─────────┘\n      {answer} &#39;all&#39; &#39;odd&#39; ⍝ note the empty 2nd element of the result\n┌─────────┬┐\n│┌───┬───┐││\n││all│odd│││\n│└───┴───┘││\n└─────────┴┘\n      {answer} &#39;only&#39; &#39;even&#39; &#39;here&#39; ⍝ note the empty 1st element of the result\n┌┬────────────────┐\n││┌────┬────┬────┐│\n│││only│even│here││\n││└────┴────┴────┘│\n└┴────────────────┘\n</code></pre>\n<p class=\"src\">APL Quest 2019-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/10/\">Odds & Evens</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{1↓¨{(2|≢¨⍵){⊂⍵}⌸⍵}'i' 'ii',⍵}",
+  "p": "{0::⍵ ⋄ ({0=≢⍵:⍬⋄⍵}¨) ⍵}",
+  "a": [
+   "'the' 'plan' 'is' 'great'",
+   "'all' 'odd'",
+   "'only' 'even' 'here'",
+   "{(⎕A,¯1⎕C⎕A)[?⍴⍨⍵]⊂⍨(⍳⍵)∊⍵?⍨3+?7}52",
+   ",⊂'one'",
+   ",⊂'lone'",
+   "0⍴⊂''"
+  ]
+ }
+}
