@@ -1,12 +1,12 @@
 {
- "name": "2020 · The Leap-Year Clock",
+ "name": "8 · The Storm Spire",
  "theme": {
-  "w": "🕰️",
-  "wall": "rgba(180,130,60,0.42)",
-  "back": "#18110a",
-  "spot": "#f7ecdc"
+  "w": "⛈️",
+  "wall": "rgba(100,120,200,0.42)",
+  "back": "#0c0f1c",
+  "spot": "#e5e9fa"
  },
- "year": 2020,
+ "problem": 8,
  "M": [
   "w   w w w w w w w w w ",
   "w                     ",
@@ -17,222 +17,200 @@
   "w   w l8w     w w l4w ",
   "w   w   w     w     w ",
   "w   w l9w w l6w l7w w ",
-  "w   w   w     w     w ",
+  "w   w   w     w   lAw ",
   "w w w w w w w w w w w "
  ],
  "l0": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-1",
-  "title": "Let's Split!",
-  "html": "<!-- Write a function that, given a right argument `Y` which is a scalar or a non-empty vector and a left argument `X` which is a single non-zero integer so that its absolute value is less or equal to `≢Y`, splits `Y` into a vector of two vectors according to `X`. -->\n<p>Weave a spell that, given a right argument <code>Y</code> which is a scalar or a non-empty vector and a left argument <code>X</code> which is a single non-zero integer so that its absolute value is less or equal to <code>≢Y</code>, splits <code>Y</code> into a vector of two vectors according to <code>X</code>, as follows:</p>\n<ul>\n<li>If <code>X&gt;0</code>, the first vector contains the first <code>X</code> elements of <code>Y</code> and the second vector contains the remaining elements.</li>\n<li>If <code>X&lt;0</code>, the second vector contains the last <code>|X</code> elements of <code>Y</code> and the first vector contains the remaining elements.</li>\n</ul>\n<p>💡 Hint: The Take function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Functions/Take.htm\"><code>X↑Y</code></a> might be useful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      9 {answer} &#39;SplittingHairs&#39;   ⍝ using ]Boxing on\n┌─────────┬─────┐\n│Splitting│Hairs│\n└─────────┴─────┘\n\n      ¯3 {answer} &#39;DyalogAPL&#39;\n┌──────┬───┐\n│Dyalog│APL│\n└──────┴───┘\n\n      10 {answer} ⍳10\n┌────────────────────┬┐\n│1 2 3 4 5 6 7 8 9 10││\n└────────────────────┴┘\n\n      1 {answer} &#39;works&#39; &#39;with&#39; &#39;words&#39; &#39;also&#39;\n┌───────┬─────────────────┐\n│┌─────┐│┌────┬─────┬────┐│\n││works│││with│words│also││\n│└─────┘│└────┴─────┴────┘│\n└───────┴─────────────────┘\n</code></pre>\n<p class=\"src\">APL Quest 2020-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/1/\">Let's Split!</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{(⍺<0)⌽(⍺↑⍵)(⍺↓⍵)}",
-  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "src": "2013-8",
+  "title": "Go Forth And Multiply",
+  "html": "<p>Weave a spell which produces a multiplication table.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 5\n1 2  3  4  5\n2 4  6  8  10\n3 6  9  12 15\n4 8  12 16 20\n5 10 15 20 25\n      {answer} 1 ⍝ should return a 1×1 matrix\n1\n      {answer} 0 ⍝ should return a 0×0 matrix\n</code></pre>\n<p class=\"src\">APL Quest 2013-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2013/8/\">Go Forth And Multiply</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{⍵∘.×⍵}⍳⍵}",
   "a": [
-   [
-    "9",
-    "'SplittingHairs'"
-   ],
-   [
-    "¯3",
-    "'DyalogAPL'"
-   ],
-   [
-    "1",
-    "'works' 'with' 'words' 'also'"
-   ],
-   [
-    "?9",
-    "?⍨9"
-   ],
-   [
-    "1",
-    "2"
-   ],
-   [
-    "¯1",
-    "?100"
-   ],
-   [
-    "10",
-    "⍳10"
-   ],
-   [
-    "¯10",
-    "⍳10"
-   ],
-   [
-    "1",
-    "⊂'word'"
-   ],
-   [
-    "¯1",
-    "⊂'word'"
-   ]
+   "5",
+   "12",
+   "10",
+   "1",
+   "?10",
+   "5+?10",
+   "0",
+   "?10"
   ]
  },
  "l1": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-2",
-  "title": "Character Building",
-  "html": "<p>UTF-8 encodes Unicode characters using 1-4 integers for each character. Dyalog APL includes a system function, <code>⎕UCS</code>, that can convert characters into integers and integers into characters. The expression <code>&#39;UTF-8&#39;∘⎕UCS</code> converts between characters and UTF-8.</p>\n<p>Consider the following:</p>\n<pre><code class=\"language-APL\">      &#39;UTF-8&#39;∘⎕UCS &#39;D¥⍺⌊○9&#39;\n68 194 165 226 141 186 226 140 138 226 151 139 57\n      &#39;UTF-8&#39;∘⎕UCS 68 194 165 226 141 186 226 140 138 226 151 139 57\nD¥⍺⌊○9\n</code></pre>\n<p>How many integers does each character use?</p>\n<pre><code class=\"language-APL\">      &#39;UTF-8&#39;∘⎕UCS¨ &#39;D¥⍺⌊○9&#39; ⍝ using ]Boxing on\n┌──┬───────┬───────────┬───────────┬───────────┬──┐\n│68│194 165│226 141 186│226 140 138│226 151 139│57│\n└──┴───────┴───────────┴───────────┴───────────┴──┘ \n</code></pre>\n<p>The rule is that an integer in the range 128 to 191 (inclusive) continues the character of the previous integer (which may itself be a continuation). With that in mind, weave a spell that, given a right argument which is a simple integer vector representing valid UTF-8 text, encloses each sequence of integers that represent a single character, like the result of <code>&#39;UTF-8&#39;∘⎕UCS¨&#39;UTF-8&#39;∘⎕UCS</code> but does not use any system functions (names beginning with <code>⎕</code>).</p>\n<p>💡 Hint: Use <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/System%20Functions/ucs.htm\"><code>⎕UCS</code></a> to verify your solution.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 68 194 165 226 141 186 226 140 138 240 159 148 178 57   ⍝ using ]Boxing on\n┌──┬───────┬───────────┬───────────┬───────────────┬──┐\n│68│194 165│226 141 186│226 140 138│240 159 148 178│57│\n└──┴───────┴───────────┴───────────┴───────────────┴──┘\n\n      {answer} 68 121 97 108 111 103   ⍝ &#39;Dyalog&#39;\n┌──┬───┬──┬───┬───┬───┐\n│68│121│97│108│111│103│\n└──┴───┴──┴───┴───┴───┘\n\n      {answer} ⍬   ⍝ &#39;&#39; (any empty vector result is acceptable here)\n</code></pre>\n<p class=\"src\">APL Quest 2020-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/2/\">Character Building</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "'UTF-8'∘⎕UCS¨'UTF-8'∘⎕UCS",
-  "p": "{0::⍵ ⋄ (⍬∘,) ⍵}",
+  "src": "2014-8",
+  "title": "Go The Distance",
+  "html": "<p>Weave a spell that returns the distance between two points in a space of any number of dimensions.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2 {answer} 5 ⍝ one-dimensional space\n3\n      2 2 {answer} 5 6 ⍝ two-dimensional space\n5\n      ⍬ {answer} ⍬ ⍝ zero dimension space\n0\n      2 2 3 4 {answer} 3 7 10 9 ⍝ four-dimensions\n10\n</code></pre>\n<p class=\"src\">APL Quest 2014-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/8/\">Go The Distance</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(+/(⍺-⍵)*2)*0.5}",
   "a": [
-   "68 121 97 108 111 103",
-   "68 194 165 226 141 186 226 140 138 240 159 148 178 57",
-   "'UTF-8'⎕UCS⎕AV[10?256]",
-   "⍬",
-   ",65",
-   "65 240 176 128 128 65"
+   [
+    "2",
+    "5"
+   ],
+   [
+    "2 2",
+    "5 6"
+   ],
+   [
+    "2 2 3 4",
+    "3 7 10 9"
+   ],
+   [
+    "0 0",
+    "6 8"
+   ],
+   [
+    "0",
+    "0"
+   ],
+   [
+    "⍬",
+    "⍬"
+   ],
+   [
+    "?4⍴10",
+    "?4⍴10"
+   ],
+   [
+    "-?5⍴10",
+    "?5⍴10"
+   ],
+   [
+    "-?3⍴10",
+    "-?3⍴10"
+   ],
+   [
+    "(-10)+?5⍴20",
+    "(-10)+?5⍴20"
+   ]
   ]
  },
  "l2": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-3",
-  "title": "Excel-lent Columns",
-  "html": "<p>A Microsoft Excel spreadsheet numbers its rows counting up from 1. However Excel&#39;s columns are labelled alphabetically — beginning with A–Z, then AA–AZ, BA–BZ, up to ZA–ZZ, then AAA–AAZ and so on.</p>\n<p>Weave a spell that, given a right argument which is a character scalar or non-empty vector representing a valid character Excel column identifier between A and XFD, returns the corresponding column number.</p>\n<p>💡 Hint: The Decode function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Decode.htm\"><code>X⊥Y</code></a>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;A&#39;\n1\n\n      {answer} &#39;APL&#39;\n1104\n</code></pre>\n<p class=\"src\">APL Quest 2020-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/3/\">Excel-lent Columns</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{26⊥⎕A⍳⍵}",
-  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "src": "2015-8",
+  "title": "Unlucky 13",
+  "html": "<!-- write a function to process output and change the 13s to 12.99 -->\n<p>You&#39;ve just been hired by a new company and you&#39;ve learned that the owner has triskaidekaphobia (fear of the number 13). As such he&#39;s issued a corporate mandate that no output from any program shall include the number 13 – 12.99 will be used instead. Your boss wants you to weave a spell to process output and change the 13s to 12.99. For now, you need only concern yourself with numeric data and not worry about 13s that are formatted in text.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 13\n12.99\n     {answer} ⍳15 \n1 2 3 4 5 6 7 8 9 10 11 12 12.99 14 15\n     {answer} 6+5 6 7 8 9\n11 12 12.99 14 15\n     {answer} 13 130 13.13 1300  ⍝ we only care about the number 13\n12.99 130 13.13 1300\n</code></pre>\n<p class=\"src\">APL Quest 2015-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2015/8/\">Unlucky 13</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⍵-0.01×13=⍵}",
   "a": [
-   ",'A'",
-   ",'B'",
-   ",'C'",
-   ",'D'",
-   ",'E'",
-   ",'F'",
-   ",'G'",
-   ",'H'",
-   ",'I'",
-   ",'J'",
-   ",'K'",
-   ",'L'",
-   ",'M'",
-   ",'N'",
-   ",'O'",
-   ",'P'",
-   ",'Q'",
-   ",'R'",
-   ",'S'",
-   ",'T'",
-   ",'U'",
-   ",'V'",
-   ",'W'",
-   ",'X'",
-   ",'Y'",
-   ",'Z'",
-   "'AA'",
-   "'ZZ'",
-   "'AAA'",
-   "'XFD'",
-   "⎕A[?2⍴26]",
-   "(¯3↓⎕A)[?23],⎕A[?2⍴26]",
-   "'A'"
+   "13",
+   "12 14",
+   "⍳13",
+   "⍳15",
+   "6+5 6 7 8 9",
+   "13 130 13.13 1300",
+   "0",
+   "⍬",
+   "8+?10⍴10",
+   "8+?(10+?20)⍴10",
+   "(?(30+?20)⍴30)-10",
+   "(5+?10)⍴13"
   ]
  },
  "l3": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-4",
-  "title": "Take a Leap",
-  "html": "<p>Weave a spell that, given a right argument which is an integer array of year numbers greater than or equal to 1752 and less than 4000, returns a result of the same shape as the right argument where 1 indicates that the corresponding year is a leap year (0 otherwise).</p>\n<p>A leap year algorithm can be found <a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Leap_year#Algorithm\">here</a>. </p>\n<p>💡 Hint: The Residue function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Residue.htm\"><code>X|Y</code></a> and the Outer Product operator <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Operators/Outer%20Product.htm\"><code>∘.</code></a> could be useful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 2020\n1\n\n      {answer} ⍬   ⍝ returns an empty vector\n\n      {answer} 1900+10 10⍴⍳100\n0 0 0 1 0 0 0 1 0 0\n0 1 0 0 0 1 0 0 0 1\n0 0 0 1 0 0 0 1 0 0\n0 1 0 0 0 1 0 0 0 1\n0 0 0 1 0 0 0 1 0 0\n0 1 0 0 0 1 0 0 0 1\n0 0 0 1 0 0 0 1 0 0\n0 1 0 0 0 1 0 0 0 1\n0 0 0 1 0 0 0 1 0 0\n0 1 0 0 0 1 0 0 0 1\n</code></pre>\n<p class=\"src\">APL Quest 2020-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/4/\">Take a Leap</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{0≠.=400 100 4∘.|⍵}",
-  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "src": "2016-8",
+  "title": "Separating Out the Negative",
+  "html": "<p>Weave a spell that takes a numeric vector and returns a two element vector whose first element contains the values less than 0 (zero) in the vector and the second element contains all values greater than or equal to 0. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 0 1 ¯2 3 ¯4 ¯5 6 7 8 ¯9 10 \n┌───────────┬──────────────┐\n│¯2 ¯4 ¯5 ¯9│0 1 3 6 7 8 10│\n└───────────┴──────────────┘\n     {answer} 1 2 3 4 5\n┌┬─────────┐\n││1 2 3 4 5│\n└┴─────────┘\n     {answer} ⍬   ⍝ should return a vector of two empty vectors \n┌┬┐\n│││\n└┴┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/8/\">Separating Out the Negative</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(⍵/⍨0>⍵)(⍵/⍨0≤⍵)}",
+  "p": "{0::⍵ ⋄ ({⍵[⍋⍵]}¨) ⍵}",
   "a": [
-   "1752",
-   "1901",
-   "1904",
-   "1900",
-   "3038 2339",
-   "⍪3418 2880 3129",
-   "3999",
-   "2000+?1000",
-   "3000",
-   "2000",
+   "1 2 3 4 5",
+   "0 1 ¯2 3 ¯4 ¯5 6 7 8 ¯9 10",
+   "1",
+   "¯1",
+   "(?10⍴10)-5",
    "⍬",
-   "⍬⊤⍬",
-   "2 0⍴0",
-   "0 2 0⍴0",
-   "0⍴⍨{0@(?≢⍵)⊢⍵}?7⍴⍨?5"
+   "(?(?10)⍴10)-5",
+   "(?(5+?10)⍴10+?10)-10"
   ]
  },
  "l4": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-5",
-  "title": "Stepping in the Proper Direction",
-  "html": "<p>Weave a spell that, given a right argument of 2 integers, returns a vector of the integers from the first element of the right argument to the second, inclusively.</p>\n<p>💡 Hint: The Index Generator function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/index.htm/#Language/Primitive%20Functions/Index%20Generator.htm\"><code>⍳Y</code></a> function could be useful when solving this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 3 10\n3 4 5 6 7 8 9 10\n\n      {answer} 4 ¯3\n4 3 2 1 0 ¯1 ¯2 ¯3\n\n      ⎕←r←{answer} 42 42\n42\n\n      ⍴r   ⍝ this is also a vector\n1\n</code></pre>\n<p class=\"src\">APL Quest 2020-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/5/\">Stepping in the Proper Direction</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{⎕IO←0 ⋄ (⊃⍵)+(¯1*>/⍵)×⍳1+|-/⍵}",
-  "p": "{0::⍵ ⋄ (⊢) ⍵}",
+  "src": "2017-8",
+  "title": "Be the First 1",
+  "html": "<p>Weave a spell that takes a Boolean vector or scalar and “turns off” all the 1s after the first 1.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 0 1 0 1 0 0 1\n0 1 0 0 0 0 0\n     {answer} ⍬ ⍝ should return an empty vector      \n\n     {answer} 0 0 0 0 ⍝ no 1&#39;s?  no problem!\n0 0 0 0\n</code></pre>\n<p class=\"src\">APL Quest 2017-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/8/\">Be the First 1</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "<\\",
   "a": [
-   "3 10",
-   "7 2",
-   "1001 1020",
-   "0 10+?10 10",
-   "10 10",
-   "¯10 ¯20",
-   "¯20 ¯10",
-   "¯10 10",
-   "10 ¯10",
-   "0 10",
-   "0 ¯10",
-   "10 0",
-   "¯10 0",
-   "0 0"
+   "0 1 0 1 0 0 1",
+   "0 0 0 0",
+   "1 1 1 1",
+   "(?2 2 2 2 2 2 2 2)-1",
+   "⍬",
+   "0",
+   "1",
+   ",0",
+   ",1",
+   "(?(?10)⍴2)-1"
   ]
  },
  "l5": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-6",
-  "title": "Move to the Front",
-  "html": "<p>Weave a spell that, given a right argument which is an integer vector and a left argument which is an integer scalar, reorders the right argument so any elements equal to the left argument come first while all other elements keep their order. </p>\n<p>💡 Hint: The Grade Up function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Grade%20Up%20Monadic.htm\"><code>⍋Y</code></a> could be helpful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 {answer} 1 2 3 4 1 3 1 4 5\n3 3 1 2 4 1 1 4 5\n\n      3 {answer} ,1   ⍝ the , makes 1 into a vector\n1\n\n      42 {answer} ⍬   ⍝ empty right argument gives empty result\n</code></pre>\n<p class=\"src\">APL Quest 2020-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/6/\">Move to the Front</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "∩⍨,~⍨",
-  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "src": "2018-8",
+  "title": "Making a Good Argument",
+  "html": "<p>Part of Dyalog&#39;s help text for dyadic transpose <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Functions/Transpose%20Dyadic.htm\"><code>R←X⍉Y</code></a> states:</p>\n<ul>\n<li><code>Y</code> may be any array.</li>\n<li><code>X</code> must be a simple scalar or vector whose elements are included in the set <code>⍳⍴⍴Y</code>.</li>\n<li>Integer values in <code>X</code> may be repeated but all integers in the set <code>⍳⌈/X</code> must be included.</li>\n<li>The length of <code>X</code> must equal the rank of <code>Y</code>.</li>\n</ul>\n<p>Weave a spell that given a right argument <code>Y</code> of any array and a numeric scalar or vector left argument <code>X</code> returns a Boolean indicating if the left argument is a valid argument for <code>X⍉Y</code>, like the result of <code>{0::0 ⋄ 1⊣⍺⍉⍵}</code> but does not use <code>⍉</code> (to test the arguments).</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 1 2 {answer} 2 3 4⍴⍳24\n1\n      2 1 2 {answer} 2 3 4⍴⍳24\n1\n      2 3 2 {answer} 2 3 4⍴⍳24\n0\n      1 1 {answer} 3 4⍴⍳12\n1\n      1 2 {answer} 2 3 4⍴⍳24\n0\n      1.1 2 3 {answer} 2 3 4⍴⍳24\n0\n      1 {answer} ⍬\n1\n      ⍬ {answer} 1\n1\n</code></pre>\n<p class=\"src\">APL Quest 2018-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/8/\">Making a Good Argument</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{0::0 ⋄ 1⊣⍺⍉⍵}",
+  "p": "{0::⍵ ⋄ (1∘/) ⍵}",
   "a": [
    [
-    "3",
-    "1 2 3 4 1 3 1 4 5"
+    "3 1 2",
+    "2 3 4⍴⍳24"
    ],
    [
-    "7",
-    "1 2 3 4 1 3 1 4 5"
+    "2 1 2",
+    " 2 3 4⍴⍳24"
    ],
    [
-    "?10",
-    "⍳10"
+    "2 3 2",
+    " 2 3 4⍴⍳24"
    ],
    [
-    "0",
-    "-1 2 3 4 1 3 1 4 5"
+    "?3 3 3",
+    " 2 3 4⍴⍳24"
    ],
    [
-    "0",
-    ",42"
+    "1 1",
+    "3 4⍴⍳12"
    ],
    [
-    "42",
-    ",42"
+    "1 2",
+    " 2 3 4⍴⍳24"
    ],
    [
-    "42",
-    "42 42 42"
+    "1.1 2 3",
+    " 2 3 4⍴⍳24"
    ],
    [
-    "9",
+    "1",
     "⍬"
    ],
    [
-    "0",
-    "⍬"
+    "⍬",
+    "1"
+   ],
+   [
+    "1 2 3 4",
+    "2 3 4 5⍴⍳120"
+   ],
+   [
+    "(?4) ⍴⍳4",
+    "((?4) ⍴3)⍴⍳27"
+   ],
+   [
+    "0 0 0",
+    "2 3 4⍴⍳24"
    ]
   ]
  },
@@ -240,56 +218,18 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-7",
-  "title": "See You in a Bit",
-  "html": "<p>A common technique for encoding a set of on/off states is to use a value of 2<sup><em>n</em></sup> for the state in position <em>n</em> (origin 0), 1 if the state is &quot;on&quot; or 0 for &quot;off&quot; and then add the values. Dyalog APL&#39;s <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/17.1/#Language/APL%20Component%20Files/Component%20Files.htm#File_Access_Control\">component file permission codes</a> are an example of this. For example, if you wanted to grant permissions for read (access code 1), append (access code 8) and rename (access code 128) then the resulting code would be 137 because that&#39;s 1 + 8 + 128.</p>\n<p>Weave a spell that, given a non-negative right argument which is an integer scalar representing the encoded state and a left argument which is an integer scalar representing the encoded state settings that you want to query, returns 1 if all of the codes in the left argument are found in the right argument (0 otherwise).</p>\n<p>💡 Hint: The Decode function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Decode.htm\"><code>X⊥Y</code></a> and the derived Inverse operator <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Operators/Power%20Operator.htm\"><code>⍣¯1</code></a> could be helpful for decoding the states.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2 {answer} 7   ⍝ is 2 in 7 (1+2+4)?\n1\n\n      4 {answer} 11   ⍝ is 4 in 11 (1+2+8)?\n0\n\n      3 {answer} 11   ⍝ is 3 (1+2) in 11 (1+2+8)?\n1\n\n      4 {answer} 0   ⍝ is 4 in 0?\n0\n</code></pre>\n<p class=\"src\">APL Quest 2020-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/7/\">See You in a Bit</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{∧/≤/2⊥⍣¯1⊢⍺⍵}",
-  "p": "{0::⍵ ⋄ (,) ⍵}",
+  "src": "2019-8",
+  "title": "Going the Distance",
+  "html": "<svg class=\"left\" style=\"max-width:300px\" version=\"1.1\" baseProfile=\"full\" width=\"auto\" height=\"auto\" viewBox=\"0 0 3000 3950\"  xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ev=\"http://www.w3.org/2001/xml-events\" >\n<desc>Created by Causeway SVG engine - SharpPlot v3.61.0</desc>\n<g stroke-miterlimit=\"100\">\n<desc>Border =====</desc>\n<desc>Region =====</desc>\n<desc>X-Axis Ticks =====</desc>\n<desc>X-Axis Grid</desc>\n <path fill=\"none\" stroke-width=\"1.8\" stroke=\"Silver\" d=\"M400 3430L400 460M995 3430L995 460M2185 3430L2185 460M2780 3430L2780 460\"/>\n<desc>X-Axis tickmarks</desc>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M400 2242L400 2286M995 2242L995 2286M2185 2242L2185 2286M2780 2242L2780 2286\"/>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M400 2242L400 2198M995 2242L995 2198M1590 2242L1590 2198M2185 2242L2185 2198M2780 2242L2780 2198\"/>\n<desc>Y-Axis Ticks =====</desc>\n<desc>Y grid</desc>\n <path fill=\"none\" stroke-width=\"1.8\" stroke=\"Silver\" d=\"M400 3430L2780 3430M400 2836L2780 2836M400 2242L2780 2242M400 1648L2780 1648M400 1054L2780 1054M400 460L2780 460\"/>\n<desc>Y-Axis tickmarks</desc>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M1590 3430L1557 3430M1590 2836L1557 2836M1590 2242L1557 2242M1590 1648L1557 1648M1590 1054L1557 1054M1590 460L1557 460\"/>\n <path fill=\"none\" stroke-width=\"7.2\" stroke=\"Black\" d=\"M1623 3430L1590 3430M1623 2836L1590 2836M1623 2242L1590 2242M1623 1648L1590 1648M1623 1054L1590 1054M1623 460L1590 460\"/>\n<desc>Axes =====</desc>\n <path fill=\"none\" stroke-width=\"12\" stroke=\"Black\" d=\"M1590 3474L1590 372M356 2242L2868 2242\"/>\n<desc>Arrowhead(s) for the axes</desc>\n <g stroke-width=\"12\" stroke=\"Black\" fill=\"Black\" >\n  <path d=\"M1590 345.9L1611.9 393 1590 377.3 1568.1 393z\"/>\n  <path d=\"M2894.1 2242L2847 2263.9 2862.7 2242 2847 2220.1z\"/>\n </g>\n<desc>Y-axis labels</desc>\n <g font-family=\"APL385\" font-size=\"100\" text-anchor=\"end\" >\n  <text x=\"1545\" y=\"3460\" >¯2</text>\n  <text x=\"1545\" y=\"2866\" >¯1</text>\n  <text x=\"1545\" y=\"1678\" >1</text>\n  <text x=\"1545\" y=\"1084\" >2</text>\n  <text x=\"1545\" y=\"490\" >3</text>\n </g>\n<desc>for X-axis labels</desc>\n <g font-family=\"APL385\" font-size=\"100\" text-anchor=\"middle\" >\n  <text x=\"400\" y=\"2366\" >¯2</text>\n  <text x=\"995\" y=\"2366\" >¯1</text>\n  <text x=\"2185\" y=\"2366\" >1</text>\n  <text x=\"2780\" y=\"2366\" >2</text>\n </g>\n<desc>Heading, subheading and footnotes =====</desc>\n<desc>Start of Line Chart ===========</desc>\n<desc>Points follow ...</desc>\n<desc>Line</desc>\n <g stroke-width=\"20\" stroke=\"#928ABD\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" >\n  <path d=\"M698 3133L2483 3133 2483 757 698 3133\" />\n </g>\n<desc>Data value labels ... </desc>\n <g fill=\"#000000\" font-family=\"APL385\" font-size=\"100\" text-anchor=\"middle\" >\n  <text x=\"800\" y=\"3240\" >A←(¯1.5 ¯1.5)</text>\n  <text x=\"2455\" y=\"730\" >B←(1.5 2.5)</text>\n  <text x=\"2425\" y=\"3240\" >C←(1.5 ¯1.5)</text>\n </g>\n<desc>Reset to original origin</desc>\n</g>\n</svg>\n<!-- Write a function that, given a right argument of a list of words (or possibly a single word) and a left argument of a width, returns a character matrix that has width columns and one row per word, where each word is centered within the row. -->\nGiven a vector of `(X Y)` points, or a single `X Y` point, determine the total distance covered when travelling in a straight line from the first point to the next one, and so on until the last point, then returning directly back to the start. For example, given the points `(A B C) ← (¯1.5 ¯1.5)(1.5 2.5)(1.5 ¯1.5)`, the distance `A` to `B` is `5`, `B` to `C` is `4` and `C` back to `A` is `3`, for a total of `12`.\n\n<p>💡 Hint: The rotate <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Rotate.htm\"><code>X⌽Y</code></a> and power <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Power.htm\"><code>X*Y</code></a> functions might be useful.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} (1 ¯1)(1 3)   ⍝ from A to B and back to A\n8\n      {answer} (1 1)(1 2)(2 2)(2 1)   ⍝ from A to B to C to D to A\n4\n      {answer} 5 5   ⍝ staying where we are\n0\n      {answer} (1 1)(3 3)   ⍝ there and back again\n5.656854249\n</code></pre>\n<p class=\"src\">APL Quest 2019-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/8/\">Going the Distance</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{+/2{.5*⍨2+.*⍨⍺-⍵}/⍵⍴⍨1+≢⍵}∘⊆",
+  "p": "{0::⍵ ⋄ ({⊃⍣(1=≢,⍵)⊢⍵}) ⍵}",
   "a": [
-   [
-    "2",
-    "7"
-   ],
-   [
-    "4",
-    "11"
-   ],
-   [
-    "3",
-    "11"
-   ],
-   [
-    "847",
-    "847"
-   ],
-   [
-    "447",
-    "847"
-   ],
-   [
-    "661",
-    "847"
-   ],
-   [
-    "?256",
-    "?256"
-   ],
-   [
-    "42",
-    "0"
-   ],
-   [
-    "0",
-    "42"
-   ],
-   [
-    "0",
-    "0"
-   ],
-   [
-    "959",
-    "847"
-   ]
+   "(¯1.5 ¯1.5)(1.5 2.5)(1.5 ¯1.5)",
+   "(1 ¯1)(1 3)",
+   "(1 1)(1 2)(2 2)(2 1)",
+   "(¯5+?(2+?4)⍴⊂,⍨11)÷2*?2",
+   "5 5",
+   ",⊂¯2 ¯4"
   ]
  },
  "l7": {
@@ -317,50 +257,235 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-9",
-  "title": "Rise and Fall",
-  "html": "<!-- Write a function that, given a right argument which is an integer scalar or vector, returns a 1 if the values of the right argument conform to the given pattern (0 otherwise). -->\n<p>Weave a spell that, given a right argument which is an integer scalar or vector, returns a 1 if the values of the right argument conform to the following pattern (0 otherwise):</p>\n<ul>\n<li>The elements increase or stay the same until the &quot;apex&quot; (highest value) is reached</li>\n<li>After the apex, any remaining values decrease or remain the same</li>\n</ul>\n<p>💡 Hint: The <em>Reverse</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Reverse.htm\"><code>⌽Y</code></a> and the <em>Maximum</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Maximum.htm\"><code>X⌈Y</code></a> combined with <em>N-wise Reduction</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Operators/Reduce%20N%20Wise.htm\"><code>X f/ Y</code></a> or <em>Scan</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Operators/Scan.htm\"><code>f\\ Y</code></a> can help with solving this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 1 3 3 4 5 2 1\n1\n\n      {answer} 42\n1\n\n      {answer} 1 3 2 4\n0\n\n      {answer} 23 23 23 \n1\n\n      {answer} ⍬  ⍝ empty vector\n1\n</code></pre>\n<p class=\"src\">APL Quest 2020-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/9/\">Rise and Fall</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "(⊢≡⌈⍀⌊∘⌽⌈⍀∘⌽)",
+  "src": "2021-8",
+  "title": "Time to Make a Difference",
+  "html": "<!-- Write a function that returns the number of minutes between two timestamps. -->\n\n<p>Weave a spell that:</p>\n<ul>\n<li>has a right argument that is a numeric scalar or vector of length up to 3, representing a number of [[[days] hours] minutes] – a single number represents minutes, a 2-element vector represents hours and minutes, and a 3-element vector represents days, hours, and minutes.</li>\n<li>has a similar left argument, although not necessarily the same length as the right argument.</li>\n<li>returns a single number representing the magnitude of the difference in minutes between the arguments.</li>\n</ul>\n<p>💡 Hint: The functions <em>decode</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Decode.htm\" class=\"language-APL\" target=\"_blank\">X⊥Y</a> and <em>take</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Take.htm\" class=\"language-APL\" target=\"_blank\">↑</a>  could be useful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2 30 {answer} 5 15\n165\n      5 15 {answer} 2 30\n165\n      1 0 0 {answer} 0 ⍝ number of minutes in a day\n1440\n      1 0 0 {answer} ⍬ ⍝ don&#39;t forget to handle empty arguments!\n1440\n      1 0 {answer} ¯1 0\n120\n      1.5 0 {answer} 90\n0\n</code></pre>\n<p class=\"src\">APL Quest 2021-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/8/\">Time to Make a Difference</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{|-/(0 24 60⊥¯3∘↑)¨⍺⍵}",
   "p": "{0::⍵ ⋄ (,) ⍵}",
   "a": [
-   "1 3 2 4",
-   "23 23 23",
-   "1 3 3 4 5 2 1",
-   "4?10",
-   "42",
-   "10 20",
-   "1 2 3",
-   "-1 2 3",
-   "0",
-   "⍬"
+   [
+    "2 30",
+    "5 15"
+   ],
+   [
+    "5 15",
+    "2 30"
+   ],
+   [
+    "1 0 0",
+    "0"
+   ],
+   [
+    "1 0",
+    "¯1 0"
+   ],
+   [
+    "1.5 0",
+    "90"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?2⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?3⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?1⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?2⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?3⍴200"
+   ],
+   [
+    "¯100+?⍬⍴200",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?1⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?2⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?3⍴200"
+   ],
+   [
+    "⍬",
+    "¯100+?⍬⍴200"
+   ],
+   [
+    "¯100+?1⍴200",
+    "⍬"
+   ],
+   [
+    "¯100+?2⍴200",
+    "⍬"
+   ],
+   [
+    "¯100+?3⍴200",
+    "⍬"
+   ],
+   [
+    "¯100+?3⍴200",
+    "⍬"
+   ],
+   [
+    "⍬",
+    "⍬"
+   ]
   ]
  },
  "l9": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2020-10",
-  "title": "Stacking It Up",
-  "html": "<!-- Write a function that takes as its right argument a vector of simple arrays of rank 2 or less (scalar, vector, or matrix) and returns a simple character array that displays identically to what `{⎕←⍵}¨` displays when applied to the right argument. -->\n<p>Weave a spell that takes as its right argument a vector of simple arrays of rank 2 or less (scalar, vector, or matrix). Each simple array will consist of either non-negative integers or printable ASCII characters. The spell must return a simple character array that displays identically to what <code>{⎕←⍵}¨</code> displays when applied to the right argument.</p>\n<p>💡 Hint: The <em>Mix</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Mix.htm\"><code>↑Y</code></a>, <em>Split</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Split.htm\"><code>↓Y</code></a>, and <em>Format</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Format%20Monadic.htm\"><code>⍕Y</code></a> functions could be helpful for solving this problem.</p>\n<h3>Examples:</h3>\n<p>All results will look identical with <code>]Boxing on</code> as they are simple (non-nested) character arrays.</p>\n<pre><code class=\"language-APL\">      {answer} &#39;Hi&#39; &#39;Earth&#39;\nHi   \nEarth\n\n      {answer} (3 3⍴⍳9)(↑&#39;Adam&#39; &#39;Michael&#39;)(⍳10) &#39;*&#39;(5 5⍴⍳25)\n1 2 3               \n4 5 6               \n7 8 9               \nAdam                \nMichael             \n1 2 3 4 5 6 7 8 9 10\n*                   \n 1  2  3  4  5      \n 6  7  8  9 10      \n11 12 13 14 15      \n16 17 18 19 20      \n21 22 23 24 25\n\n      {answer} &#39;O&#39; &#39;my!&#39;\nO  \nmy!\n\n      {answer} ,⊂⍳4\n1 2 3 4\n\n      {answer} ,&#39;A&#39;\nA\n</code></pre>\n<p class=\"src\">APL Quest 2020-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/10/\">Stacking It Up</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{⍉1↓¯1↓⍉⍕⍪1/¨⍵}",
-  "p": "{0::⍵ ⋄ ({⎕FMT⎕UCS 13@(=∘10)⎕UCS⍵}) ⍵}",
+  "src": "2022-8",
+  "title": "Let's Split!",
+  "html": "<!-- Write a function that takes non-empty character vector or scalar arguments and returns a 2-element vector of character vectors in which the right argument is split immediately before the <em>first</em> occurence of <em>any</em> element in the left argument. -->\n<p>Weave a spell that:</p>\n<ul>\n    <li>takes a right argument that is a non-empty character vector or scalar.</li>\n    <li>takes a left argument that is a non-empty character vector or scalar.</li>\n    <li>returns a 2-element vector of character vectors in which the right argument is split immediately before the <em>first</em> occurence of <em>any</em> element in the left argument. If no left-argument element occurs in the right argument, then the split\n        should happen after the last element of the right argument.</li>\n</ul>\n\n<p><i class=\"fas fa-lightbulb-on\"></i> <strong>Hint:</strong> The <em>take</em>\n    <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Take.htm\" class=\"APL\" target=\"_blank\">X↑Y</a> and <em>drop</em>\n    <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Drop.htm\" class=\"APL\" target=\"_blank\">X↓Y</a> functions, or the <em>partitioned enclose</em> function\n    <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive Functions/Partitioned Enclose.htm\" class=\"APL\" target=\"_blank\">X⊂Y</a>, could be helpful.</p>\n\n<h3>Examples:</h3>\n<pre class=\"APL\">\n      'do' {answer} 'Hello World'\n┌────┬───────┐\n│Hell│o World│\n└────┴───────┘\n\n      'KEI' {answer} ⎕A ⍝ ⎕A is the system constant that contains the characters A-Z \n┌────┬──────────────────────┐\n│ABCD│EFGHIJKLMNOPQRSTUVWXYZ│\n└────┴──────────────────────┘\n\n      (⌽⎕A) {answer} ⎕A\n┌┬──────────────────────────┐\n││ABCDEFGHIJKLMNOPQRSTUVWXYZ│\n└┴──────────────────────────┘\n\n      ⎕D {answer} ⎕A ⍝ ⎕D is the system constant that contains the characters 0-9 \n┌──────────────────────────┬┐\n│ABCDEFGHIJKLMNOPQRSTUVWXYZ││\n└──────────────────────────┴┘\n\n      ⎕D {answer} 'Q'\n┌─┬┐\n│Q││\n└─┴┘\n      ⎕A {answer} 'Q'\n┌┬─┐\n││Q│\n└┴─┘\n</pre><p class=\"src\">APL Quest 2022-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2022/8/\">Let's Split!</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{w⊂⍨⍸⍣¯1⊢1,⌊⌿⍺⍳⍨w←,⍵}",
+  "p": "{0::⍵ ⋄ (' ',¨) ⍵}",
   "a": [
-   "'Hi' 'Earth'",
-   "0 'my!'",
-   "'O' 'my!'",
-   "'a'(⍪42)",
-   "(3 2⍴⍳6)(↑'Ad' 'Mich')(⍳4)'*'(2 3⍴⍳6)",
-   "⎕A[4?10](⍉5 2⍴2*⍳10)'a'",
-   "'a'0",
-   ",⊂'abcd'",
-   ",⊂,42",
-   ",⊂'abc'",
-   ",⊂⍪'abc'",
-   ",⊂⍪3 14",
-   ",⊂⍪'a'",
-   ",⎕A[?26]",
-   "(3 2⍴0)(↑' A ' ' M  ')(4⍴0)' '(2 3⍴0)",
-   "'abc'"
+   [
+    "'do'",
+    "'Hello World'"
+   ],
+   [
+    "'KEI'",
+    "⎕A"
+   ],
+   [
+    "⎕A[1+3?24]",
+    "⎕A,⎕A"
+   ],
+   [
+    "⌽⎕A",
+    "⎕A"
+   ],
+   [
+    "⎕D",
+    "⎕A"
+   ],
+   [
+    "⎕A[3⍴1+?24]",
+    "⎕A,⎕A"
+   ],
+   [
+    "⎕A[1+?24]",
+    "⎕A,⎕A"
+   ],
+   [
+    "'x'",
+    "⎕A,⎕A"
+   ],
+   [
+    "⎕A,⎕A",
+    "⎕A[1+?24]"
+   ],
+   [
+    "⎕A,⎕A",
+    "'x'"
+   ],
+   [
+    "'y'",
+    "'x'"
+   ],
+   [
+    "'x'",
+    "'x'"
+   ]
+  ]
+ },
+ "lA": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2023-8",
+  "title": "Critical Thinking",
+  "html": "<!-- Write a function that takes a 3-element integer left argument representing a valid birthdate and 3-element integer right argument representing a valid date occurring on or after the left argument and returns a 3-element integer array representing the date of the next double or triple critical day occurring on or after the date represented by the right argument. -->\n\n<style>\n#bio{max-width:45%;height:400px;float:right}\n[data-md-color-scheme=\"slate\"] #bio{filter:invert(.75)contrast(1.25)saturate(2)}\n</style>\n<img id=\"bio\" src=\"../../img/bio.png\" />\n\n<p>The biorhythm theory is a pseudo-scientific idea that one&#39;s life is affected by three rhythmic cycles beginning from one&#39;s date of birth. The cycles are: </p>\n<ul>\n<li>The Physical cycle, with a periodicity of <strong>23</strong> days, affecting co-ordination, strength, and general well-being</li>\n<li>The Emotional cycle, with a periodicity of <strong>28</strong> days, affecting creativity, sensitivity, mood, perception, and awareness</li>\n<li>The Intellectual cycle, with a periodicity of <strong>33</strong> days, affecting alertness, analytical functioning, logical analysis, memory, and communication</li>\n</ul>\n<p>&quot;Critical days&quot; are days when a cycle crosses the x-axis in either direction and are purported to be accompanied by unstable conditions in the corresponding area. A &quot;double critical day&quot; occurs when two of the three cycles cross the x-axis on the same day. Starting from one&#39;s birthdate, double critical days occur on multiples of the least common multiple of the half of the periodicities of the two involved cycles. Thus Physical-Emotional, Physical-Intellectual and Emotional-Intellectual double critical days can be calculated respectively using multiples of: </p>\n<pre><code class=\"language-APL\">      23 23 28∧⍥(÷∘2)28 33 33\n322 379.5 462\n</code></pre>\n<p>Fortunately, the dreaded &quot;triple critical day&quot;, when all three cycles cross the x-axis on the same day, only occurs every <code>(∧/23 28 33÷2)</code> or 10,626 days (a bit more than 29 years).</p>\n<p>Weave a spell that:</p>\n<ul>\n<li>takes a 3-element integer left argument representing a valid birthdate</li>\n<li>takes a 3-element integer right argument representing a valid date occurring on or after the left argument</li>\n<li>returns a 3-element integer array representing the date of the next double or triple critical day occurring on or after the date represented by the right argument.</li>\n</ul>\n<p><strong>Note:</strong> All the dates in this specification are to be in the form <span class=\"APL\">year month day</span></p>\n<p><strong>Hint:</strong> The <em>date time system function</em> <a\n            href=\"https://help.dyalog.com/latest/#Language/System%20Functions/dt.htm\"\n            class=\"APL\" target=\"_blank\">⎕DT</a> and <em>residue function</em> <a\n            href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Residue.htm\"\n            class=\"APL\" target=\"_blank\">|</a> could be helpful in solving this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      1962 10 31 {answer} 2023 1 1\n2023 2 4 \n\n      1961 2 23 {answer} 1961 2 23 ⍝ one&#39;s birthdate is a triple critical day\n1961 2 23\n</code></pre>\n<p class=\"src\">APL Quest 2023-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2023/8/\">Critical Thinking</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(b t)←1 ⎕DT ⍺ ⍵ ⋄ 3↑⊃¯1 ⎕DT t+⌊/322 379.5 462 10626|b-t}",
+  "a": [
+   [
+    "1962 10 31",
+    "2023 8 1"
+   ],
+   [
+    "2023 1 1",
+    "2025 1 29"
+   ],
+   [
+    "2023 1 1",
+    "2025 1 28"
+   ],
+   [
+    "2023 1 1",
+    "2025 1 30"
+   ],
+   [
+    "2023 1 1",
+    "(2025+?25),?12 28"
+   ],
+   [
+    "1900 2 28",
+    "2000 2 29"
+   ],
+   [
+    "1900 3 1",
+    "2000 3 1"
+   ],
+   [
+    "1961 2 23",
+    "1961 2 23"
+   ]
   ]
  }
 }

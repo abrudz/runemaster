@@ -5,9 +5,8 @@
     <title>RuneMaster 3D</title>
     <link rel="stylesheet" href="index.css"/>
     <style>
-      #M,#i{visibility:hidden}                 /* 2D board stays laid out (index.js measures it) but unseen */
+      #view{visibility:hidden}                 /* 2D board stays laid out (index.js measures it) but unseen */
       #view3d{position:fixed;inset:0;z-index:0;display:block;touch-action:none}
-      #topbar{flex-wrap:wrap}#left{flex-basis:100%}
       /* scoreboard panel: floating or docked (dock.js); "html" outranks index.css's #util rules */
       html #util{position:fixed;z-index:1;flex-direction:column;align-items:stretch;align-self:auto;gap:.4rem;
         box-sizing:border-box;width:calc(var(--mini) * 4 + 2rem);max-height:calc(100dvh - 1rem);overflow-y:auto;
@@ -48,8 +47,7 @@
       </form>
       <fieldset><legend> Allowed runes — click to insert </legend><div id="askb"></div></fieldset>
     </dialog>
-    <i id="i">🕴️‍</i>
-    <table id="M"></table>
+    <div id="view"><div id="world"><i id="i">🕴️‍</i></div></div>
     <div id="util">
       <table id="belt">
         <caption>Collected runes</caption>

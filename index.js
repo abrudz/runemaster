@@ -1,18 +1,21 @@
 'use strict'
-let i,M,root,aski,askb,askp,ask,msg,msgp
-let j,g,c,rMin,cMin,rMax,cMax,mr=0,mc=0,lv="",cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving
+let i,M,root,view,world,over,aski,askb,askp,ask,msg,msgp
+let j,g,c,rMax,cMax,mr=0,mc=0,lv="",cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving
 const KEY="runemaster2"                            // saved-progress key (bumped: 4×4 reshape renamed/added rooms)
 const LV={"":{r:[-2,1],c:[-1,2],f:""},s:{r:[0,2],c:[0,3],f:"spellweaver/"}}   // levels: mini-map bounds + room-file folder
+const N=11                                          // rooms are N×N tiles, laid edge to edge
+const S=[[0,1,2,3],[7,6,5,4],[8,9,10]]              // Spellweaver room numbers by grid position (0: the Hall)
+const YR="0123456789A"                              // door id lX: year 2013+YR.indexOf(X)
 const NA=16,ND=110                                 // all apples win RuneMaster + open the portal; all doors win Spellweaver
 const GL="←+-×÷*⍟⌹○!?|⌈⌊⊥⊤⊣⊢=≠≤<>≥≡≢∨∧⍲⍱↑↓⊂⊃⊆⌷⍋⍒⍳⍸∊⍷∪∩~/\\⌿⍀,⍪⍴⌽⊖⍉¨⍨⍣.∘⍤⍥@⌸⌺⍠⎕⍞⍬⋄⍝⍺⍵∇¯{}()[]'"   // free-answer glyph bar
 const BQ=Object.fromEntries("`⋄1¨2¯3<4≤5=6≥7>8≠9∨0∧-×=÷q?w⍵e∊r⍴t~y↑u↓i⍳o○p*[←]→a⍺s⌈d⌊f_g∇h∆j∘k'l⎕;⍎'⍕\\⊢z⊂x⊃c∩v∪b⊥n⊤m|,⍝.⍀/⌿~⌺!⌶@⍫#⍒$⍋%⌽^⍉&⊖*⍟(⍱)⍲_!+⌹E⍷T⍨I⍸O⍥P⍣{⍞}⍬J⍤K⌸L⌷:≡\"≢|⊣Z⊆<⍪>⍙?⍠".match(/../g).map(p=>[...p]))   // Dyalog `-prefix keymap: key,glyph pairs
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
-const td=(r,c)=>$("#r"+r+"c"+c)
+const td=(r,c)=>M.rows[r]?.cells[c]                // cell of the current room
 const ins={"(":"()","[":"[]","{":"{}","∘":"∘."}    // glyph -> typed form
 const mid={"()":1,"[]":1,"{}":1}                   // pairs: cursor between
 const b=r=>`<b tabindex=0 class='${r[0]}'>${ins[r[1]]??r[1]}</b>`
 const mkb=id=>{const e=document.createElement`b`;e.tabIndex=0;e.id=id;e.className=id[0];e.innerHTML=ins[id[1]]??id[1];return e}  // rebuild collected rune (keep id for chk)
-const reqs=t=>(j[t.id].req??"").match(/../g)??[]
+const reqs=(t,q=j)=>(q[t.id].req??"").match(/../g)??[]
 const dfnkeys=q=>q.f?(Array.isArray(q.a[0])?"⍺ ⍵ ":"⍵ "):""   // dfn arg keys ({} from diamond)
 const keys=q=>q.free?"":q.req+q.add+dfnkeys(q)+[...q.task.matchAll(/`\w`/g)].join``.replace(/`(\w)`/g,"$1 ")   // a challenge's allowed runes
 const md=s=>s.replace(/\{(\w\W)\}/g,(_,m)=>b(m)).replace(/(?<!\\)`(.*?[^\\])`/g,"<code>$1</code>").replace(/(?<!\\)_(.*?[^\\])_/g,"<em>$1</em>").replace(/\\([`_])/g,"$1").replace(/\d+(?![^<]*>)/g,"<span class=num>$&</span>")   // digits (outside tags) in the APL font — never enter allowed-runes (keys())
@@ -26,12 +29,23 @@ const exec=s=>{
   }).then(d=>d.json()).then(d=>{busy=0;react(+d[3][0])})
     .catch(_=>{busy=0;$$`#ask form button`.forEach(b=>b.disabled=0);$`#asks`.textContent="Submit";$`#askr`.textContent="TryAPL didn't respond — try again";aski.focus()})   // keep the dialog + input; let them retry
 }
-const getTop =e=>window.scrollY+e.getBoundingClientRect().top +"px"
-const getLeft=e=>window.scrollX+e.getBoundingClientRect().left+"px"
-const getR=e=>parseInt(e.id.replace(/r|c\d+/g,""))
-const getC=e=>parseInt(e.id.replace(/r\d+c/,""))
-const place=(e,y,x)=>{const t=td(y,x);e.style.top=getTop(t);e.style.left=getLeft(t)}
-const jump=(r,c)=>{i.style.transition="none";i.r=r;i.c=c;void i.offsetWidth;i.style.transition=""}
+const tiles=n=>`calc(var(--size)*${n})`
+const getR=e=>e.parentNode.rowIndex
+const getC=e=>e.cellIndex
+const rooms=()=>Object.values(mem).filter(e=>e.lv==lv)   // visited rooms of this level
+const look=()=>{                                     // camera: centre the player; overview: fit all visited rooms
+  if(i.rVal==null)return
+  let x=mc*N+i.c+.5,y=mr*N+i.r+.5,k=1
+  if(over){
+    const v=rooms(),cs=v.map(e=>e.c),rs=v.map(e=>e.r),x0=Math.min(...cs),x1=Math.max(...cs)+1,y0=Math.min(...rs),y1=Math.max(...rs)+1
+    const s=parseFloat(root.style.getPropertyValue`--size`)
+    x=(x0+x1)*N/2;y=(y0+y1)*N/2;k=Math.min(1,view.clientWidth/(((x1-x0)*N+1)*s),view.clientHeight/(((y1-y0)*N+1)*s))
+  }
+  world.style.transform=`scale(${k}) translate(${tiles(-x)},${tiles(-y)})`
+}
+const place=(e,y,x)=>{e.style.top=tiles(mr*N+y);e.style.left=tiles(mc*N+x);look()}   // world coords: scrolls with the map
+const jump=(r,c)=>{i.style.transition=world.style.transition="none";i.r=r;i.c=c;void i.offsetWidth;i.style.transition=world.style.transition=""}   // no glide (load, portal, resize)
+const overview=()=>{over=!over;look()}
 const ins1=e=>e.onclick=()=>{                         // rune/glyph button inserts at the cursor
   const txt=e.innerText,off=mid[txt]??txt.length    // pairs: cursor between; else after
   const at=aski.selectionStart
@@ -63,11 +77,14 @@ const show=()=>{                                     // reveal 3×3 round player
 }
 const chk=()=>{
   let bi=$$`#belt b`.map(e=>e.id)
-  $$`.l`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?(e.className="o",e.innerText="🚪"):0)
-  $$`#M .a`.forEach(e=>reqs(e).every(r=>~bi.indexOf(r))?e.innerHTML="🍎":0)   // met-prereq apples shed their lock (non-blocking, so class stays "a")
-  $$`#M .p`.forEach(e=>pok(e,bi)?e.innerHTML="🌀":0)                          // portal opens once every apple is gathered
+  Object.values(mem).forEach(({el,j:q})=>{           // every visited room, each by its own JSON
+    const all=s=>el.querySelectorAll(s),met=e=>reqs(e,q).every(r=>~bi.indexOf(r))
+    all(".l").forEach(e=>met(e)?(e.className="o",e.innerText="🚪"):0)
+    all(".a").forEach(e=>met(e)?e.innerHTML="🍎":0)   // met-prereq apples shed their lock (non-blocking, so class stays "a")
+    all(".p").forEach(e=>pok(e,bi,q)?e.innerHTML="🌀":0)   // portal opens once every apple is gathered
+  })
 }
-const pok=(e,bi)=>(!j[e.id].all||cheating||apples.length>=NA)&&reqs(e).every(r=>~bi.indexOf(r))   // portal open? (all: needs every apple)
+const pok=(e,bi,q=j)=>(!q[e.id].all||cheating||apples.length>=NA)&&reqs(e,q).every(r=>~bi.indexOf(r))   // portal open? (all: needs every apple)
 const solved=()=>Object.entries(doors).filter(([k])=>k[0]=="s").reduce((n,[,d])=>n+d.length,0)   // Spellweaver doors solved
 const count=()=>{let n=lv?$$`#M b.o`.filter(e=>e.style.visibility!="hidden").length:$$`#M b.m,#M b.d,#M b.M,#M b.D,#M b.j`.length   // uncollected stones (doors in Spellweaver) here, for the tab title
   $`#left`.textContent=j.name;$`#left`.title=j.name                 // room name (rune count now lives on the mini-map tile)
@@ -96,7 +113,6 @@ const mini=()=>{                                     // 4×4 discovered-rooms ta
 const win=()=>{msgp.innerHTML="🍎 Sixteen apples gathered — you are the RuneMaster! 🍎<br>The portal in The Grove begins to turn… 🌀";msg.showModal()}
 const win2=()=>{msgp.innerHTML="🌀 All "+ND+" doors unwoven — you are the Spellweaver! 🌀";msg.showModal()}
 const fit=()=>{                                      // fit board+margin+utilities to viewport (no scroll)
-  root.style.setProperty("--cols",cMax+1)            // map width in tiles (portrait #util width)
   const land=matchMedia`(orientation: landscape)`.matches, util=$`#util`
   let s=parseFloat(getComputedStyle(root).getPropertyValue`--size`)||24   // seed from current
   for(let p=0;p<4;p++){                              // fixed point: utilities' extent depends on --size
@@ -106,12 +122,25 @@ const fit=()=>{                                      // fit board+margin+utiliti
       s=Math.min((innerWidth-8-uw)/(cMax+3),(innerHeight-12)/(rMax+3))
     }else s=Math.min((innerWidth-8)/(cMax+3),(innerHeight-util.offsetHeight-12)/(rMax+3))   // +3: cols/rows + 1-tile margin each side
   }
-  root.style.setProperty("--size",Math.max(14,s)+"px")
+  root.style.setProperty("--size",Math.max(14,2*Math.floor(s/2))+"px")   // even px: crisp tiles at half-tile offsets
+  look()
 }
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lv,mr,mc,r:i.r,c:i.c,belt:$$`#belt b`.map(e=>e.id),doors,seen,apples,atlas}))}catch(_){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,lv,mr,mc,r:i.r,c:i.c,belt:$$`#belt b`.map(e=>e.id),doors,seen,apples,atlas}))}catch(_){}}
+const regroup=s=>{                                   // v1 save: Spellweaver had a room per year, door n = problem n
+  const Y={"0 1":2013,"0 2":2014,"0 3":2015,"1 3":2016,"1 2":2017,"1 1":2018,"1 0":2019,"2 0":2020,"2 1":2021,"2 2":2022,"2 3":2023}
+  const at=Object.fromEntries(S.flatMap((row,r)=>row.map((n,c)=>[n,r+" "+c]))),d={}
+  for(const[k,v]of Object.entries(s.doors??{})){
+    if(k[0]!="s"){d[k]=v;continue}
+    const y=Y[k.slice(1)];if(y)v.forEach(id=>(d["s"+at[+id[1]+1]]??=[]).push("l"+YR[y-2013]))
+  }
+  s.doors=d
+  for(const o of[s.seen,s.atlas])for(const k in o??{})k[0]=="s"?delete o[k]:0   // old halls: forget fog + map
+  if(s.lv=="s")Object.assign(s,{mr:0,mc:0,r:5,c:4})   // back to the Weavers' Hall
+}
 const restore=()=>{
   let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(_){s=null}
   if(!s)return null
+  if(s.v!=2)regroup(s)
   doors=s.doors??{};seen=s.seen??{};apples=s.apples??[];atlas=s.atlas??{}
   ;(s.belt??[]).forEach(id=>{let g="mdMDj".indexOf(id[0]);if(~g)$$`#belt td`[g].appendChild(mkb(id))})
   return s
@@ -125,10 +154,10 @@ async function step(newR,newC){                      // move to / interact with 
   if($$`dialog`.some(e=>e.hasAttribute`open`))return
   moving=1
   try{
-  if(newR<0   &&newC==i.c){if(await loadM(mr-1,mc)){mr--;jump(rMax,newC);show()}}else   // commit the move only once the level actually loads
-  if(newR>rMax&&newC==i.c){if(await loadM(mr+1,mc)){mr++;jump(0   ,newC);show()}}else   // (missing/unreachable file -> stay put, don't corrupt mr/mc)
-  if(newC<0   &&newR==i.r){if(await loadM(mr,mc-1)){mc--;jump(newR,cMax);show()}}else
-  if(newC>cMax&&newR==i.r){if(await loadM(mr,mc+1)){mc++;jump(newR,0   );show()}}else   // ignore diag move off edge (wall!)
+  if(newR<0   &&newC==i.c)await cross(mr-1,mc,rMax,newC);else
+  if(newR>rMax&&newC==i.c)await cross(mr+1,mc,0   ,newC);else
+  if(newC<0   &&newR==i.r)await cross(mr,mc-1,newR,cMax);else
+  if(newC>cMax&&newR==i.r)await cross(mr,mc+1,newR,0   );else                           // ignore diag move off edge (wall!)
   if(0<=newR&&newR<=rMax&&0<=newC&&newC<=cMax){
     let t=td(newR,newC).children[0]
     if(t&&t.style.visibility!="hidden"){
@@ -150,6 +179,15 @@ async function step(newR,newC){                      // move to / interact with 
   save()
   }finally{moving=0}
 }
+const sealed=(r,c)=>{                                // Spellweaver room n: doors still unsolved in rooms 1..n-1
+  const n=lv&&S[r]?.[c]
+  return n?S.flatMap((row,r)=>row.map((m,c)=>m&&m<n?ND/10-(doors["s"+r+" "+c]?.length??0):0)).reduce((a,b)=>a+b):0
+}
+async function cross(R,C,r,c){                        // over the edge into world room R,C, landing on r,c
+  const left=sealed(R,C),n=S[R]?.[C]
+  if(left){msgp.innerHTML=md(`🔒 Room ${n} is sealed. ${left} door${left>1?"s":""} still to unweave in ${n>2?"rooms 1–"+(n-1):"room 1"}.`);msg.showModal();return}
+  if(await loadM(R,C)){mr=R;mc=C;i.r=r;i.c=c;show()}  // commit only once the room loads (missing file -> stay put)
+}
 async function travel({to:[L,r,c,y,x],intro}){       // portal hop: other level's room r,c, land at y,x; then its intro, if any
   const o=lv;lv=L
   if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show();intro?(msgp.innerHTML=md(intro),msg.showModal(),atTop(msg)):0}else lv=o
@@ -169,50 +207,61 @@ addEventListener('keydown',e=>{
   e.key=="End"       ||e.key=="1"||e.key=="z"||e.key=="m"    ?down(left(moved=1)):0
   e.key=="ArrowDown" ||e.key=="2"||e.key=="s"||e.key=="k"    ?down(moved=1):0
   e.key=="PageDown"  ||e.key=="3"||e.key=="c"||e.key=="."    ?down(right(moved=1)):0
+  e.key.toLowerCase()=="v"&&$`#obtn`&&!$$`dialog`.some(x=>x.hasAttribute`open`)?overview():0   // 2D only: in 3D, v is three-view's
   if(moved&&!$$`dialog`.some(x=>x.hasAttribute`open`)){e.preventDefault();step(newR,newC)}
 })
-async function loadM(mr,mc){
-  let key=lv+mr+" "+mc
+async function room(L,r,c){                            // fetch + draw a world room (once); undefined if there is none
+  const key=L+r+" "+c
   if(!mem[key]){
     let jj
-    try{jj=await fetch(LV[lv].f+"r"+mr+"c"+mc+".json").then(d=>{if(!d.ok)throw 0;return d.json()})}
+    try{jj=await fetch(LV[L].f+"r"+r+"c"+c+".json").then(d=>{if(!d.ok)throw 0;return d.json()})}
     catch(_){return}                                   // no such level (or unreachable) — abort; caller keeps the player put
-    mem[key]={j:jj,html:"<tbody>\n"+jj.M.map(
-      (t,r)=>
+    const el=document.createElement`table`
+    el.innerHTML="<tbody>\n"+jj.M.map(
+      t=>
         "<tr>\n"+t.match(/.{1,2}/g).map(
-          (t,c)=>"  <td id='r"+r+"c"+c+"'>"+(t[0]!=" "?"<b"+
+          t=>"  <td>"+(t[0]!=" "?"<b"+
             (t[0]!="w"?' id="'+t+'"':"")+   // double-quoted: a token may contain ' (the quote rune j')
             " class='"+t[0]+"'"+
             ">"+
             (t[0]=="w"?jj.theme.w:t[0]=="p"?'🌀<b class="lk">🔒</b>':t[0]=="l"?'🚪<b class="lk">🔒</b>':t[0]=="o"?"🚪":t[0]=="a"?'🍎<b class="lk">🔒</b>':ins[t[1]]??t[1])+   // apples wear the lock too, until their runes are gathered
             "</b>":"")+"</td>"
         ).join`\n`+"\n</tr>"
-    ).join`\n`+"</tbody>"}
+    ).join`\n`+"</tbody>"
+    el.style.left=tiles(c*N);el.style.top=tiles(r*N)
+    for(const v of["wall","back"])if(jj.theme[v])el.style.setProperty("--"+v,jj.theme[v])
+    const got=new Set($$`#belt b`.map(e=>e.id))        // already collected
+    el.querySelectorAll`b`.forEach(e=>got.has(e.id)||apples.includes(e.id)?e.remove():doors[key]?.includes(e.id)?e.style.visibility="hidden":0)   // collected runes/apples gone; passed doors open
+    ;(seen[key]??[]).forEach(k=>{let[r,c]=k.split`,`;let e=el.rows[r]?.cells[c]?.children[0];if(e)e.style.opacity=1})   // restore revealed fog
+    mem[key]??={lv:L,r,c,j:jj,el};world.append(mem[key].el)
   }
-  if(cur!=null)mem[cur].html=M.innerHTML               // save the room we're leaving — only now the new one is secured
+  return mem[key]
+}
+async function loadM(mr,mc){                          // make a room current
+  const key=lv+mr+" "+mc,m=await room(lv,mr,mc)
+  if(!m)return
+  await Promise.all(Object.keys(atlas).filter(k=>(k[0]=="s")==!!lv).map(k=>room(lv,...k.replace("s","").split` `.map(Number))))   // redraw rooms visited before
+  for(const e of Object.values(mem))e.el.hidden=e.lv!=lv
+  M?.removeAttribute("id");M=m.el;M.id="M"
   cur=key
-  j=mem[key].j
+  j=m.j
   atlas[key]={w:j.theme.w,stones:[],apple:0,doors:[]}  // remember this room's wall + inventory (idempotent; migrates legacy entries)
   j.M.forEach(row=>(row.match(/.{1,2}/g)||[]).forEach(t=>{
     if("mdMDj".includes(t[0]))atlas[key].stones.push(t)   // rune stones (ids globally unique)
     else if(t[0]=="a")atlas[key].apple=t                  // the room's apple, if any
     else if(t[0]=="l")atlas[key].doors.push(t)             // doors (Spellweaver progress badge)
   }))
-  M.innerHTML=mem[key].html
-  let got=new Set($$`#belt b`.map(e=>e.id))          // already collected
-  $$`#M b`.forEach(e=>got.has(e.id)||apples.includes(e.id)?e.remove():doors[key]?.includes(e.id)?e.style.visibility="hidden":0)   // collected runes/apples gone; passed doors open
-  ;(seen[key]??[]).forEach(k=>{let[r,c]=k.split`,`;let e=td(r,c)?.children[0];if(e)e.style.opacity=1})        // restore revealed fog
   if(j.theme.wall)root.style.setProperty("--wall",j.theme.wall)
   if(j.theme.back)root.style.setProperty("--back",j.theme.back)
   if(j.theme.spot)root.style.setProperty("--spot",j.theme.spot)
   favico(j.theme.w)
-  let first=$$`#M td`[0]     ;rMin=getR(first);cMin=getC(first)
-  let last =$$`#M td`.at(-1) ;rMax=getR(last );cMax=getC(last )
+  rMax=j.M.length-1;cMax=j.M[0].length/2-1
   chk();count();mini();fit()
   return 1                                             // signal a successful load (see step()'s edge crossings)
 }
 document.addEventListener('DOMContentLoaded',async function main(){
-  i=$`#i`;M=$`#M`;root=$`#root`
+  i=$`#i`;root=$`#root`;view=$`#view`;world=$`#world`
+  $`#obtn`?.addEventListener('click',e=>{overview();e.target.blur()})   // blur: Enter/Space go back to the game
   aski=$`#aski`;askb=$`#askb`;askp=$`#askp`
   ask=$`#ask`;msg=$`#msg`;msgp=$`#msgp`
   aski.addEventListener('keydown',e=>{               // free answers: `-prefix types APL glyphs (Dyalog layout)
@@ -227,7 +276,7 @@ document.addEventListener('DOMContentLoaded',async function main(){
   i.rVal=s?s.r:Math.floor(rMax/2);i.cVal=s?s.c:Math.floor(cMax/2)
   Object.defineProperty(i,"r",{get:()=>i.rVal,set:v=>place(i,i.rVal=v,i.cVal)})
   Object.defineProperty(i,"c",{get:()=>i.cVal,set:v=>place(i,i.rVal,i.cVal=v)})
-  i.r=i.rVal;i.c=i.cVal
+  jump(i.rVal,i.cVal)
   show()
   document.onclick=e=>{                    // tile click steps toward it; click outside map steps that way (even across edge)
     if(e.target.closest`dialog,button,#belt`)return   // leave UI controls alone

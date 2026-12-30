@@ -94,10 +94,26 @@ dialog input {
   font-family: Text;
   color: var(--ruby);
 }
-#M {
-  margin: var(--size);           /* one tile of clearance all round: for the counter, the belt, and touch room */
+#view {                          /* window onto the world: everything not used by #util */
+  position: relative;
+  overflow: hidden;
+  align-self: stretch;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+#world {                         /* origin at the view's centre; index.js look() pans + zooms it */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition: transform var(--speed);
+}
+#world table {                   /* one per visited room, placed edge to edge */
+  position: absolute;
   border-collapse: collapse;
-  box-shadow: 0 0 calc(var(--size) / 4) calc(var(--size) / 4) var(--back);
+  table-layout: fixed;
+  width: calc(var(--size) * 11);
+  background: var(--back);       /* hides sub-pixel seams when scaled or panned */
 }
 td {
   height: var(--size);
@@ -105,7 +121,7 @@ td {
   position: relative;
   padding: 0;
 }
-#M td {
+#world td {
   background: var(--back);
   width: var(--size);
 }
@@ -114,12 +130,16 @@ fieldset {
   font-family: Text;
   padding: 0.1rem 0.5rem 0.4rem;
 }
-#util {                                          /* belt + mini-map, together as wide as the map */
+#util {                                          /* belt + mini-map */
   box-sizing: border-box;
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
-  width: calc(var(--size) * var(--cols));        /* portrait: exactly the map's width */
+  flex: none;
+  width: min(100%, 40rem);                       /* portrait: screen width, under the map */
+  max-height: 50dvh;                             /* a full belt scrolls; the map keeps half */
+  overflow-y: auto;
+  padding: 0 0.3rem;
 }
 #belt {                                          /* the belt, now a direct child of #util (was inside a fieldset) */
   box-sizing: border-box;
@@ -169,16 +189,18 @@ th {
   white-space: normal;
 }
 #side {                    /* right of the belt: counters/Restart above the mini-map */
-  flex: none;              /* hugs the mini-map table's own width */
+  flex: none;
+  width: calc(var(--mini) * 4 + 0.9rem);   /* the mini-map's width; topbar wraps inside it */
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 #topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 #topbar button {           /* Restart left the legend, so restyle it here */
   font-family: Text;
@@ -186,7 +208,8 @@ th {
 }
 #left {                    /* room name; ellipsis so long names don't collide with Restart */
   font-family: Text;
-  flex: 1 1 auto;
+  flex: 1 0 100%;          /* own line, above the buttons */
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -232,6 +255,7 @@ th {
   #util {
     flex-direction: column;                      /* stacked; mini-map (+counters) on top, belt below */
     width: calc(var(--mini) * 4 + 2rem);
+    padding: 0;
     align-self: flex-start;
     margin: 0 var(--size) 0 1rem;                /* right: off the screen edge; left: air from the map */
     transform: translateY(var(--size));          /* drop to the map's tile row WITHOUT enlarging the box (which would shove the centred map down) */
@@ -252,7 +276,7 @@ th {
 td > * {
   z-index: 100;
 }
-#M td,
+#world td,
 b {
   text-align: center;
 }
@@ -265,7 +289,7 @@ b {
 #askb > * {
   margin: 0 calc(var(--size) * 0.1);
 }
-#M b {
+#world b {
   opacity: 0;
 }
 .m,
@@ -357,13 +381,13 @@ i,
   margin: 0.05em;
   padding: 0 0.15em;
 }
-#M .lk {                     /* padlock overlaid on a locked door (🚪) */
+#world .lk {                     /* padlock overlaid on a locked door (🚪) */
   position: absolute;
   left: 50%;
   top: 54%;
   transform: translate(-50%, -50%);
   font-size: 0.6em;
-  opacity: 1;                /* the fog rule #M b{opacity:0} would otherwise hide this nested <b> */
+  opacity: 1;                /* the fog rule #world b{opacity:0} would otherwise hide this nested <b> */
 }
 #belt b {                 /* belt runes are a fixed size (uncoupled from --size) so the belt height is stable */
   width: 1.5rem;

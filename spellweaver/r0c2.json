@@ -1,19 +1,19 @@
 {
- "name": "2014 · The Ballistic Gallery",
+ "name": "2 · The Candle Gallery",
  "theme": {
-  "w": "🎯",
-  "wall": "rgba(200,80,80,0.40)",
-  "back": "#1a0d0d",
-  "spot": "#f8e4e4"
+  "w": "🕯️",
+  "wall": "rgba(210,170,90,0.42)",
+  "back": "#19140a",
+  "spot": "#f9f1dc"
  },
- "year": 2014,
+ "problem": 2,
  "M": [
   "w w w w w w w w w w w ",
   "                      ",
   "w   w w w w w w w w w ",
   "w   l1    l4    l7  w ",
   "w   w w w w w w w w w ",
-  "w   w   w   l8  w   w ",
+  "w   w   w   l8  w lAw ",
   "w   l2  l5  w   l9  w ",
   "w   w w w w w w w w w ",
   "w   w     l3  w     w ",
@@ -24,31 +24,25 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-1",
-  "title": "It Is All Right",
-  "html": "<p>Weave a spell that takes the length of the legs of a triangle as its left argument, and the length of the\nhypotenuse as its right argument and returns 1 if the triangle is a right triangle, 0 otherwise.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 4 {answer} 5\n1\n      2 3 {answer} 4\n0\n</code></pre>\n<p class=\"src\">APL Quest 2014-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/1/\">It Is All Right</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{((⍺[1]*2)+(⍺[2]*2))=(⍵*2)}",
+  "src": "2013-2",
+  "title": "Making The Grade",
+  "html": "<p>Weave a spell which returns the percent (from 0 to 100) of passing (65 or higher) grades in a vector of\ngrades.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 25 90 100 64 65\n60\n      {answer} 50\n0\n      {answer} 80 90 100\n100\n      {answer} ⍳0 ⍝ all grades in an empty vector are passing\n100\n</code></pre>\n<p class=\"src\">APL Quest 2013-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2013/2/\">Making The Grade</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{100×(+/⍵≥65)÷≢⍵}",
   "a": [
-   [
-    "3 4",
-    "5"
-   ],
-   [
-    "2 3",
-    "4"
-   ],
-   [
-    "6 8",
-    "10"
-   ],
-   [
-    "0 0",
-    "0"
-   ],
-   [
-    "?10 10",
-    "?10"
-   ]
+   "25 90 100 64 65",
+   "50",
+   "100 90 95 75",
+   "10 20 30 40 50",
+   "?10⍴100",
+   "?10⍴60",
+   "70+?10⍴50",
+   "⍳0",
+   "20+?(10+?10)⍴?100",
+   "64",
+   "65",
+   "66",
+   "64 65 66",
+   "63+?(20+?10)⍴3"
   ]
  },
  "l1": {
@@ -80,238 +74,182 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-3",
-  "title": "Tell a Fib",
-  "html": "<p>Weave a spell that takes an integer right argument and returns that number of terms in the Fibonacci\nsequence.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 10\n1 1 2 3 5 8 13 21 34 55\n      {answer} 1\n1\n      {answer} 0 ⍝ should return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2014-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/3/\">Tell a Fib</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{{{⍵[1]≤2:⍵[3] ⋄ (∇ (⍵[1]-1),⍵[3],⍵[2]+⍵[3])}⍵,1 1}¨⍳⍵}",
+  "src": "2015-2",
+  "title": "Longest Streak",
+  "html": "<p>Weave a spell that takes a numeric vector and returns the length of the longest streak of positive growth. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6 7 8 9 \n8\n     {answer} 1 \n0\n     {answer} 9 8 7 6 5 4\n0\n     {answer} 1 5 3 4 2 6 7 8\n3\n</code></pre>\n<p class=\"src\">APL Quest 2015-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2015/2/\">Longest Streak</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "⌈/0,≢¨∘(⊆⍨2</,)",
   "a": [
-   "10",
+   "1 2 3 4 5 6 7 8 9",
+   "9 8 7 6 5 4",
+   "1 5 3 4 2 6 7 8",
+   "1 2",
+   "2 1",
+   "?2 4 6 8 10",
    "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "?10",
-   "20",
-   "35",
    "0",
-   "?25",
-   "10+?10",
-   "2×?10",
-   "2×?10+1"
+   "?20⍴20",
+   "?5+⍳20",
+   "?(20+?20)⍴20",
+   "?50⍴?50⍴50"
   ]
  },
  "l3": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-4",
-  "title": "Space The Final Frontier",
-  "html": "<p>Weave a spell that removes extraneous (leading, trailing, and multiple) spaces from a character vector.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;  this  is a   test  &#39;\nthis is a test\n       {answer} &#39;&#39; ⍝ should return an empty vector\n \n       {answer} &#39;hello world!&#39;\nhello world!\n       {answer} &#39;  &#39; ⍝ vector of only spaces should return empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2014-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/4/\">Space The Final Frontier</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "' '∘(1↓,(/⍨)1(⊢∨⌽)0,≠)",
+  "src": "2016-2",
+  "title": "Statistics - Median",
+  "html": "<p>Weave a spell that takes a numeric vector as its right argument and returns the median of the array. The median is the number separating the higher half of the vector from the lower half. The median can be found by arranging all the observations from lowest value to highest value and picking the middle one. If there is an even number of observations, then there is no single middle value; the median is then defined to be the mean of the two middle values.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5 6 7 8 9 \n5\n     {answer} 1 8 2 7 3 6 4 5\n4.5\n     {answer} ⍬\n0\n     {answer} ,7 \n7\n</code></pre>\n<p class=\"src\">APL Quest 2016-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/2/\">Statistics - Median</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(0,(,⍵)[⍋,⍵],0){0.5×⍺[⌈⍵]+⍺[⌊⍵]}0.5×1+≢⍵,0 0}",
   "a": [
-   "'  this  is a   test  '",
-   "'hello world!'",
-   "'     '",
-   "' ',⎕A[?20⍴26],' '",
-   "(⎕A,'          ')[?40⍴36]",
-   "''",
-   ",' '",
-   "⎕A[?26]",
-   "(⎕A,'          ')[?(20+?40)⍴36]"
+   "1 2 3 4 5 6 7 8 9",
+   "1 8 2 7 3 6 4 5",
+   "6 2 7 0 5 3 7 8 7 0",
+   "7",
+   "0",
+   "?10 10 10 10",
+   "⍬",
+   "?10⍴10",
+   "?(?20)⍴?20",
+   "?(?30)⍴10"
   ]
  },
  "l4": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-5",
-  "title": "Mirror Mirror",
-  "html": "<p>A palindrome is a word or phrase whose letters read the same forwards and backwards. Weave a spell which\nreturns a 1 if its character vector argument is a palindrome, 0 otherwise. For simplicity&#39;s sake, you may\nassume that the vector is all one case.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;a man, a plan, a canal, panama!&#39;\n1\n      {answer} &#39;&#39; ⍝ a phrase of 0 length is a palindrome\n1\n      {answer} &#39;a&#39; ⍝ as is a single letter phrase\n1\n      {answer} &#39;APL&#39; ⍝ APL may be cool, but it&#39;s not a palindrome\n0\n</code></pre>\n<p class=\"src\">APL Quest 2014-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/5/\">Mirror Mirror</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{{{⍵≡⌽⍵}⍵[⍸⍵∊⎕A]}(1⎕C⍵)}",
+  "src": "2017-2",
+  "title": "Good Evening",
+  "html": "<p>Weave a spell that takes an integer array and replaces all the odd numbers with the next greater even number.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1 2 3 4 5\n2 2 4 4 6       \n     {answer} ⍬ ⍝ should return an empty vector      \n\n     {answer} 4 4⍴⍳16 ⍝ should work with arrays of any rank  \n 2  2  4  4\n 6  6  8  8\n10 10 12 12\n14 14 16 16\n</code></pre>\n<p class=\"src\">APL Quest 2017-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/2/\">Good Evening</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⍵+2|⍵}",
   "a": [
-   "'mirror rorrim'",
-   "'a man, a plan, a canal, panama!'",
-   "'DYALOG APL'",
-   "'racecar'",
-   "'a'",
-   "⎕A,⌽⎕A",
-   "''",
-   "' '",
-   "⎕A[?26]",
-   "('abc')[?3⍴3]"
+   "1 2 3 4 5",
+   "4 4⍴⍳16",
+   "2 3⍴⍳6",
+   "⍳20",
+   "⍳?20",
+   "4 4⍴⍳?10",
+   "0",
+   "(?4 4 4)⍴⍳?10",
+   "((?4)⍴?5)⍴⍳?25",
+   "¯3 ¯1 ¯4 1 5 9 2",
+   "127 32767+?100 100"
   ]
  },
  "l5": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-6",
-  "title": "Roll The Dice",
-  "html": "<p>Weave a spell that takes an integer vector representing the sides of a number of dice and returns a 2 column\nmatrix of the number of ways each possible total of the dice can be rolled.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 6 6 ⍝ 2 six-sided dice\n2 1\n3 2\n4 3\n5 4\n6 5\n7 6\n8 5\n9 4\n10 3\n11 2\n12 1\n      {answer} 6 4 ⍝ a six-sided and a four-sided die\n2 1\n3 2\n4 3\n5 4\n6 4\n7 4\n8 3\n9 2\n10 1\n      {answer} 3 ⍝ a single 3-sided die\n1 1\n2 1\n3 1\n      {answer} ⍬ ⍝ no dice\n0 1\n</code></pre>\n<p class=\"src\">APL Quest 2014-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/6/\">Roll The Dice</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{,∘≢⌸+⌿1+(,⍵)⊤¯1+⍳×/⍵}",
+  "src": "2018-2",
+  "title": "Number Splitting",
+  "html": "<p>Weave a spell that, given a scalar real non-negative number, will return a two-element vector of the integer and fractional parts   of the number.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1.234\n1 0.234\n     {answer} 12\n12 0\n     {answer} .1234\n0 0.1234\n     {answer} 0\n0 0\n</code></pre>\n<p class=\"src\">APL Quest 2018-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/2/\">Number Splitting</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(⌊⍵),⍵-⌊⍵}",
   "a": [
-   "5 5",
-   "6 6",
-   "5 1 1",
-   "2 2 2",
-   "3 3 3 3",
-   "1 1 1",
-   "?6 6 6 6",
-   "5 5 5 5 5",
-   "(?5)⍴3",
-   "(?5)⍴?5",
-   "?5⍴5",
-   "?(2+?4)⍴5",
-   "1",
-   "10⍴1",
-   "3+?3",
-   "⍬",
-   "16⍴2"
+   "1.234",
+   "3.1415",
+   ".1234",
+   "(?10000)÷100",
+   "12.0",
+   "0.0",
+   "?100"
   ]
  },
  "l6": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-7",
-  "title": "Revolutionary Thinking",
-  "html": "<p>Imagine there are two circles that are tangent to one another. One circle is stationary, the other can &quot;roll&quot;\naround the stationary circle.</p>\n<div align=\"center\">\n<img src=\"../../img/2014 circles image.PNG\" style=\"width:30vw\" class=\"fi\">\n</div>\n\n\n<p>Weave a spell which takes the diameters of the stationary and mobile circles and returns the number of\nrevolutions the mobile must traverse until the tangent points meet again.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      10 {answer} 10 ⍝ identically sized circles\n1\n      10 {answer} 5 ⍝ a mobile circle that&#39;s half the size needs to make 2 revolutions\n2\n      5 {answer} 7 ⍝ a mobile circle of diameter 7 needs to make 5 revolutions around a stationary circle of diameter 5\n5\n</code></pre>\n<p class=\"src\">APL Quest 2014-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/7/\">Revolutionary Thinking</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{(⍺∧⍵)÷⍵}",
+  "src": "2019-2",
+  "title": "Making the Grade",
+  "html": "<div class=\"mr left\">\n<table>\n  <tr>\n    <td>Score Range</td><td>Letter Grade</td>\n  </tr><tr>\n    <td>0–64</td><td>F</td>\n  </tr><tr>\n    <td>65–69</td><td>D</td>\n  </tr><tr>\n    <td>70–79</td><td>C</td>\n  </tr><tr>\n    <td>80–89</td><td>B</td>\n  </tr><tr>\n    <td>90–100</td><td>A</td>    \n  </tr>\n</table>\n</div>\n<!-- Write a function that, given an array of integer test scores in the inclusive range 0–100, returns an identically-shaped array of the corresponding letter grades. -->\nWeave a spell that, given an array of integer test scores in the inclusive range 0–100, returns an identically-shaped array of the corresponding letter grades according to the table to the left.\n\n<p>💡 Hint: You may want to investigate the <em>interval index</em> function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Interval%20Index.htm\"><code>X⍸Y</code></a>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 0 64 65 69 70 79 80 89 90 100\nFFDDCCBBAA\n\n      {answer} ⍬  ⍝ returns an empty vector\n\n\n      {answer} 2 3⍴71 82 81 82 84 59\nCBB\nBBF\n</code></pre>\n<p class=\"src\">APL Quest 2019-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/2/\">Making the Grade</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{'FDCBA'[0 65 70 80 90⍸⍵]}",
+  "p": "{0::⍵ ⋄ ((¯1⎕C)) ⍵}",
   "a": [
-   [
-    "10",
-    "10"
-   ],
-   [
-    "10",
-    "5"
-   ],
-   [
-    "5",
-    "10"
-   ],
-   [
-    "5",
-    "7"
-   ],
-   [
-    "0",
-    "1"
-   ],
-   [
-    "?10",
-    "?10"
-   ],
-   [
-    "15",
-    "18"
-   ],
-   [
-    "10+?10",
-    "10+?10"
-   ]
+   "14 15 92 65 35 89 79",
+   "0,⍳100",
+   "¯1+?101⍴⍨?2⍴⍨1+?2",
+   "2 2⍴61 80 33 100",
+   "¯1+?101"
   ]
  },
  "l7": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-8",
-  "title": "Go The Distance",
-  "html": "<p>Weave a spell that returns the distance between two points in a space of any number of dimensions.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2 {answer} 5 ⍝ one-dimensional space\n3\n      2 2 {answer} 5 6 ⍝ two-dimensional space\n5\n      ⍬ {answer} ⍬ ⍝ zero dimension space\n0\n      2 2 3 4 {answer} 3 7 10 9 ⍝ four-dimensions\n10\n</code></pre>\n<p class=\"src\">APL Quest 2014-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/8/\">Go The Distance</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{(+/(⍺-⍵)*2)*0.5}",
+  "src": "2020-2",
+  "title": "Character Building",
+  "html": "<p>UTF-8 encodes Unicode characters using 1-4 integers for each character. Dyalog APL includes a system function, <code>⎕UCS</code>, that can convert characters into integers and integers into characters. The expression <code>&#39;UTF-8&#39;∘⎕UCS</code> converts between characters and UTF-8.</p>\n<p>Consider the following:</p>\n<pre><code class=\"language-APL\">      &#39;UTF-8&#39;∘⎕UCS &#39;D¥⍺⌊○9&#39;\n68 194 165 226 141 186 226 140 138 226 151 139 57\n      &#39;UTF-8&#39;∘⎕UCS 68 194 165 226 141 186 226 140 138 226 151 139 57\nD¥⍺⌊○9\n</code></pre>\n<p>How many integers does each character use?</p>\n<pre><code class=\"language-APL\">      &#39;UTF-8&#39;∘⎕UCS¨ &#39;D¥⍺⌊○9&#39; ⍝ using ]Boxing on\n┌──┬───────┬───────────┬───────────┬───────────┬──┐\n│68│194 165│226 141 186│226 140 138│226 151 139│57│\n└──┴───────┴───────────┴───────────┴───────────┴──┘ \n</code></pre>\n<p>The rule is that an integer in the range 128 to 191 (inclusive) continues the character of the previous integer (which may itself be a continuation). With that in mind, weave a spell that, given a right argument which is a simple integer vector representing valid UTF-8 text, encloses each sequence of integers that represent a single character, like the result of <code>&#39;UTF-8&#39;∘⎕UCS¨&#39;UTF-8&#39;∘⎕UCS</code> but does not use any system functions (names beginning with <code>⎕</code>).</p>\n<p>💡 Hint: Use <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/System%20Functions/ucs.htm\"><code>⎕UCS</code></a> to verify your solution.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 68 194 165 226 141 186 226 140 138 240 159 148 178 57   ⍝ using ]Boxing on\n┌──┬───────┬───────────┬───────────┬───────────────┬──┐\n│68│194 165│226 141 186│226 140 138│240 159 148 178│57│\n└──┴───────┴───────────┴───────────┴───────────────┴──┘\n\n      {answer} 68 121 97 108 111 103   ⍝ &#39;Dyalog&#39;\n┌──┬───┬──┬───┬───┬───┐\n│68│121│97│108│111│103│\n└──┴───┴──┴───┴───┴───┘\n\n      {answer} ⍬   ⍝ &#39;&#39; (any empty vector result is acceptable here)\n</code></pre>\n<p class=\"src\">APL Quest 2020-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/2/\">Character Building</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "'UTF-8'∘⎕UCS¨'UTF-8'∘⎕UCS",
+  "p": "{0::⍵ ⋄ (⍬∘,) ⍵}",
   "a": [
-   [
-    "2",
-    "5"
-   ],
-   [
-    "2 2",
-    "5 6"
-   ],
-   [
-    "2 2 3 4",
-    "3 7 10 9"
-   ],
-   [
-    "0 0",
-    "6 8"
-   ],
-   [
-    "0",
-    "0"
-   ],
-   [
-    "⍬",
-    "⍬"
-   ],
-   [
-    "?4⍴10",
-    "?4⍴10"
-   ],
-   [
-    "-?5⍴10",
-    "?5⍴10"
-   ],
-   [
-    "-?3⍴10",
-    "-?3⍴10"
-   ],
-   [
-    "(-10)+?5⍴20",
-    "(-10)+?5⍴20"
-   ]
+   "68 121 97 108 111 103",
+   "68 194 165 226 141 186 226 140 138 240 159 148 178 57",
+   "'UTF-8'⎕UCS⎕AV[10?256]",
+   "⍬",
+   ",65",
+   "65 240 176 128 128 65"
   ]
  },
  "l8": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-9",
-  "title": "Going Ballistic",
-  "html": "<p>The following formula gives the horizontal distance a projectile travels:</p>\n<div align=\"center\">\n<img src=\"../../img/2014.9 formula.svg\" style=\"width:10vw\" class=\"fi\">\n</div>\n\n\n<p>Where: v is the initial velocity, θ is the trajectory in degrees, d is the horizontal distance and G is the gravitational constant.</p>\n<p>Weave a spell which calculates the distance (in meters) a projectile travels given an initial velocity in meters\nper second and a trajectory in degrees. Use 9.8 meters per second squared as the gravitational constant.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      100 {answer} 45 ⍝ 100 meters per second and 45 degree trajectory\n1020.408163\n      0 {answer} 45 ⍝ no velocity = no distance\n0\n      100 {answer} 90 ⍝ shooting straight up = no distance\n1.249639591E¯13\n</code></pre>\n<p class=\"src\">APL Quest 2014-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/9/\">Going Ballistic</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{((⍺*2)×1○2×(⍵÷180)×○1)÷9.8}",
+  "src": "2021-2",
+  "title": "Index-Of Modified",
+  "html": "<!-- Write a function that behaves like the APL <em>index-of</em> function `R←X⍳Y` except that it returns `0` instead of `1+≢X` for elements of `Y` not found in `X`.\n -->\n<p>Weave a spell that behaves like the APL <em>index-of</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Index%20Of.htm\" class=\"language-APL\" target=\"_blank\">R←X⍳Y</a> except that it returns <code class=\"language-APL\">0</code> instead of <code class=\"language-APL\">1+≢X</code> for elements of <code class=\"language-APL\">Y</code> not found in <code class=\"language-APL\">X</code>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;DYALOG&#39; {answer} &#39;APL&#39;\n3 0 4\n      \n      (5 5⍴⎕A) {answer} ↑&#39;UVWXY&#39; &#39;FGHIJ&#39; &#39;XYZZY&#39;\n5 2 0\n</code></pre>\n<p class=\"src\">APL Quest 2021-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/2/\">Index-Of Modified</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "⍳|⍨1+(≢⊣)",
+  "p": "{0::⍵ ⋄ (⊢) ⍵}",
   "a": [
    [
-    "100",
-    "45"
+    "'DYALOG'",
+    "'APL'"
    ],
    [
-    "0",
-    "40"
+    "5 5⍴⎕A",
+    "↑'UVWXY' 'FGHIJ' 'XYZZY'"
    ],
    [
-    "100",
-    "90"
+    "⎕D[?5⍴9]",
+    "('9',⎕D)[?5⍴10]"
    ],
    [
-    "60",
-    "60"
+    "4 3⍴⎕A",
+    "'GHI'"
    ],
    [
-    "30",
-    "30"
+    "4 3⍴⎕A",
+    "1 3⍴'GHI'"
    ],
    [
-    "0",
-    "0"
+    "4 3⍴⎕A",
+    "2 2 3⍴'GHI'"
    ],
    [
-    "100",
-    "100"
+    "4 3⍴⎕A",
+    "'GHX'"
    ],
    [
-    "100",
-    "180"
+    "4 3⍴⎕A",
+    "1 3⍴'GHX'"
    ],
    [
-    "?100",
-    "?90"
+    "4 3⍴⎕A",
+    "2 2 3⍴'GHX'"
    ],
    [
-    "?100",
-    "90+?90"
+    "⍬",
+    "?42"
+   ],
+   [
+    "⍬",
+    "⍪3 1 4"
+   ],
+   [
+    "2 7 1 8",
+    "⍬"
+   ],
+   [
+    "⍬",
+    "⍬"
    ]
   ]
  },
@@ -319,19 +257,95 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2014-10",
-  "title": "Sales Are Up",
-  "html": "<p>Given a vector representing monthly sales figures, weave a spell that returns the greatest percent month to\nmonth increase.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 80 100 120 140\n25\n      {answer} 123 123 123\n0\n      {answer} 101 102 114 117 101 110 102 111 118 115 124 122\n11.76470588\n      {answer} 200 180 160 140 120\n¯10\n</code></pre>\n<p class=\"src\">APL Quest 2014-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/10/\">Sales Are Up</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{{100×(⍵[⊃⍒⍵])-1}÷1↓⌽1↓(1,⍵)÷(⍵,1)}",
+  "src": "2022-2",
+  "title": "Attack of the Mutations!",
+  "html": "<!-- Write a function that takes right and left arguments that are character vectors or scalars of equal length – these represent DNA strings – and returns an integer representing the Hamming distance (the number of differences in corresponding positions) between the arguments. -->\n\n<p>This problem is inspired by the <a target=\"_blank\" rel=\"noopener\" href=\"https://rosalind.info/problems/hamm/\">Counting Point Mutations</a> problem found on the excellent Bioinformatics education website <a target=\"_blank\" rel=\"noopener\" href=\"https://rosalind.info\">rosalind.info</a>.</p>\n<p>Weave a spell that:</p>\n<ul>\n    <li>takes right and left arguments that are character vectors or scalars of equal length – these represent DNA strings.</li>\n    <li>returns an integer representing the <a target=\"_blank\" rel=\"noopener\" href=\"https://rosalind.info/glossary/hamming-distance/\">Hamming distance</a> (the number of differences in corresponding positions) between the arguments.</li>\n</ul>\n\n<p><i class=\"fas fa-lightbulb-on\"></i> <strong>Hint:</strong> The <em>plus</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/Content/Language/Symbols/Plus.htm\" class=\"APL\" target=\"_blank\">X+Y</a> could be helpful.\n</p>\n\n<h3>Examples:</h3>\n<pre class=\"APL\">\n      'GAGCCTACTAACGGGAT' {answer} 'CATCGTAATGACGGCCT' \n7\n\n      'A' {answer} 'T'\n1\n\n      '' {answer} ''\n0\n \n      {answer} ⍨ 'CATCGTAATGACGGCCT'\n0\n</pre><p class=\"src\">APL Quest 2022-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2022/2/\">Attack of the Mutations!</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "+.≠",
+  "p": "{0::⍵ ⋄ (∊) ⍵}",
   "a": [
-   "80 100 120 140",
-   "101 102 114 117 101 110 102 111 118 115 124 122",
-   "1 2 3 4 5 6 7 8 9 10",
-   "?(10+?15)⍴100",
-   "123 123 123",
-   "400 200 100 50 25",
-   "10⍴?100",
-   "2⍴?100"
+   [
+    "'GAGCCTACTAACGGGAT'",
+    "'CATCGTAATGACGGCCT'"
+   ],
+   [
+    "'CATCGTAATGACGGCCT'",
+    "'CATCGTAATGACGGCCT'"
+   ],
+   [
+    "'ACGT'[?10⍴4]",
+    "'ACGT'[?10⍴4]"
+   ],
+   [
+    "'A'",
+    "'T'"
+   ],
+   [
+    "'A'",
+    "'A'"
+   ],
+   [
+    "''",
+    "''"
+   ]
+  ]
+ },
+ "lA": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2023-2",
+  "title": "Put It In Reverse",
+  "html": "<!-- Write a function that takes takes a scalar or vector arguments and returns a Boolean result that is the same shape as the right argument where 1's mark the ends of occurrences of the left argument in the right argument. -->\n<p>The <em>find</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Find.htm\" class=\"APL\" target=\"_blank\">X⍷Y</a> identifies the beginnings of occurrences of array <span class=\"APL\">X</span> in array <span class=\"APL\">Y</span>.</p>\n<p>In this problem, you're asked to return a result that identifies the endings of occurrences of array <span class=\"APL\">X</span> in array <span class=\"APL\">Y</span>. To keep things simple, <span class=\"APL\">X</span> and <span class=\"APL\">Y</span> will be at most rank 1, meaning they'll either be vectors or scalars.</p>\n<p>Weave a spell that:</p>\n<ul>\n    <li>takes a scalar or vector left argument</li>\n    <li>takes a scalar or vector right argument</li>\n    <li>returns a Boolean result that is the same shape as the right argument where 1's mark the ends of occurrences of the left argument in the right argument</li>\n</ul>\n<p><i class=\"fas fa-lightbulb-on\"></i> <strong>Hint:</strong> The <em>find</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Find.htm\" class=\"APL\" target=\"_blank\">⍷</a> and <em>reverse</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Reverse.htm\" class=\"APL\" target=\"_blank\">⌽</a> could be helpful in solving this problem.</p>\n\n<h3>Examples:</h3>\n<pre class=\"APL\">\n      'abra' {answer} 'abracadabra'\n0 0 0 1 0 0 0 0 0 0 1\n\n      'issi' {answer} 'Mississippi'\n0 0 0 0 1 0 0 1 0 0 0\n\n      'bb' {answer} 'bbb bbb'\n0 1 1 0 0 1 1\n</pre><pre class=\"APL\">\n<pre><code>  (,42) {answer} 42\n</code></pre>\n<p>0</p>\n<pre><code>  42 {answer} 42\n</code></pre>\n<p>1</p>\n<pre><code>  (,42) {answer} ,42\n</code></pre>\n<p>1\n</pre><pre class=\"APL\">\n      'are' 'aquatic' {answer} 'ducks' 'are' 'aquatic' 'avians' \n0 0 1 0\n</pre></p>\n<p class=\"src\">APL Quest 2023-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2023/2/\">Put It In Reverse</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "(⌽⍷⍥⌽)",
+  "a": [
+   [
+    "'abra'",
+    "'abracadabra'"
+   ],
+   [
+    "'issi'",
+    "'mississippi'"
+   ],
+   [
+    "'bb'",
+    "'bbb bbb'"
+   ],
+   [
+    ",42",
+    ",42"
+   ],
+   [
+    ",42",
+    "42"
+   ],
+   [
+    "42",
+    ",42"
+   ],
+   [
+    "42",
+    "42"
+   ],
+   [
+    "42",
+    "⍬"
+   ],
+   [
+    "⍬",
+    "42"
+   ],
+   [
+    "''",
+    "⎕A[3?26]"
+   ],
+   [
+    "⎕A[3?26]",
+    "''"
+   ],
+   [
+    "''",
+    "''"
+   ]
   ]
  }
 }
