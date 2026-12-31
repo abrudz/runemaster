@@ -1,19 +1,19 @@
 {
- "name": "2018 · The Compass Court",
+ "name": "6 · The Alchemist's Loft",
  "theme": {
-  "w": "🧭",
-  "wall": "rgba(120,150,170,0.42)",
-  "back": "#0e1316",
-  "spot": "#e7eff4"
+  "w": "⚗️",
+  "wall": "rgba(90,170,170,0.42)",
+  "back": "#0a1515",
+  "spot": "#e0f4f4"
  },
- "year": 2018,
+ "problem": 6,
  "M": [
   "w   w w w w w w w w w ",
   "                      ",
   "w   w w w w w w w w w ",
   "w   l2  l5  l8  l9  w ",
   "w   w w w w w w w w w ",
-  "w   l0    l3  l6    w ",
+  "w   l0    l3  l6  lAw ",
   "w   w w w w w w w w w ",
   "w   l1  w     l7    w ",
   "w   w   w     w     w ",
@@ -24,102 +24,167 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-1",
-  "title": "Oh Say Can You See?",
-  "html": "<p>Imagine standing in front of a line of skyscrapers of varying heights.  Assume that you can always see a skyscraper that is taller than a closer skyscraper. For example, a person on the left of the diagram below can see 3 skyscrapers – the first, fourth, and sixth from left to right. In contrast, a person on the right can see 2 skyscrapers – the seventh and sixth. </p>\n<style>\n#skyline span {\n    font-size: 50%;\n    height: 0;\n    display: inline-block;\n}\n</style>\n\n<pre id=\"skyline\" class=\"language-APL\">\n                                        ┌───┐        \n                                        │   │\n                                        │   │\n                                        │   │\n                                        │   │\n                          ┌───┐         │   │  ┌───┐\n                          │   │         │   │  │   │       \n                          │   │         │   │  │   │ \n                          │   │         │   │  │   │  \n                          │   │         │   │  │   │\n     ┌───┐  ┌───┐         │   │         │   │  │   │ \n     │   │  │   │         │   │         │   │  │   │ \n     │   │  │   │         │   │  ┌───┐  │   │  │   │\n     │   │  │   │  ┌───┐  │   │  │   │  │   │  │   │\n     │   │  │   │  │   │  │   │  │   │  │   │  │   │ \n     │ 5 │  │ 5 │  │ 2 │  │<span> </span>10<span> </span>│  │ 3 │  │<span> </span>15<span> </span>│  │<span> </span>10<span> </span>│ \n    ─┘   └──┘   └──┘   └──┘   └──┘   └──┘   └──┘   └─\n</pre>\n\n<p>Weave a spell that, given a scalar or vector of skyscraper heights from closest to furthest, will return an integer representing the number of skyscrapers that can be seen.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 5 5 2 10 3 15 10 ⍝ from the left person&#39;s view\n3\n     {answer} ⌽ 5 5 2 10 3 15 10 ⍝ from the right person&#39;s view\n2\n     {answer} ⍬   ⍝ no skyscrapers here!\n0\n     {answer} 10  ⍝ single skyscraper\n1\n</code></pre>\n<p class=\"src\">APL Quest 2018-1: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/1/\">Oh Say Can You See?</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{≢∪⌈\\⍵}",
-  "p": "{0::⍵ ⋄ ({,⍵}) ⍵}",
+  "src": "2013-6",
+  "title": "Home On The Range",
+  "html": "<p>Weave a spell which returns the magnitude of the range (i.e. the difference between the lowest and\nhighest values) of a numeric array.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 19 ¯3 7.6 22\n25\n      {answer} 101 ⍝ should work with a scalar argument\n0\n      {answer} 2 3⍴10 20 30 40 50 60 ⍝ should work with arrays of any number of dimensions\n50\n      {answer} ⍳0 ⍝ including empty arrays\n0\n</code></pre>\n<p class=\"src\">APL Quest 2013-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2013/6/\">Home On The Range</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{{(⊃⌽⍵)-⊃⍵}(,⍵)[⍋,⍵]}",
   "a": [
-   "5 5 2 10 3 15 10",
-   "⌽ 5 5 2 10 3 15 10",
-   "10",
-   "?10⍴10",
+   "19 ¯3 7.6 22",
+   "101",
+   "¯5+⍳10",
+   "?5⍴50",
+   "2 3⍴10 20 30 40 50 60",
+   "5 5⍴?25⍴100",
+   "0",
+   "⌽19 ¯3 7.6 22",
+   "3.1415",
+   "10⍴0",
+   "14.2 9 ¯3 3.1 0 ¯1.1",
    "⍬",
-   "(?10)⍴5",
-   "(?10)⍴?10"
+   "3 0⍴0",
+   "0 0 2⍴0"
   ]
  },
  "l1": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-2",
-  "title": "Number Splitting",
-  "html": "<p>Weave a spell that, given a scalar real non-negative number, will return a two-element vector of the integer and fractional parts   of the number.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 1.234\n1 0.234\n     {answer} 12\n12 0\n     {answer} .1234\n0 0.1234\n     {answer} 0\n0 0\n</code></pre>\n<p class=\"src\">APL Quest 2018-2: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/2/\">Number Splitting</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{(⌊⍵),⍵-⌊⍵}",
+  "src": "2014-6",
+  "title": "Roll The Dice",
+  "html": "<p>Weave a spell that takes an integer vector representing the sides of a number of dice and returns a 2 column\nmatrix of the number of ways each possible total of the dice can be rolled.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} 6 6 ⍝ 2 six-sided dice\n2 1\n3 2\n4 3\n5 4\n6 5\n7 6\n8 5\n9 4\n10 3\n11 2\n12 1\n      {answer} 6 4 ⍝ a six-sided and a four-sided die\n2 1\n3 2\n4 3\n5 4\n6 4\n7 4\n8 3\n9 2\n10 1\n      {answer} 3 ⍝ a single 3-sided die\n1 1\n2 1\n3 1\n      {answer} ⍬ ⍝ no dice\n0 1\n</code></pre>\n<p class=\"src\">APL Quest 2014-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2014/6/\">Roll The Dice</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{,∘≢⌸+⌿1+(,⍵)⊤¯1+⍳×/⍵}",
   "a": [
-   "1.234",
-   "3.1415",
-   ".1234",
-   "(?10000)÷100",
-   "12.0",
-   "0.0",
-   "?100"
+   "5 5",
+   "6 6",
+   "5 1 1",
+   "2 2 2",
+   "3 3 3 3",
+   "1 1 1",
+   "?6 6 6 6",
+   "5 5 5 5 5",
+   "(?5)⍴3",
+   "(?5)⍴?5",
+   "?5⍴5",
+   "?(2+?4)⍴5",
+   "1",
+   "10⍴1",
+   "3+?3",
+   "⍬",
+   "16⍴2"
   ]
  },
  "l2": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-3",
-  "title": "Rolling Along",
-  "html": "<p>Using the key operator <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Operators/Key.htm\"><code>⌸</code></a>, weave a spell that, given an integer scalar or vector representing the number of sides on each of a set of dice, will return a histogram showing the distribution curve for the possible totals that can be rolled using those dice. The histogram is a 2-column matrix where the left column contains the possible totals for the dice, and the right column has vectors containing asterisks representing the number of occurrences of the corresponding totals.  Trailing spaces are allowed in the character vectors.</p>\n<p>Note: If you have <code>]boxing on</code> then the result will look different.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 6 6   ⍝ 2 6-sided dice\n 2  *     \n 3  **      \n 4  ***    \n 5  ****      \n 6  *****   \n 7  ****** \n 8  *****   \n 9  ****      \n10  ***    \n11  **\n12  *\n     {answer} 6  ⍝ 1 6-sided die (flat distribution)\n1  *  \n2  *  \n3  *  \n4  *  \n5  *  \n6  * \n     {answer} 5 3 4 ⍝ 5, 3, and 4-sided dice\n 3  *            \n 4  ***          \n 5  ******\n 6  *********     \n 7  ***********  \n 8  ***********  \n 9  *********    \n10  ******\n11  ***          \n12  *\n     {answer} ⍬ ⍝ no dice\n0  *   \n</code></pre>\n<p class=\"src\">APL Quest 2018-3: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/3/\">Rolling Along</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{⍬≡⍵:⍉⍪0(,'*') ⋄ {⍺('*'⍴⍨≢⍵)}⌸⊃(,∘.+)/⍳¨⍵}",
+  "src": "2015-6",
+  "title": "Hey! This is My Space",
+  "html": "<p>Weave a spell that takes, as each of its right and left arguments, a pair of co-ordinates representing diagonally opposite corners of two rectangles and returns a <code>1</code> if the rectangles overlap. The co-ordinates could be either (upper-left, lower-right) or (upper-right, lower left).</p>\n<div align=\"center\">\n<img src=\"../../img/overlaprect.png\" style=\"width: 50vw\" class=\"fi\">\n</div>\n\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      (1 1)(5 5) {answer} (3 3)(7 7)\n1\n      (1 1)(5 5) {answer} (5 5)(1 1)\n1\n      (1 1)(3 3) {answer} (4 4)(7 7)\n0\n      (1.1 1.1)(5.5 5.5) {answer} (3.3 3.3)(4.4 4.4)\n1 \n</code></pre>\n<p class=\"src\">APL Quest 2015-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2015/6/\">Hey! This is My Space</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{∧/∨⌿↑≠/⍪∘⍉⍨⍺∘.<⍵}",
   "a": [
-   "6 6",
-   "5 4 3",
-   "?10 10 10",
-   "6",
-   "10",
-   "8 1 1 1",
-   "1,?6 6 6",
-   "?(?5)⍴8",
-   "⍬",
-   "?(?6)⍴?10",
-   "⍬,?10",
-   "(?10)⍴1",
-   "16⍴2"
+   [
+    "(1 1)(5 5)",
+    "(3 3)(7 7)"
+   ],
+   [
+    "(1 1)(5 5)",
+    "(3 3)(7 7)"
+   ],
+   [
+    "(1 1)(5 5)",
+    "(5 5)(1 1)"
+   ],
+   [
+    "(1 1)(3 3)",
+    "(4 4)(7 7)"
+   ],
+   [
+    "(0 0)(1 5)",
+    "(¯1 2)(2 3)"
+   ],
+   [
+    "(1.1 1.1)(5.5 5.5)",
+    "(3.3 3.3)(4.4 4.4)"
+   ],
+   [
+    "(?10 10)(?10 10)",
+    "(?10 10)(?10 10)"
+   ],
+   [
+    "(-?10 10)(-?10 10)",
+    "(-?10 10)(-?10 10)"
+   ],
+   [
+    "((-10)+?20 20)((-10)+?20 20)",
+    "((-10)+?20 20)((-10)+?20 20)"
+   ]
   ]
  },
  "l3": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-4",
-  "title": "What's Your Sign?",
-  "html": "<p>The Chinese animal zodiac is a repeating cycle of 12 years, with each year being represented by an animal. 2018 is the year of the dog. The signs for the last 12 years are:</p>\n<div align=\"center\" markdown=\"1\">\n\n<table>\n<tbody>\n<tr>\n<td>2018</td>\n<td>Dog</td>\n<td></td>\n<td>2012</td>\n<td>Dragon</td>\n</tr>\n<tr>\n<td>2017</td>\n<td>Rooster</td>\n<td></td>\n<td>2011</td>\n<td>Rabbit</td>\n</tr>\n<tr>\n<td>2016</td>\n<td>Monkey</td>\n<td></td>\n<td>2010</td>\n<td>Tiger</td>\n</tr>\n<tr>\n<td>2015</td>\n<td>Goat</td>\n<td></td>\n<td>2009</td>\n<td>Ox</td>\n</tr>\n<tr>\n<td>2014</td>\n<td>Horse</td>\n<td></td>\n<td>2008</td>\n<td>Rat</td>\n</tr>\n<tr>\n<td>2013</td>\n<td>Snake</td>\n<td></td>\n<td>2007</td>\n<td>Pig</td>\n</tr>\n</tbody>\n</table>\n\n</div>\n\n<p>Note that the year 1 AD (represented as <code>1</code>) follows the year 1 BC (represented as <code>¯1</code>) with no intervening &quot;0&quot; year. </p>\n<p>Weave a spell that, given a scalar integer year, returns a character vector (string) of the Chinese zodiac sign for that year.  For the purposes of this problem, assume that each year number corresponds to exactly one Chinese zodiac animal.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 2018  ⍝ Newborns this year will be Dogs\nDog\n     {answer} 1564  ⍝ William Shakespeare b. 1564\nRat\n     {answer} ¯551  ⍝ Confucius b. 551 BC\nDog\n</code></pre>\n<p class=\"src\">APL Quest 2018-4: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/4/\">What's Your Sign?</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{↑{'Monkey' 'Rooster' 'Dog' 'Pig' 'Rat' 'Ox' 'Tiger' 'Rabbit' 'Dragon' 'Snake' 'Horse' 'Goat'[0 1 2 3 4 5 6 7 8 9 10 11⍸⍵]}12|⍵+0>⍵}",
+  "src": "2016-6",
+  "title": "Shorter Ones to the Front",
+  "html": "<p>Weave a spell that takes a vector of vectors as its right argument and returns it sorted by the length of each element. An element of the vector can be scalar or an empty vector. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} &#39;one&#39; &#39;two&#39; &#39;three&#39; &#39;four&#39; &#39;five&#39; &#39;six&#39;\n┌───┬───┬───┬────┬────┬─────┐\n│one│two│six│four│five│three│\n└───┴───┴───┴────┴────┴─────┘\n     {answer} (2 4 3) (4 5) 1 (7 3)\n┌─┬───┬───┬─────┐\n│1│4 5│7 3│2 4 3│\n└─┴───┴───┴─────┘\n     {answer} ⍬   ⍝ should return an empty vector      \n\n     {answer} &#39;one&#39; 2 &#39;three&#39; &#39;&#39; &#39;four&#39; (5 6 7 8)\n┌┬─┬───┬────┬───────┬─────┐\n││2│one│four│5 6 7 8│three│\n└┴─┴───┴────┴───────┴─────┘\n</code></pre>\n<p class=\"src\">APL Quest 2016-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2016/6/\">Shorter Ones to the Front</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{⍵[⍋≢¨⍵]}",
   "a": [
-   "2018",
-   "1564",
-   "?5000",
-   "1248",
-   "1",
-   "-551",
-   "-1",
-   "-2018",
-   "-?5000"
+   "(2 4 3) (4 5) 1 (7 3)",
+   "'one' 'two' 'three' 'four' 'five' 'six'",
+   "'one' 2 'three' '' 'four' (5 6 7 8)",
+   "(?5⍴5)⍴¨1",
+   "⍬",
+   "(?(?10)⍴5)⍴¨1",
+   "(?(?10)⍴(5+?10))⍴¨?10",
+   "(?(?10)⍴(5+?10))⍴¨⎕A[?26]"
   ]
  },
  "l4": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-5",
-  "title": "What's Your Sign? Revisited",
-  "html": "<p>In Western astrology, the Zodiac is based on twelve 30° sectors of the ecliptic. Although the exact dates in a given year may shift by a day, the general dates for each sign are:</p>\n<div align=\"center\" markdown=\"1\">\n\n<table>\n<tbody>\n<tr>\n<td>Aries</td>\n<td>March 21–April 19</td>\n<td></td>\n<td>Libra</td>\n<td>September 23–October 22</td>\n</tr>\n<tr>\n<td>Taurus</td>\n<td>April 20–May 20</td>\n<td></td>\n<td>Scorpio</td>\n<td>October 23–November 21</td>\n</tr>\n<tr>\n<td>Gemini</td>\n<td>May 21–June 20</td>\n<td></td>\n<td>Sagittarius</td>\n<td>November 22–December 21</td>\n</tr>\n<tr>\n<td>Cancer</td>\n<td>June 21–July 22</td>\n<td></td>\n<td>Capricorn</td>\n<td>December 22–January 19</td>\n</tr>\n<tr>\n<td>Leo</td>\n<td>July 23–August 22</td>\n<td></td>\n<td>Aquarius</td>\n<td>January 20–February 18</td>\n</tr>\n<tr>\n<td>Virgo</td>\n<td>August 23–September 22</td>\n<td></td>\n<td>Pisces</td>\n<td>February 19–March 20</td>\n</tr>\n</tbody>\n</table>\n\n</div>\n\n<p>Weave a spell that, given a 2-element integer vector representing month and day, returns a character vector (string) of the corresponding Western zodiac sign.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">     {answer} 2 23    ⍝ February 23\nPisces\n     {answer} 10 31   ⍝ October 31\nScorpio\n</code></pre>\n<p class=\"src\">APL Quest 2018-5: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/5/\">What's Your Sign? Revisited</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{↑{'Capricorn' 'Aquarius' 'Pisces' 'Aries' 'Taurus' 'Gemini' 'Cancer' 'Leo' 'Virgo' 'Libra' 'Scorpio' 'Sagittarius' 'Capricorn'[0 1 2 3 4 5 6 7 8 9 10 11 12⍸⍵]}(12 2⍴1 20 2 19 3 21 4 20 5 21 6 21 7 23 8 23 9 23 10 23 11 22 12 22)⍸⍵}",
+  "src": "2017-6",
+  "title": "k-mers",
+  "html": "<p>The term k-mer typically refers to all the possible substrings of length k that are contained in a string. In computational genomics, k-mers refer to all the possible subsequences (of length k) from a read obtained through DNA Sequencing. Weave a spell that takes a character vector as its right argument and k (the substring length) as its left argument and returns a vector of the k-mers of the original string.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      4 {answer} &#39;ATCGAAGGTCGT&#39;\n┌────┬────┬────┬────┬────┬────┬────┬────┬────┐\n│ATCG│TCGA│CGAA│GAAG│AAGG│AGGT│GGTC│GTCG│TCGT│\n└────┴────┴────┴────┴────┴────┴────┴────┴────┘\n      4 {answer} &#39;AC&#39;    ⍝  k&gt;string length? Return an empty vector\n</code></pre>\n<p class=\"src\">APL Quest 2017-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2017/6/\">k-mers</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "(-⊣)↓⊣,/⊢,⍴",
+  "p": "{0::⍵ ⋄ (0,,¨) ⍵}",
   "a": [
-   "2 23",
-   "10 31",
-   "1 1",
-   "12 31",
-   "?12,?29",
-   "7 22",
-   "6 21",
-   "12 21",
-   "4 19",
-   "4 20"
+   [
+    "4",
+    "'ATCGAAGGTCGT'"
+   ],
+   [
+    "5",
+    "⎕A[?20⍴26]"
+   ],
+   [
+    "?10",
+    "⎕A[?20⍴26]"
+   ],
+   [
+    "4",
+    "'AC'"
+   ],
+   [
+    "1",
+    "'ATCGAAGGTCGT'"
+   ],
+   [
+    "4",
+    "''"
+   ],
+   [
+    "?5",
+    "⎕A[?(?26)⍴26]"
+   ],
+   [
+    "20",
+    "⎕A[?20⍴26]"
+   ],
+   [
+    "?5",
+    "'ACGT'[?(?26)⍴4]"
+   ]
   ]
  },
  "l5": {
@@ -148,106 +213,64 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-7",
-  "title": "Unconditionally Shifty",
-  "html": "<p>Logical bitwise shifting is a common operation where bits in a fixed width field are moved to the left or right by a specified amount, <code>N</code>,  causing <code>N</code> bits to be &quot;shifted out&quot; at one end and <code>N</code> 0&#39;s to be filled in at the other end.</p>\n<p>For example, shifting the following vector by <code>3</code><br>      <code>1 0 1 1 1 0 1 1</code><br>would result in<br>      <code>0 0 0 1 0 1 1 1</code><br>and shifting by <code>¯3</code> would result in<br>      <code>1 1 0 1 1 0 0 0</code>  </p>\n<p>Weave a spell that given a right argument of a Boolean scalar or vector, and left argument scalar integer of the shift amount, returns an appropriately shifted transformation of the right argument. </p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 {answer} 1 0 1 1 1 0 1 1\n0 0 0 1 0 1 1 1 \n      ¯3 {answer} 1 0 1 1 1 0 1 1\n1 1 0 1 1 0 0 0\n      5 {answer} ⍬   ⍝ result is an empty vector      \n\n      0 {answer} 1 0 1 1 1 0 1 1\n1 0 1 1 1 0 1 1\n      3 {answer} 1\n0\n</code></pre>\n<p class=\"src\">APL Quest 2018-7: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/7/\">Unconditionally Shifty</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{(((|⍺)⍴0),⍵,((|⍺)⍴0))[(⍳≢⍵)+|2×⍺×⍺<0]}",
+  "src": "2019-6",
+  "title": "Telephone Names",
+  "html": "<style>\n.telephone td {\n    text-align: center;\n    height: 2.25em;\n    width: 2.25em;\n}\n\n.telephone {\n    font-size: x-large;\n}\n\n.telephone rt {\n    font-weight: bold;\n}\n</style>\n\n<table class=\"telephone mr left\">\n    <tr>\n        <td><ruby>1<rt></rt></ruby></td>\n        <td><ruby>2<rt>ABC</rt></ruby></td>\n        <td><ruby>3<rt>DEF</rt></ruby></td>\n    </tr>\n    <tr>\n        <td><ruby>4<rt>GHI</rt></ruby></td>\n        <td><ruby>5<rt>JKL</rt></ruby></td>\n        <td><ruby>6<rt>MNO</rt></ruby></td>\n    </tr>\n    <tr>\n        <td><ruby>7<rt>PQRS</rt></ruby></td>\n        <td><ruby>8<rt>TUV</rt></ruby></td>\n        <td><ruby>9<rt>WXYZ</rt></ruby></td>\n    </tr>\n    <tr>\n        <td><ruby>*<rt></rt></ruby></td>\n        <td><ruby>0<rt></rt></ruby></td>\n        <td><ruby>#<rt></rt></ruby></td>\n    </tr>\n</table> \n\n<p>Some telephone keypads have letters of the alphabet embossed on their keytops. Some people like to remember phone numbers by converting them to an alphanumeric form using one of the letters on the corresponding key. For example, in the keypad shown, <code>'ALSMITH'</code> would correspond to the number 257-6484 and <code>'1DYALOGBEST'</code> would correspond to 1-392-564-2378.</p>\n<p>Weave a spell that takes a character vector right argument that consists of digits and uppercase letters and returns an integer vector of the corresponding digits on the keypad.</p>\n<p>💡 Hint: Your solution might make use of the membership function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/Content/Language/Primitive%20Functions/Membership.htm\"><code>X∊Y</code></a>.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      {answer} &#39;IAMYY4U&#39;\n4 2 6 9 9 4 8\n      {answer} &#39;&#39;   ⍝ should return an empty vector\n\n      {answer} &#39;UR2CUTE&#39;\n8 7 2 2 8 8 3\n</code></pre>\n<p class=\"src\">APL Quest 2019-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2019/6/\">Telephone Names</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{∊10|⍸¨↓⍵∘.∊'1' '2ABC' '3DEF' '4GHI' '5JKL' '6MNO' '7PQRS' '8TUV' '9WXYZ' '0'}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
   "a": [
-   [
-    "3",
-    "1 0 1 1 1 0 1 1"
-   ],
-   [
-    "¯3",
-    "1 0 1 1 1 0 1 1"
-   ],
-   [
-    "0",
-    "1 0 1 1 1 0 1 1"
-   ],
-   [
-    "?8",
-    "(?2 2 2 2 2 2 2 2)-1"
-   ],
-   [
-    "-?8",
-    "(?2 2 2 2 2 2 2 2)-1"
-   ],
-   [
-    "(?11)-6",
-    "⍬"
-   ],
-   [
-    "3",
-    "1"
-   ],
-   [
-    "5+?5",
-    "(?5)⍴0"
-   ],
-   [
-    "(?11)-6",
-    "(?(7+?9)⍴2)-1"
-   ]
+   "'IAMYY4U'",
+   "'UR2CUTE'",
+   "(⎕D,⎕A)[?26⍴⍨4+?15]",
+   "⎕D,⎕A",
+   "''"
   ]
  },
  "l7": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-8",
-  "title": "Making a Good Argument",
-  "html": "<p>Part of Dyalog&#39;s help text for dyadic transpose <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Functions/Transpose%20Dyadic.htm\"><code>R←X⍉Y</code></a> states:</p>\n<ul>\n<li><code>Y</code> may be any array.</li>\n<li><code>X</code> must be a simple scalar or vector whose elements are included in the set <code>⍳⍴⍴Y</code>.</li>\n<li>Integer values in <code>X</code> may be repeated but all integers in the set <code>⍳⌈/X</code> must be included.</li>\n<li>The length of <code>X</code> must equal the rank of <code>Y</code>.</li>\n</ul>\n<p>Weave a spell that given a right argument <code>Y</code> of any array and a numeric scalar or vector left argument <code>X</code> returns a Boolean indicating if the left argument is a valid argument for <code>X⍉Y</code>, like the result of <code>{0::0 ⋄ 1⊣⍺⍉⍵}</code> but does not use <code>⍉</code> (to test the arguments).</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 1 2 {answer} 2 3 4⍴⍳24\n1\n      2 1 2 {answer} 2 3 4⍴⍳24\n1\n      2 3 2 {answer} 2 3 4⍴⍳24\n0\n      1 1 {answer} 3 4⍴⍳12\n1\n      1 2 {answer} 2 3 4⍴⍳24\n0\n      1.1 2 3 {answer} 2 3 4⍴⍳24\n0\n      1 {answer} ⍬\n1\n      ⍬ {answer} 1\n1\n</code></pre>\n<p class=\"src\">APL Quest 2018-8: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/8/\">Making a Good Argument</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{0::0 ⋄ 1⊣⍺⍉⍵}",
-  "p": "{0::⍵ ⋄ (1∘/) ⍵}",
+  "src": "2020-6",
+  "title": "Move to the Front",
+  "html": "<p>Weave a spell that, given a right argument which is an integer vector and a left argument which is an integer scalar, reorders the right argument so any elements equal to the left argument come first while all other elements keep their order. </p>\n<p>💡 Hint: The Grade Up function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Grade%20Up%20Monadic.htm\"><code>⍋Y</code></a> could be helpful for this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      3 {answer} 1 2 3 4 1 3 1 4 5\n3 3 1 2 4 1 1 4 5\n\n      3 {answer} ,1   ⍝ the , makes 1 into a vector\n1\n\n      42 {answer} ⍬   ⍝ empty right argument gives empty result\n</code></pre>\n<p class=\"src\">APL Quest 2020-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2020/6/\">Move to the Front</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "∩⍨,~⍨",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
   "a": [
    [
-    "3 1 2",
-    "2 3 4⍴⍳24"
+    "3",
+    "1 2 3 4 1 3 1 4 5"
    ],
    [
-    "2 1 2",
-    " 2 3 4⍴⍳24"
+    "7",
+    "1 2 3 4 1 3 1 4 5"
    ],
    [
-    "2 3 2",
-    " 2 3 4⍴⍳24"
+    "?10",
+    "⍳10"
    ],
    [
-    "?3 3 3",
-    " 2 3 4⍴⍳24"
+    "0",
+    "-1 2 3 4 1 3 1 4 5"
    ],
    [
-    "1 1",
-    "3 4⍴⍳12"
+    "0",
+    ",42"
    ],
    [
-    "1 2",
-    " 2 3 4⍴⍳24"
+    "42",
+    ",42"
    ],
    [
-    "1.1 2 3",
-    " 2 3 4⍴⍳24"
+    "42",
+    "42 42 42"
    ],
    [
-    "1",
+    "9",
     "⍬"
    ],
    [
-    "⍬",
-    "1"
-   ],
-   [
-    "1 2 3 4",
-    "2 3 4 5⍴⍳120"
-   ],
-   [
-    "(?4) ⍴⍳4",
-    "((?4) ⍴3)⍴⍳27"
-   ],
-   [
-    "0 0 0",
-    "2 3 4⍴⍳24"
+    "0",
+    "⍬"
    ]
   ]
  },
@@ -255,77 +278,59 @@
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-9",
-  "title": "Earlier, Later, or the Same?",
-  "html": "<p>The system function <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/System%20Functions/ts.htm?\"><code>⎕TS</code></a> returns a 7-element integer vector timestamp representing the current year, month, day, hour, minute, second, and millisecond in that order. </p>\n<p>Weave a spell that given left and right arguments of such timestamps returns a <code>¯1</code>, <code>1</code>, or <code>0</code> if the left argument represents a time that is respectively, earlier than, later than, or simultaneous with the right argument.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      2018 4 1 12 34 56 789 {answer} 2018 4 1 16 45 12 800\n¯1\n      2018 4 1 12 34 56 789 {answer} 2018 4 1 12 34 56 789\n0\n      2018 4 1 12 34 56 789 {answer} 2017 4 1 12 34 56 789 \n1\n</code></pre>\n<p class=\"src\">APL Quest 2018-9: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/9/\">Earlier, Later, or the Same?</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{((0~⍨×⍺-⍵),0)[1]}",
+  "src": "2021-6",
+  "title": "Fischer Random Chess",
+  "html": "<div>\n<img src=\"/img/board.png\" style=\"width:250px;float:right;margin-left:20px;filter: invert(.75)hue-rotate(180deg);\"/> \n</div>\n<div><p>According to <a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Fischer_random_chess\">Wikipedia</a>, Fischer random chess is a\n      variation of the game of chess invented by former world chess champion Bobby Fischer. Fischer random chess employs\n      the same board and pieces as standard chess, but the starting position of the non-pawn pieces on the players' home ranks is\n      randomized, following certain rules. White's non-pawn pieces are placed on the first rank according to the\n      following rules:</p>\n<ul>\n      <li>The Bishops must be placed on opposite-color squares.</li>\n      <li>The King must be placed on a square between the rooks.</li>\n</ul>\n</div>\n\n<!-- Write a function that as a character vector right argument that is a permutation of 'KQRRBBNN' and returns 1 if the K is between the two Rs and the Bs occupy one odd and one even position; and otherwise returns a 0.-->\n\n<p>The good news is that you don't actually need to know anything about chess to solve this problem! We'll use strings\n      whose elements are <code class=\"language-APL\">'KQRRBBNN'</code> for the King (♔), Queen (♕), 2 Rooks (♖), 2 Bishops (♗), and 2\n      kNights (♘) respectively.</p>\n<p>Weave a spell that:</p>\n<ul>\n      <li>has a character vector right argument that is a permutation of <code class=\"language-APL\">'KQRRBBNN'</code></li>\n      <li>returns 1 if the following are true:<ul>\n                  <li>the K is between the two Rs</li>\n                  <li>the Bs occupy one odd and one even position</li>\n            </ul>otherwise a 0 is returned.</li>\n</ul>\n\n<p>💡 Hint: The <em>where</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Where.htm\" class=\"language-APL\" target=\"_blank\">⍸Y</a> and the <em>residue</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Residue.htm\" class=\"language-APL\" target=\"_blank\">X|Y</a> could help with solving this problem.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      \n      {answer} &#39;RNBQKBNR&#39; ⍝ standard chess layout\n1\n\n      {answer} &#39;BBNRKNRQ&#39; ⍝ layout in diagram above\n1\n\n      {answer} &#39;RBBNQNRK&#39; ⍝ K not between Rs\n0\n\n      {answer} &#39;BRBKRNQN&#39; ⍝ Bs both in odd positions \n0\n</code></pre>\n<p class=\"src\">APL Quest 2021-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2021/6/\">Fischer Random Chess</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{(≠/(⍸'R'=⍵)<⍵⍳'K')∧(≠/2|⍸'B'=⍵)}",
+  "p": "{0::⍵ ⋄ (,) ⍵}",
   "a": [
-   [
-    "2018 4 1 12 34 56 789",
-    "2018 4 1 16 45 12 800"
-   ],
-   [
-    "2018 4 1 12 34 56 789",
-    " 2017 4 1 12 34 56 789"
-   ],
-   [
-    "?5000 12 29 24 60 60",
-    "?5000 12 29 24 60 60"
-   ],
-   [
-    "2018 4 1 12 34 56 789",
-    "2018 4 1 12 34 56 789"
-   ],
-   [
-    "0 0 0 0 0 0 0",
-    "0 0 0 0 0 0 0"
-   ],
-   [
-    "0 0 0 0 0 0 0",
-    "2018 4 1 16 45 12 800"
-   ]
+   "'RNBQKBNR'",
+   "'BBNRKNRQ'",
+   "'RBBNQNRK'",
+   "'BRBKRNQN'",
+   "'BRBKRNQN'[?⍨8]",
+   "''"
   ]
  },
  "l9": {
   "req": "",
   "add": "",
   "free": 1,
-  "src": "2018-10",
-  "title": "Anagrammatically Correct",
-  "html": "<p>An anagram is a word or phrase that can be formed by rearranging the letters of another. For instance, &#39;stained&#39; and &#39;instead&#39; are anagrams, as are &#39;emigrants&#39; and &#39;streaming&#39;. Spaces are not considered significant in the comparison. </p>\n<p>Weave a spell that takes left and right arguments of character scalars or vectors returns a <code>1</code> if the arguments are anagrams of one another, <code>0</code> otherwise. You may assume that both arguments are both either upper-case or lower-case.</p>\n<h3>Examples:</h3>\n<pre><code class=\"language-APL\">      &#39;ALBERT EINSTEIN&#39; {answer} &#39;TEN ELITE BRAINS&#39;\n1\n      &#39;&#39; {answer} &#39;&#39; \n1\n      &#39;d&#39; {answer} &#39;d&#39;\n1\n      &#39;mesas&#39; {answer} &#39;seam&#39;\n0\n      &#39;apple&#39; {answer} &#39;lapel&#39;\n0\n</code></pre>\n<p class=\"src\">APL Quest 2018-10: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2018/10/\">Anagrammatically Correct</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
-  "f": "{52=+/(+⌿⍉(⍉⍺∘.='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'),52 1⍴0)=+⌿⍉(⍉⍵∘.='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'),52 1⍴0}",
+  "src": "2022-6",
+  "title": "Pyramid Scheme",
+  "html": "<!-- Write a monadic function that takes an argument <em>n</em> that is an integer scalar in the range 0-100 and returns a square matrix \"pyramid\" with <span class=\"APL\">0⌈¯1+2×n</span> rows and columns of <span class=\"APL\">n</span> increasing concentric levels. -->\n<p>Weave a monadic spell that:</p>\n<ul>\n    <li>takes an argument <em>n</em> that is an integer scalar in the range 0-100.</li>\n    <li>returns a square matrix \"pyramid\" with <span class=\"APL\">0⌈¯1+2×n</span> rows and columns of <span class=\"APL\">n</span> increasing concentric levels.<br/>\n        By this we mean that the center element of the matrix will be <span class=\"APL\">n</span>, surrounded on all sides by <span class=\"APL\">n-1</span>.</li>\n</ul>\n<p><i class=\"fas fa-lightbulb-on\"></i> <strong>Hint:</strong> The functions <em>minimum</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Minimum.htm\" class=\"APL\" target=\"_blank\">X⌊Y</a> and <em>reverse</em> <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Reverse.htm\"\n      class=\"APL\" target=\"_blank\">⌽Y</a>, and the <em>outer product</em> operator <a target=\"_blank\" rel=\"noopener\" href=\"http://help.dyalog.com/latest/#Language/Primitive%20Operators/Outer%20Product.htm\"\n      class=\"APL\" target=\"_blank\">X∘.gY</a> could be helpful.</p>\n\n<h3>Examples:</h3>\n<pre class=\"APL\">\n      {answer} 3\n1 1 1 1 1\n1 2 2 2 1\n1 2 3 2 1\n1 2 2 2 1\n1 1 1 1 1\n\n      {answer} 5\n1 1 1 1 1 1 1 1 1\n1 2 2 2 2 2 2 2 1\n1 2 3 3 3 3 3 2 1\n1 2 3 4 4 4 3 2 1\n1 2 3 4 5 4 3 2 1\n1 2 3 4 4 4 3 2 1\n1 2 3 3 3 3 3 2 1\n1 2 2 2 2 2 2 2 1\n1 1 1 1 1 1 1 1 1\n      \n      {answer} 1 ⍝ should return 1 1⍴1\n1      \n\n      {answer} 0 ⍝ should return 0 0⍴0\n\n</pre><p class=\"src\">APL Quest 2022-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2022/6/\">Pyramid Scheme</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{∘.⌊⍨⌊∘⌽⍨⍳0⌈¯1+2×⍵}",
+  "a": [
+   "3",
+   "5",
+   "5+?5",
+   "0",
+   "1",
+   "2",
+   "100"
+  ]
+ },
+ "lA": {
+  "req": "",
+  "add": "",
+  "free": 1,
+  "src": "2023-6",
+  "title": "Key/Value Pairs",
+  "html": "<!-- write a function that takes a 2-element character vector left argument where the first element represents the separator character between multiple key/value pairs and the second element represents the separator between the key and the value for each pair and takes a character vector right argument representing a valid set of key/value pairs (delimited as specified by the left argument) and returns a 2-column matrix where the first column contains the character vector keys of the key/value pairs and the second column contains the character vector values. -->\n<p>Representing data as key/value pairs (also known as name/value pairs) is a very common technique. For example, it can be found in query strings in HTTP URIs, attribute settings in HTML elements, and in JSON objects. One common representation for a key/value pair is to have a character key (name) followed by an equals sign (=) followed by the value. Multiple key/value pairs can be separated by a delimiter character or characters. For example:</p>\n<pre class=\"APL\">\n      key1=value1;key2=value2\n</pre>\n \n<p>Weave a spell that:</p>\n<ul>\n  <li>takes a 2-element character vector left argument where the first element represents the separator character between multiple key/value pairs and the second element represents the separator between the key and the value for each pair.</li>\n  <li>takes a character vector right argument representing a valid set of key/value pairs (delimited as specified by the left argument).</li>\n  <li>returns a 2-column matrix where the first column contains the character vector keys of the key/value pairs and the second column contains the character vector values.</li>\n</ul>\n<p><strong>Note:</strong> You may assume that there will be no empty names or values in the right argument.</p> \n<p><i class=\"fas fa-lightbulb-on\"></i> <strong>Hint:</strong> The <em>partition</em> function <a target=\"_blank\" rel=\"noopener\" href=\"https://help.dyalog.com/latest/#Language/Primitive%20Functions/Partition.htm\" class=\"APL\" target=\"_blank\">⊆</a> could be helpful in solving this problem.</p>\n\n<h3>Examples:</h3>\n<pre class=\"APL\">      \n      ⍴ ⎕← ' =' {answer} 'language=APL dialect=Dyalog' \n┌────────┬──────┐\n│language│APL   │\n├────────┼──────┤\n│dialect │Dyalog│\n└────────┴──────┘\n2 2      \n\n      ⍴ ⎕← ';:' {answer} 'duck:donald' \n┌────┬──────┐\n│duck│donald│\n└────┴──────┘\n1 2      \n \n      ⍴ ⎕← '/:' {answer} 'name:Morten/name:Brian/name:Adám'\n┌────┬──────┐\n│name│Morten│\n├────┼──────┤\n│name│Brian │\n├────┼──────┤\n│name│Adám  │\n└────┴──────┘\n3 2\n</pre><p class=\"src\">APL Quest 2023-6: <a target=\"_blank\" rel=\"noopener\" href=\"https://apl.quest/2023/6/\">Key/Value Pairs</a> · CC BY-NC-SA 4.0, Dyalog Ltd</p>",
+  "f": "{f←{⍺(≠⊆⊢)⍺,⍵} ⋄ ↑⍺[2]f¨⍺[1] f ⍵}",
+  "p": "{0::⍵ ⋄ ({⍵⌷⍨⊂⍋⍵}) ⍵}",
   "a": [
    [
-    "'ALBERT EINSTEIN'",
-    "'TEN ELITE BRAINS'"
+    "' ='",
+    "'language=APL dialect=Dyalog'"
    ],
    [
-    "'aeiou'",
-    "'a e i o u'"
+    "';,'",
+    "'duck,donald'"
    ],
    [
-    "'apple'",
-    "'lapel'"
-   ],
-   [
-    "'mesas'",
-    "'seam'"
-   ],
-   [
-    "'d'",
-    "'d'"
-   ],
-   [
-    "''",
-    "''"
-   ],
-   [
-    "'a'",
-    "'b'"
-   ],
-   [
-    "''",
-    "'a'"
+    "'/:'",
+    "'name:Morten/name:Brian/name:Adám'"
    ]
   ]
  }

@@ -1,7 +1,7 @@
 # Spellweaver content licence
 
 The problem statements and test cases in this folder's room files (`r*c*.json`,
-door entries `l0`–`l9`) are adapted from the
+door entries `l0`–`l9` and `lA`) are adapted from the
 [APL Quest](https://apl.quest) collection, [Dyalog/apl.quest](https://github.com/Dyalog/apl.quest),
 © Dyalog Ltd, licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

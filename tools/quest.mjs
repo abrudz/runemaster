@@ -1,4 +1,4 @@
-// Fill Spellweaver doors (l0..l9 = problems 1..10) with APL Quest problems.
+// Fill Spellweaver doors with APL Quest problems: room "problem":n holds problem n of every year (l0..l9,lA = 2013..2023).
 // Usage: cd tools && npm i && node quest.mjs [cacheDir]
 // Source: github.com/Dyalog/apl.quest docs/{year}/{n}.md — CC BY-NC-SA 4.0, Dyalog Ltd.
 import{readFileSync,writeFileSync,readdirSync,existsSync,mkdirSync}from"node:fs"
@@ -34,8 +34,8 @@ const quest=async(y,n)=>{
 }
 for(const f of readdirSync(D).filter(f=>/^r\d+c\d+\.json$/.test(f))){
   const p=new URL(f,D),j=JSON.parse(readFileSync(p,"utf8"))
-  if(!j.year)continue
-  for(let n=1;n<=10;n++){const k="l"+(n-1);j[k]={...j[k],...await quest(j.year,n)}}   // keep any hand-set fields (e.g. lore)
+  if(!j.problem)continue
+  for(let y=2013;y<=2023;y++){const k="l"+"0123456789A"[y-2013];j[k]={...j[k],...await quest(y,j.problem)}}   // keep any hand-set fields (e.g. lore)
   writeFileSync(p,JSON.stringify(j,null,1)+"\n")
-  console.log(f,j.year,"✓")
+  console.log(f,j.problem,"✓")
 }

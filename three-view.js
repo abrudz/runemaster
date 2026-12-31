@@ -40,11 +40,12 @@ const stone=k=>stoneGeo[k]??=(()=>{
   const g=new THREE.ExtrudeGeometry(stoneShape(STONE[k].r),{depth:.09,bevelEnabled:true,bevelThickness:.03,bevelSize:.028,bevelSegments:3,curveSegments:18})
   g.translate(0,0,-.045);return g})()                 // caps get UVs = shape x,y; the face texture is fitted to [-H,H]
 
-let R,S,C,lamp,hero,fig,hover,room,mats=[],cells=[],T={},anims=[]
-let shift=0,key=null,rm=10,cm=10,mode=0,zoom=1,snapHero=true,yaw=0
+let R,S,C,lamp,hero,fig,hover,base,anims=[]
+const built=new Map()                                 // world rooms drawn so far: key -> {group, tiles, materials}
+let shift=0,level=null,mode=0,zoom=1,snapHero=true,yaw=0
 const clock=new THREE.Clock(),ray=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0)
 const camPos=new THREE.Vector3(),camAim=new THREE.Vector3(),mouse=new THREE.Vector2(9,9)
-const X=c=>c-cm/2,Z=r=>r-rm/2                       // board cell -> world x/z (room centred on origin)
+const X=(R,c)=>R.mc*N+c,Z=(R,r)=>R.mr*N+r            // room cell -> world x/z
 
 // ---- textures: emoji and APL glyphs drawn on canvases ----
 const texCache={},spriteMats={}
@@ -89,6 +90,9 @@ function init(){
   const moon=new THREE.DirectionalLight(0xaab4ff,.35);moon.position.set(4,10,6);S.add(moon)
   lamp=new THREE.PointLight(0xffffff,1.6,9,1.4);lamp.castShadow=true
   lamp.shadow.mapSize.set(512,512);lamp.shadow.bias=-.004;S.add(lamp)
+  base=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({roughness:1}))
+  base.rotation.x=-Math.PI/2;base.position.y=-.05;base.receiveShadow=true;S.add(base)
+  S.background=new THREE.Color();S.fog=new THREE.Fog(0,10,24)
   hero=makeHero();S.add(hero)
   hover=new THREE.Mesh(geo.ring,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.45,depthWrite:false}))
   hover.rotation.x=-Math.PI/2;hover.position.y=.04;S.add(hover)
@@ -125,40 +129,43 @@ function makeHero(){                                  // 🕴️ the levitating 
 }
 
 // ---- room build + per-frame sync from the DOM board ----
-function build(){
-  if(room)S.remove(room);mats.forEach(m=>m.dispose());mats=[];T={};anims=[]
-  key=cur;rm=rMax;cm=cMax;snapHero=true
-  const th=j.theme,back=new THREE.Color(th.back||'#111'),spot=new THREE.Color(th.spot||'#fff'),wall=rgb(th.wall)
-  S.background=back;S.fog=new THREE.Fog(back,10,24);lamp.color=spot
+function build({r:mr,c:mc,j,el}){                     // one visited room, at its world offset
+  const th=j.theme,back=new THREE.Color(th.back||'#111'),spot=new THREE.Color(th.spot||'#fff'),wall=rgb(th.wall),mats=[]
   const mk=o=>{const m=new THREE.MeshStandardMaterial(o);mats.push(m);return m}
   const wallSide=mk({color:wall,roughness:.85}),wallTop=mk({map:wallTopTex(th.w||'⬛','#'+wall.getHexString()),roughness:.9})
-  room=new THREE.Group();S.add(room)
-  room.userData={wallMats:[wallSide,wallSide,wallTop,wallSide,wallSide,wallSide],
+  const R={mr,mc,el,mats,back,spot,g:new THREE.Group(),T:{},
+    wallMats:[wallSide,wallSide,wallTop,wallSide,wallSide,wallSide],
     seen:mk({color:back.clone().lerp(spot,.16),roughness:.95}),fog:mk({color:back.clone().multiplyScalar(.5),roughness:1})}
-  const base=new THREE.Mesh(new THREE.PlaneGeometry(80,80),mk({color:back.clone().multiplyScalar(.6)}))
-  base.rotation.x=-Math.PI/2;base.position.y=-.05;base.receiveShadow=true;room.add(base)
-  cells=[...M.querySelectorAll('td')].map(t=>({t,r:parseInt(t.id.slice(1)),c:+t.id.split('c')[1]}))
-  for(const{r,c}of cells){
-    const f=new THREE.Mesh(geo.floor,room.userData.fog);f.position.set(X(c),0,Z(r));f.receiveShadow=true;room.add(f)
-    T[r+','+c]={floor:f,kind:null,obj:null,shown:false}
+  S.add(R.g)
+  R.cells=[...el.querySelectorAll('td')].map(t=>({t,r:getR(t),c:getC(t)}))
+  for(const{r,c}of R.cells){
+    const f=new THREE.Mesh(geo.floor,R.fog);f.position.set(X(R,c),0,Z(R,r));f.receiveShadow=true;R.g.add(f)
+    R.T[r+','+c]={floor:f,kind:null,obj:null,shown:false}
   }
-  sync(true)
+  return R
 }
 const kindOf=b=>!b?'':b.style.visibility=='hidden'?'passed':b.className=='a'||b.className=='p'?b.className+(b.querySelector('.lk')?'l':''):b.className   // a/al apple, p/pl portal (l = still locked)
-const isWall=(r,c)=>r<0||c<0||r>rm||c>cm||td(r,c)?.children[0]?.className=='w'
+const isWall=(R,r,c)=>{const t=R.el.rows[r]?.cells[c];return!t||t.children[0]?.className=='w'}
 
-function sync(snap){
-  if(cur!==key)return build()
-  const sn=new Set(seen[cur]??[])
-  for(const{t,r,c}of cells){
-    const k=r+','+c,e=T[k],b=t.children[0],vis=sn.has(k),kind=kindOf(b)
-    e.floor.material=vis?room.userData.seen:room.userData.fog
-    if(kind!==e.kind)change(e,kind,b,r,c,snap)
-    if(e.obj&&vis&&!e.shown){e.shown=true;snap?e.obj.visible=true:pop(e.obj)}   // fog lifts: pop in
+function sync(){
+  if(lv!==level){                                     // portal hop (or first frame): start over
+    built.forEach(R=>{S.remove(R.g);R.mats.forEach(m=>m.dispose())});built.clear();anims=[]
+    level=lv;snapHero=true}
+  for(const[key,m]of Object.entries(mem)){
+    if(m.lv!=lv)continue
+    let R=built.get(key),snap=!R                       // newly drawn room: no transitions
+    if(!R)built.set(key,R=build(m))
+    const sn=new Set(seen[key]??[])
+    for(const{t,r,c}of R.cells){
+      const k=r+','+c,e=R.T[k],b=t.children[0],vis=sn.has(k),kind=kindOf(b)
+      e.floor.material=vis?R.seen:R.fog
+      if(kind!==e.kind)change(R,e,kind,b,r,c,snap)
+      if(e.obj&&vis&&!e.shown){e.shown=true;snap?e.obj.visible=true:pop(e.obj)}   // fog lifts: pop in
+    }
   }
 }
 
-function change(e,kind,b,r,c,snap){
+function change(R,e,kind,b,r,c,snap){
   const old=e.kind;e.kind=kind
   const door=old=='l'||old=='o'
   if(!snap&&old!==null){
@@ -169,22 +176,22 @@ function change(e,kind,b,r,c,snap){
       tween(.7,p=>s.position.y=.41-.9*p*p,()=>g.remove(s));return}
     if(kind==''&&e.obj){                                               // rune or apple taken: float up and vanish
       const o=e.obj;e.obj=null
-      tween(.5,p=>{o.position.y=.9*p;o.scale.setScalar(Math.max(.01,1-p))},()=>room.remove(o));return}
+      tween(.5,p=>{o.position.y=.9*p;o.scale.setScalar(Math.max(.01,1-p))},()=>R.g.remove(o));return}
   }
-  if(e.obj)room.remove(e.obj)
-  e.obj=make(kind,b,r,c)
-  if(e.obj){e.obj.visible=e.shown;room.add(e.obj)}
+  if(e.obj)R.g.remove(e.obj)
+  e.obj=make(R,kind,b,r,c)
+  if(e.obj){e.obj.visible=e.shown;R.g.add(e.obj)}
 }
 const dropLock=g=>{const l=g?.userData.lock;if(!l)return;g.userData.lock=null
   tween(.4,p=>{l.position.y=1.05-.6*p;l.material.opacity=1-p},()=>g.remove(l))
   l.material=l.material.clone()}                                       // fade this lock only, not the shared sprite material
 
-function make(kind,b,r,c){
-  const g=new THREE.Group();g.position.set(X(c),0,Z(r))
+function make(R,kind,b,r,c){
+  const g=new THREE.Group();g.position.set(X(R,c),0,Z(R,r))
   const mesh=(geom,mat,y)=>{const m=new THREE.Mesh(geom,mat);m.position.y=y;m.castShadow=m.receiveShadow=true;g.add(m);return m}
-  if(kind=='w')mesh(geo.wall,room.userData.wallMats,.35)
+  if(kind=='w')mesh(geo.wall,R.wallMats,.35)
   else if(kind=='l'||kind=='o'||kind=='passed'){
-    if(!(isWall(r,c-1)&&isWall(r,c+1)))g.rotation.y=Math.PI/2           // span the passage
+    if(!(isWall(R,r,c-1)&&isWall(R,r,c+1)))g.rotation.y=Math.PI/2           // span the passage
     mesh(geo.post,shared.post,.475).position.x=-.445
     mesh(geo.post,shared.post,.475).position.x=.445
     if(kind!='passed')g.userData.slab=mesh(geo.slab,kind=='o'?shared.doorOpen:shared.door,.41)
@@ -205,7 +212,7 @@ function make(kind,b,r,c){
 
 // ---- input: click a tile -> index.js's step() toward it (outside the board crosses the edge) ----
 const pick=v=>{ray.setFromCamera(v,C);const p=new THREE.Vector3()
-  return ray.ray.intersectPlane(ground,p)?{r:Math.round(p.z+rm/2),c:Math.round(p.x+cm/2)}:null}
+  return ray.ray.intersectPlane(ground,p)?{r:Math.round(p.z)-mr*N,c:Math.round(p.x)-mc*N}:null}   // relative to the current room
 function onClick(e){
   e.stopPropagation()                                   // keep index.js's 2D document.onclick out of it
   if(dialogOpen())return
@@ -218,25 +225,28 @@ function onClick(e){
 function frame(){
   requestAnimationFrame(frame)
   const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime
-  sync(false)
-  const snap=snapHero                                   // room just (re)built: no gliding or camera swoop
+  sync()
+  const snap=snapHero                                   // level just (re)built: no gliding or camera swoop
+  const here=built.get(cur)
+  if(!here)return
+  S.background.copy(here.back);S.fog.color.copy(here.back);lamp.color.copy(here.spot);base.material.color.copy(here.back).multiplyScalar(.6)
   anims=anims.filter(a=>{a.t+=dt;const p=Math.min(1,a.t/a.dur);a.f(p);if(p<1)return true;a.done?.();return false})
   // hero glides cell to cell and turns to face where it's going
-  const tx=X(i.c),tz=Z(i.r),dx=tx-hero.position.x,dz=tz-hero.position.z
+  const tx=X(here,i.c),tz=Z(here,i.r),dx=tx-hero.position.x,dz=tz-hero.position.z
   if(snap){hero.position.set(tx,0,tz);snapHero=false}
   else{const k=1-Math.exp(-dt*12);hero.position.x+=dx*k;hero.position.z+=dz*k}
   if(Math.hypot(dx,dz)>.05)yaw=Math.atan2(dx,dz)
   let dy=yaw-fig.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));fig.rotation.y+=dy*Math.min(1,dt*12)
   fig.position.y=.12+Math.sin(t*3)*.04
   lamp.position.set(hero.position.x,1.4,hero.position.z)
-  for(const g of room.children){const u=g.userData
+  for(const R of built.values())for(const g of R.g.children){const u=g.userData
     if(u.stone){                                      // face the camera so the sharp corners keep their meaning, with a gentle sway
       u.stone.quaternion.copy(C.quaternion);u.stone.rotateY(Math.sin(t*1.3+g.position.x)*.3)
       u.stone.position.y=.45+Math.sin(t*2+g.position.x)*.05}
     if(u.bob)u.bob.position.y=.45+Math.sin(t*2.4+g.position.z)*.06}
   // camera: follow the hero, or frame the whole room
-  const big=Math.max(rm,cm)+1
-  const aim=mode?new THREE.Vector3(0,0,.4):hero.position.clone()
+  const big=Math.max(rMax,cMax)+1
+  const aim=mode?new THREE.Vector3(X(here,cMax/2),0,Z(here,rMax/2)+.4):hero.position.clone()
   const off=mode?new THREE.Vector3(0,big*1.2,big*.62):new THREE.Vector3(0,7.4,3.9).multiplyScalar(zoom)
   const k=snap?1:1-Math.exp(-dt*5)
   camAim.lerp(aim,k);camPos.lerp(aim.clone().add(off),k)
@@ -244,8 +254,8 @@ function frame(){
   const d=camPos.distanceTo(camAim);S.fog.near=d*.9;S.fog.far=d*2.4
   // hover ring
   const h=Math.abs(mouse.x)<=1&&!dialogOpen()?pick(mouse):null
-  hover.visible=!!h&&h.r>=0&&h.c>=0&&h.r<=rm&&h.c<=cm
-  if(hover.visible)hover.position.set(X(h.c),.04,Z(h.r))
+  hover.visible=!!h&&h.r>=0&&h.c>=0&&h.r<=rMax&&h.c<=cMax
+  if(hover.visible)hover.position.set(X(here,h.c),.04,Z(here,h.r))
   R.render(S,C)
 }
 
