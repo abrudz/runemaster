@@ -2,7 +2,7 @@
 // RuneMaster 3D: a view layer only. index.js keeps the rules, saving and TryAPL checks;
 // its <table id=M> stays in the page (hidden) as the source of truth, and this file
 // reads it every frame and mirrors it into a Three.js scene. Clicks are turned back
-// into index.js's own step(r,c), so no line of index.js changes.
+// into index.js's own go(y,x), so both views walk alike.
 ;(()=>{
 const EMOJI='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'
 // Rune stones keep the 2D shapes from index.css: a sharp corner marks where things attach.
@@ -210,15 +210,14 @@ function make(R,kind,b,r,c){
   return g
 }
 
-// ---- input: click a tile -> index.js's step() toward it (outside the board crosses the edge) ----
+// ---- input: click a tile -> index.js's go() there (outside the visited rooms: one step that way) ----
 const pick=v=>{ray.setFromCamera(v,C);const p=new THREE.Vector3()
   return ray.ray.intersectPlane(ground,p)?{r:Math.round(p.z)-mr*N,c:Math.round(p.x)-mc*N}:null}   // relative to the current room
 function onClick(e){
   e.stopPropagation()                                   // keep index.js's 2D document.onclick out of it
   if(dialogOpen())return
   const h=pick(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1));if(!h)return
-  const dr=Math.sign(h.r-i.r),dc=Math.sign(h.c-i.c)
-  if(dr||dc)step(i.r+dr,i.c+dc)
+  go(mr*N+h.r,mc*N+h.c)
 }
 
 // ---- per frame ----
@@ -254,7 +253,7 @@ function frame(){
   const d=camPos.distanceTo(camAim);S.fog.near=d*.9;S.fog.far=d*2.4
   // hover ring
   const h=Math.abs(mouse.x)<=1&&!dialogOpen()?pick(mouse):null
-  hover.visible=!!h&&h.r>=0&&h.c>=0&&h.r<=rMax&&h.c<=cMax
+  hover.visible=!!h&&built.has(lv+Math.floor((mr*N+h.r)/N)+" "+Math.floor((mc*N+h.c)/N))   // any visited room
   if(hover.visible)hover.position.set(X(here,h.c),.04,Z(here,h.r))
   R.render(S,C)
 }

@@ -1,6 +1,6 @@
 'use strict'
 let i,M,root,view,world,over,aski,askb,askp,ask,msg,msgp
-let j,g,c,rMax,cMax,mr=0,mc=0,lv="",cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving
+let j,g,c,rMax,cMax,mr=0,mc=0,lv="",cur,mem={},doors={},seen={},apples=[],atlas={},busy,cheating,moving,wk=0   // wk: walk ticket, bumped to end the current walk
 const KEY="runemaster2"                            // saved-progress key (bumped: 4×4 reshape renamed/added rooms)
 const LV={"":{r:[-2,1],c:[-1,2],f:""},s:{r:[0,2],c:[0,3],f:"spellweaver/"}}   // levels: mini-map bounds + room-file folder
 const N=11                                          // rooms are N×N tiles, laid edge to edge
@@ -192,6 +192,45 @@ async function travel({to:[L,r,c,y,x],intro}){       // portal hop: other level'
   const o=lv;lv=L
   if(await loadM(r,c)){mr=r;mc=c;jump(y,x);show();intro?(msgp.innerHTML=md(intro),msg.showModal(),atTop(msg)):0}else lv=o
 }
+const PACE=150                                      // ms between walked tiles
+const D8=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,-1],[-1,1]]   // orthogonal first: ties give straight lines
+const pos=()=>[mr*N+i.r,mc*N+i.c]                   // hero in world coords, as all of rank/path/walk/go
+const rank=(y,x,edge)=>{                             // 0 clear, 1 unexplored, 2 opens a dialog, 3 wall or no visited room
+  const R=Math.floor(y/N),C=Math.floor(x/N),r=y-R*N,c=x-C*N,k=lv+R+" "+C
+  if(!mem[k])return 3
+  if(!seen[k]?.includes(r+","+c))return 1            // never look at what fog hides: routes would give it away
+  const t=mem[k].el.rows[r].cells[c].children[0]
+  return!t||t.style.visibility=="hidden"?0:t.className=="w"?3:edge?0:2   // edge: cross() lands on doors without asking
+}
+const path=(y,x)=>{                                  // next tile on the way to y,x; undefined if there already or no way
+  const s=pos(),id=(y,x)=>y+","+x
+  if(id(...s)==id(y,x)||rank(y,x)>2)return
+  for(const k of[0,1,2]){                            // explored route, else through fog, else up to whatever blocks the way
+    const from={[id(...s)]:s},q=[s],late=[]          // late: blockers, tried only once all else is exhausted
+    for(const p of q){                               // q grows as we go: breadth first
+      const[r,c]=p
+      for(const[dr,dc]of D8){
+        const Y=r+dr,X=c+dc,n=[Y,X],edge=Math.floor(r/N)!=Math.floor(Y/N)||Math.floor(c/N)!=Math.floor(X/N)
+        if(from[id(...n)]||edge&&dr&&dc)continue      // no diag move across an edge, as in step()
+        const w=rank(Y,X,edge),end=Y==y&&X==x
+        if(w>(end?2:k))continue
+        from[id(...n)]=p
+        if(end){let t=n;while(from[id(...t)]!=s)t=from[id(...t)];return t}
+        ;(w>1?late:q).push(n)
+      }
+      if(p==q.at(-1))q.push(...late.splice(0))
+    }
+  }
+}
+async function walk(y,x){                            // step by step, re-planned each time: fog lifts on the way
+  const k=++wk,l=lv
+  for(let p;k==wk&&l==lv&&(p=path(y,x));await new Promise(f=>setTimeout(f,PACE))){
+    const s=pos()+"";await step(p[0]-mr*N,p[1]-mc*N)
+    if(s==pos())return                               // door, dialog or sealed room
+  }
+}
+const nudge=(dr,dc)=>{wk++;dr||dc?step(i.r+dr,i.c+dc):0}   // single step, ends any walk
+const go=(y,x)=>{const[r,c]=pos();path(y,x)?walk(y,x):nudge(Math.sign(y-r),Math.sign(x-c))}   // tile click: walk there, or step that way if there is no route
 addEventListener('keydown',e=>{
   const up   =()=>newR=i.r-1
   const down =()=>newR=i.r+1
@@ -208,7 +247,7 @@ addEventListener('keydown',e=>{
   e.key=="ArrowDown" ||e.key=="2"||e.key=="s"||e.key=="k"    ?down(moved=1):0
   e.key=="PageDown"  ||e.key=="3"||e.key=="c"||e.key=="."    ?down(right(moved=1)):0
   e.key.toLowerCase()=="v"&&$`#obtn`&&!$$`dialog`.some(x=>x.hasAttribute`open`)?overview():0   // 2D only: in 3D, v is three-view's
-  if(moved&&!$$`dialog`.some(x=>x.hasAttribute`open`)){e.preventDefault();step(newR,newC)}
+  if(moved&&!$$`dialog`.some(x=>x.hasAttribute`open`)){e.preventDefault();wk++;step(newR,newC)}
 })
 async function room(L,r,c){                            // fetch + draw a world room (once); undefined if there is none
   const key=L+r+" "+c
@@ -278,15 +317,12 @@ document.addEventListener('DOMContentLoaded',async function main(){
   Object.defineProperty(i,"c",{get:()=>i.cVal,set:v=>place(i,i.rVal,i.cVal=v)})
   jump(i.rVal,i.cVal)
   show()
-  document.onclick=e=>{                    // tile click steps toward it; click outside map steps that way (even across edge)
+  document.onclick=e=>{                    // tile click walks there; click outside map steps that way (even across edge)
     if(e.target.closest`dialog,button,#belt`)return   // leave UI controls alone
-    const t=e.target.closest`#M td`
-    let dr,dc
-    if(t){dr=Math.sign(getR(t)-i.r);dc=Math.sign(getC(t)-i.c)}   // inside map: toward tapped tile
-    else{const b=M.getBoundingClientRect()                       // outside map: general dir (diag in corners)
-      dr=e.clientY<b.top?-1:e.clientY>b.bottom?1:0
-      dc=e.clientX<b.left?-1:e.clientX>b.right?1:0}
-    if(dr||dc)step(i.r+dr,i.c+dc)
+    const t=e.target.closest`#world td`
+    if(t){const m=rooms().find(m=>m.el.contains(t));return go(m.r*N+getR(t),m.c*N+getC(t))}   // any visited room
+    const b=M.getBoundingClientRect()                  // outside map: general dir (diag in corners)
+    nudge(e.clientY<b.top?-1:e.clientY>b.bottom?1:0,e.clientX<b.left?-1:e.clientX>b.right?1:0)
   }
 })
 window.ans=t=>{
